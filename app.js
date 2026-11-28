@@ -247,7 +247,8 @@ function getRoute(){
  return{character:charById(id),board:false,tab:tabs.some(t=>t[0]===tab)?tab:"overview"};
 }
 function linkFor(c,tab="overview",key=activeVariant(c.id)){
- const version=c.id==="diego"||c.id==="goku"||dossierForms(c.id).length>1?encodeURIComponent(key)+"/":"";
+ const hasVersions=c.id==="diego"||c.id==="goku"||dossierForms(c.id).length>1;
+ const version=key&&hasVersions?encodeURIComponent(key)+"/":"";
  return "#/"+encodeURIComponent(c.id)+"/"+version+tab;
 }
 function atlasPortrait(entry){
@@ -264,7 +265,7 @@ function atlasPortrait(entry){
 }
 window.T20_CATALOG_VIEW={
  portrait:atlasPortrait,
- dossierHref:(id,key)=>linkFor({id},"overview",key||(id==="diego"?"normal":id==="goku"?"z":defaultForm(id)))
+ dossierHref:(id,key)=>linkFor({id},"overview",key||"")
 };
 function shell(title,number,content,comment){const c=getRoute().character,v=visualFor(c,activeVariant(c.id));return '<header class="section-head section-cover"><div><div class="kicker">O SISTEMA // DOSSIÊ ATIVO</div><h2>'+e(title)+'</h2><span class="section-context">'+e(v.series)+' / '+e(v.motif)+'</span></div><span class="number">'+e(number)+'</span></header>'+content+(comment?note(comment):"")}
 function sourceLink(entry,category){return '<a class="source-link" href="'+url(entry.url)+'" target="_blank" rel="noopener noreferrer"><span><b>'+e(entry.name)+'</b><small>'+e(category||entry.detail||"Referência externa")+'</small></span><i aria-hidden="true">↗</i></a>'}

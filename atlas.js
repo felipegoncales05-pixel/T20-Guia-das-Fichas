@@ -357,6 +357,21 @@ document.addEventListener("input",event=>{
     state.search=event.target.value;state.page=1;updateResults();
   }
 });
+document.addEventListener("focusin",event=>{
+  const target=event.target;
+  const dock=target.closest(".atlas-shell[data-atlas-directory]")?.querySelector("[data-atlas-compact-compare]:not([hidden])");
+  if(!dock||dock.contains(target))return;
+  // Aguarda a rolagem nativa do foco antes de medir a sobreposição da barra.
+  requestAnimationFrame(()=>{
+    if(document.activeElement!==target||dock.hidden)return;
+    const focus=target.getBoundingClientRect();
+    const bar=dock.getBoundingClientRect();
+    const inset=8;
+    if(focus.bottom>bar.top-inset&&focus.top<bar.bottom&&focus.right>bar.left&&focus.left<bar.right){
+      window.scrollBy({top:focus.bottom-bar.top+inset,behavior:"instant"});
+    }
+  });
+});
 document.addEventListener("change",event=>{
   const id=event.target.id;
   if(id==="atlasUniverse"){

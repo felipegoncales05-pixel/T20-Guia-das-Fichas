@@ -297,6 +297,47 @@ async function reviewPortraitDirectory(browser,width,world){
  assert.deepEqual(errors,[]);
  await page.close();
 }
+async function reviewComparisonDockKeyboard(browser,world){
+ const page=await browser.newPage({viewport:{width:320,height:700},reducedMotion:"reduce"});
+ await page.route(/^https?:\/\//,route=>route.abort());
+ await page.goto(site+"#/atlas/"+world,{waitUntil:"load"});
+ await page.locator('[data-atlas-view-switch="list"]').click();
+ await page.locator(".atlas-result [data-atlas-compare]").first().focus();
+ await page.keyboard.press("Space");
+ await page.locator("#atlasComparison:not([hidden])").waitFor();
+ let checked=0;
+ for(let i=0;i<26;i++){
+   await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+   const focused=await page.evaluate(()=>{
+     const target=document.activeElement;
+     if(!target.matches(".atlas-result :is(a,button)"))return null;
+     const bounds=target.getBoundingClientRect();
+     const foreground=document.elementFromPoint((bounds.left+bounds.right)/2,(bounds.top+bounds.bottom)/2);
+     return {label:target.getAttribute("aria-label")||target.textContent,visible:target.contains(foreground)};
+   });
+   if(focused){
+     checked++;
+     assert.ok(focused.visible,world+" · controle em foco encoberto: "+focused.label);
+   }
+   await page.keyboard.press("Tab");
+ }
+ assert.ok(checked>=12,"Deve percorrer os botões e links da lista com a comparação ativa");
+ await page.close();
+}
+async function reviewStoredVariant(browser){
+ const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:"reduce"});
+ await page.route(/^https?:\/\//,route=>route.abort());
+ await page.goto(site+"#/fate-artoria/alter/overview",{waitUntil:"load"});
+ assert.equal(await page.locator("body").getAttribute("data-variant"),"alter");
+ await page.locator(".atlas-dossier-link").click();
+ await page.locator("#atlasSearch").fill("fate-artoria");
+ const card=page.locator(".atlas-result").filter({has:page.locator('[data-atlas-compare="fate-artoria"]')});
+ await card.locator(".atlas-result-actions a").click();
+ await page.locator("#character-title").waitFor();
+ assert.equal(await page.locator("body").getAttribute("data-variant"),"alter",
+   "O Atlas deve voltar à variante selecionada quando o card não especifica uma versão");
+ await page.close();
+}
 (async()=>{
  const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:["--no-sandbox"]});
  try{
@@ -339,11 +380,14 @@ async function reviewPortraitDirectory(browser,width,world){
   for(const width of [320,1440]){
    for(const world of ["honkai-star-rail","cyberpunk"])await reviewPortraitDirectory(browser,width,world);
   }
+  for(const world of ["honkai-star-rail","cyberpunk"])await reviewComparisonDockKeyboard(browser,world);
+  await reviewStoredVariant(browser);
   await reviewMotion(browser,1440,"view");
   await reviewMotion(browser,390,"fallback");
   console.log("OK: 42 rotas em quatro resoluções, 176 capturas e isolamento entre Atlas, dossiê e Laboratório.");
   console.log("OK: entrada, saída, restauração de foco e rolagem, histórico, fallback e movimento reduzido.");
   console.log("OK: Atlas navegável em 375, 768 e 1440px com busca, filtros, comparação e retorno.");
   console.log("OK: Honkai e Cyberpunk em galeria e lista, com retratos locais, reserva, filtros e links reais em 320 e 1440px.");
+  console.log("OK: foco visível com comparação ativa e retorno à variante de Fate selecionada.");
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

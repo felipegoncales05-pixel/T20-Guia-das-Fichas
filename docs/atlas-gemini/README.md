@@ -45,6 +45,6 @@ As fontes Cinzel e Chakra Petch são locais e têm licença SIL OFL 1.1. [Cinzel
 - `node tests/responsive-browser.cjs` confere o catálogo e o Laboratório em 11 tamanhos.
 - `node scripts/build-site.cjs --check` confere os arquivos de produção.
 
-Em uma verificação adicional no Chromium, os 43 links coletados nas galerias abriram os dossiês originais. As duas apresentações passaram em 320 e 1440 px, com foco visível no seletor de continuidade.
+Em uma verificação adicional no Chromium, os 43 links coletados nas galerias abriram os dossiês originais. As duas apresentações passaram em 320 e 1440 px. A revisão também verifica o foco visível com a barra de comparação ativa e o retorno à variante em uso num dossiê de Fate.
 
 As pranchas mostram o Atlas anterior e as duas galerias integradas, com capturas do Chromium. [Desktop](desktop.jpg) · [Celular](celular.jpg)
