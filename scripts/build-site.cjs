@@ -15,7 +15,19 @@ function portraitSources(){
   "./"+entry.asset,{url:entry.source_image||entry.source_url,source:entry.source_page,credit:entry.credit,license:entry.license}
  ]));
  const jojo=Object.fromEntries(readList("assets/card-art/jojo-portrait-sources.json").map(({id,...reference})=>[id,reference]));
- return "/* Fontes de retratos dos manifestos de mídia */\nwindow.T20_PORTRAIT_SOURCES="+JSON.stringify({local,jojo})+";\n";
+ const fate={};
+ for(const {id,key,...entry} of readList("assets/card-art/fate-portrait-sources.json")){
+  const identity=id+"--"+key;
+  if(!/^fate-[a-z0-9-]+$/.test(id)||!(/^[a-z0-9-]+$/).test(key)||Object.hasOwn(fate,identity)||
+   !(/^\.\/assets\/card-art\/fate\/[a-z0-9-]+\.webp$/.test(entry.url)||/^https:\/\//.test(entry.url))||
+   !/^https:\/\//.test(entry.source)||!/^https:\/\//.test(entry.permission)||!entry.credit||!entry.license||
+   !Number.isInteger(entry.width)||entry.width<1||!Number.isInteger(entry.height)||entry.height<1||
+   (entry.url.startsWith("./")&&!fs.existsSync(path.join(root,entry.url)))){
+   throw Error("Origem de retrato Fate inválida: "+identity);
+  }
+  fate[identity]=entry;
+ }
+ return "/* Fontes de retratos dos manifestos de mídia */\nwindow.T20_PORTRAIT_SOURCES="+JSON.stringify({local,jojo,fate})+";\n";
 }
 function assemble(){
  const cssOutput=css.map(p=>"/* "+p+" */\n"+read(p)+"\n").join("");

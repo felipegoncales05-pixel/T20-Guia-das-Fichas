@@ -13,7 +13,7 @@ let visibleCount=PAGE_SIZE,matchingCards=[],loadObserver=null,searchTimer=null;
 const catalogModes={diego:"normal",goku:"z"};
 const e=(v)=>String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const url=(u)=>/^https:\/\//.test(String(u||""))?e(u):"#";
-const imageUrl=(u)=>String(u||"").startsWith("data:image/svg+xml;charset=utf-8,")||/^\.\/assets\/(?:portraits|art|art-optimized|card-art|character-art|planned-art)\/[a-z0-9-]+\.(?:svg|webp|avif|png|jpg)$/.test(String(u||""))?e(u):url(u);
+const imageUrl=(u)=>String(u||"").startsWith("data:image/svg+xml;charset=utf-8,")||/^\.\/assets\/(?:portraits|art|art-optimized|card-art(?:\/fate)?|character-art|planned-art)\/[a-z0-9-]+\.(?:svg|webp|avif|png|jpg)$/.test(String(u||""))?e(u):url(u);
 const icon=(v)=>e(v||"◈");
 const collator=new Intl.Collator("pt-BR",{sensitivity:"base",numeric:true});
 const universeOptions=[
@@ -110,6 +110,7 @@ function mediaNotice(src,recovered){
 }
 const mediaAlt=(notice,alt)=>notice?notice+" · "+alt:alt;
 function displayedMedia(c,src,alt){
+ if(c.catalogCategory==="fate"&&src===c.portrait?.url)return portraitMedia(c,activeVariant(c.id),alt);
  const shown=failedImageSources.has(src)?mediaBackup(c,activeVariant(c.id),src)||src:src;
  const recovered=shown!==src;
  const notice=mediaNotice(shown,recovered);
@@ -266,6 +267,11 @@ const atlasPortraits={
 const canTry=(src,tried)=>src&&!failedImageSources.has(src)&&!tried?.has(src);
 function portraitChoice(c,key,preferred,tried){
  const primary=c.portrait?.url;
+ if(c.catalogCategory==="fate"){
+  const art=window.T20_PORTRAIT_SOURCES?.fate?.[c.id+"--"+key];
+  if(art&&canTry(art.url,tried))return {src:art.url,art};
+  return {src:[primary,c.portrait?.fallback].find(src=>isPoster(src)&&canTry(src,tried))};
+ }
  const service=window.T20_PORTRAIT_RECOVERY;
  const reference=service?.reference(c,key);
  const original=window.T20_PORTRAIT_SOURCES?.local?.[primary];
@@ -285,7 +291,7 @@ function portraitMedia(c,key,alt,{preferred="",attrs="",priority="lazy",atlas=fa
  const {src,lookup,art}=portraitChoice(c,key,preferred);
  if(!src&&!lookup)return '<span class="img-fallback art-recovery" role="img" aria-label="Imagem indisponível para '+e(alt)+'">'+e(c.name)+'</span>';
  const recovered=failedImageSources.has(preferred||c.portrait?.url);
- const [width,height,position]=(art?.width&&art.height?[art.width,art.height]:portraitFrameBySource[src])||
+ const [width,height,position]=(art?.width&&art.height?[art.width,art.height,art.position]:portraitFrameBySource[src])||
   (src&&src===c.portrait?.url&&key===baseVariant(c.id)?window.T20_PORTRAIT_FRAMES?.[c.id]:[])||[];
  const notice=lookup?"":mediaNotice(src,recovered);
  const metadata=' data-media-character="'+e(c.id)+'" data-media-variant="'+e(key)+'" data-media-alt="'+e(alt)+'"'+
@@ -300,11 +306,21 @@ function portraitMedia(c,key,alt,{preferred="",attrs="",priority="lazy",atlas=fa
 function atlasPortrait(entry){
  const key=entry.key||catalogModes[entry.id]||baseVariant(entry.id);
  const record=variants(entry.id).find(form=>form[0]===key)?.[2];
+ if(record?.catalogCategory==="fate"){
+  const {src,art}=portraitChoice(record,key);
+  if(!art)return "";
+  const position=/^\d{1,3}% \d{1,3}%$/.test(art.position)?art.position:"50% 35%";
+  const portrait=image(src,"Retrato de "+record.name+" · "+entry.fateClass,"", 'data-fate-portrait="pending"'+
+   ' width="'+art.width+'" height="'+art.height+'" style="--fate-portrait-position:'+position+'"');
+  return portrait+'<a class="fate-art-credit" href="'+url(art.source)+'" target="_blank" rel="noopener noreferrer"'+
+   ' title="'+e(art.license)+'">Arte · '+e(art.credit)+'</a>';
+ }
  const preferred=key==="principal"?atlasPortraits[entry.id]:undefined;
  return record?portraitMedia(record,key,"Retrato de "+record.name,{atlas:true,preferred}):"";
 }
 window.T20_CATALOG_VIEW={
  portrait:atlasPortrait,
+ selectedVariant:activeVariant,
  dossierHref:(id,key)=>linkFor({id},"overview",key||"")
 };
 function shell(title,number,content,comment){const c=getRoute().character,v=visualFor(c,activeVariant(c.id));return '<header class="section-head section-cover"><div><div class="kicker">O SISTEMA // DOSSIÊ ATIVO</div><h2>'+e(title)+'</h2><span class="section-context">'+e(v.series)+' / '+e(v.motif)+'</span></div><span class="number">'+e(number)+'</span></header>'+content+(comment?note(comment):"")}
@@ -745,28 +761,46 @@ function loadVisiblePortrait(im){
  const record=variants(id).find(form=>form[0]===key)?.[2];
  if(record)nextPortrait(im,record,key);
 }
+const fatePortraitTimers=new WeakMap();
+function stopFatePortraitTimer(im){
+ clearTimeout(fatePortraitTimers.get(im));
+ fatePortraitTimers.delete(im);
+}
+function waitForFatePortrait(im){
+ const timeout=setTimeout(()=>{
+  rememberFailedImage(im.getAttribute("src"));
+  stopFatePortraitTimer(im);
+  im.remove();
+ },12000);
+ fatePortraitTimers.set(im,timeout);
+}
 const portraitObserver=typeof IntersectionObserver==="function"?new IntersectionObserver(entries=>{
  for(const entry of entries)if(entry.isIntersecting){
   portraitObserver.unobserve(entry.target);
-  loadVisiblePortrait(entry.target);
+  if(entry.target.hasAttribute("data-fate-portrait"))waitForFatePortrait(entry.target);
+  else loadVisiblePortrait(entry.target);
  }
 },{rootMargin:"120px"}):null;
-const pendingPortraits='img[data-portrait-lookup="pending"]';
+const pendingPortraits='img[data-portrait-lookup="pending"],img[data-fate-portrait="pending"]';
 function watchPortraits(node){
  if(!node.querySelectorAll)return;
  const images=node.matches?.(pendingPortraits)?[node]:node.querySelectorAll(pendingPortraits);
  for(const im of images){
   if(!im.isConnected)continue;
   if(portraitObserver)portraitObserver.observe(im);
+  else if(im.hasAttribute("data-fate-portrait"))waitForFatePortrait(im);
   else loadVisiblePortrait(im);
  }
 }
 if(typeof MutationObserver==="function")new MutationObserver(mutations=>{
  for(const mutation of mutations){
   for(const added of mutation.addedNodes)watchPortraits(added);
-  if(portraitObserver)for(const removed of mutation.removedNodes){
-   if(removed.matches?.(pendingPortraits))portraitObserver.unobserve(removed);
-   for(const im of removed.querySelectorAll?.(pendingPortraits)||[])portraitObserver.unobserve(im);
+  for(const removed of mutation.removedNodes){
+   const images=removed.matches?.(pendingPortraits)?[removed]:removed.querySelectorAll?.(pendingPortraits)||[];
+   for(const im of images){
+    portraitObserver?.unobserve(im);
+    if(im.hasAttribute("data-fate-portrait"))stopFatePortraitTimer(im);
+   }
   }
  }
 }).observe(root,{childList:true,subtree:true});
@@ -780,6 +814,11 @@ document.addEventListener("error",evt=>{
   im.remove();return;
  }
  if(im.closest(".capri-hud")){im.remove();return}
+ if(im.hasAttribute("data-fate-portrait")){
+  rememberFailedImage(im.getAttribute("src"));
+  stopFatePortraitTimer(im);
+  im.remove();return;
+ }
  if(!im.dataset.mediaAlt)return;
  const original=im.getAttribute("src")||"";
  rememberFailedImage(original);
@@ -804,6 +843,17 @@ document.addEventListener("error",evt=>{
 document.addEventListener("load",evt=>{
  const im=evt.target;
  if(typeof HTMLImageElement!=="undefined"&&im instanceof HTMLImageElement){
+  if(im.hasAttribute("data-fate-portrait")){
+   im.decode().then(()=>{
+    stopFatePortraitTimer(im);
+    if(im.isConnected&&im.naturalWidth)im.dataset.fatePortrait="ready";
+   }).catch(()=>{
+    rememberFailedImage(im.getAttribute("src"));
+    stopFatePortraitTimer(im);
+    im.remove();
+   });
+   return;
+  }
   const label=im.nextElementSibling;
   if(label?.classList.contains("media-reserve")){
    const notice=mediaNotice(im.getAttribute("src"),im.dataset.recovered==="true");
