@@ -273,7 +273,10 @@ async function verifyMedia(browser) {
   await image.waitFor({ state: "detached" });
   assert.ok(await reserve.isVisible());
   await variant(record, "lancer").click();
-  assert.equal(await image.count(), 0, "A URL com falha não é requisitada novamente");
+  assert.equal(await record.locator("img[data-fate-portrait]").count(), 0,
+    "Uma URL de retrato com falha não pode ser requisitada novamente");
+  assert.equal(await record.locator("img.fate-dossier-poster").count(), 1,
+    "Após falha, o mesmo pôster editorial do dossiê assume a reserva visual");
   assert.equal(failedRequests, 1);
   await variant(record, "principal").click();
   for (const layout of ["database", "spirit", "saint"]) {
