@@ -257,11 +257,11 @@ const portraitFrameBySource={
  "./assets/card-art/diego.webp":[600,759],
  "./assets/card-art/diego-alternative.webp":[600,810],
  "./assets/card-art/zzz-remielle.webp":[383,680],
- "./assets/card-art/zzz-miyabi-cosplay.webp":[480,480]
+ "./assets/card-art/zzz-miyabi-icon.png":[142,142]
 };
 const atlasPortraits={
  "zzz-remielle":"./assets/card-art/zzz-remielle.webp",
- "zzz-miyabi":"./assets/card-art/zzz-miyabi-cosplay.webp"
+ "zzz-miyabi":"./assets/card-art/zzz-miyabi-icon.png"
 };
 const canTry=(src,tried)=>src&&!failedImageSources.has(src)&&!tried?.has(src);
 function portraitChoice(c,key,preferred,tried){

@@ -353,7 +353,7 @@
   line-height:1.45;
 }
 .zzz-v2-section .zzz-v2-credit a {color:inherit;text-underline-offset:2px}
-.zzz-v2-section .zzz-v2-card:not(:has(img[src="./assets/card-art/zzz-miyabi-cosplay.webp"])) .zzz-v2-credit {display:none}
+.zzz-v2-section .zzz-v2-card:not(:has(img[src="./assets/card-art/zzz-miyabi-icon.png"])) .zzz-v2-credit {display:none}
 .zzz-v2-section .zzz-v2-card .atlas-result-actions {
   margin-top:auto;
   display:flex;

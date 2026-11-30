@@ -241,12 +241,11 @@
   },
   {
     "id": "zzz-miyabi",
-    "asset": "assets/card-art/zzz-miyabi-cosplay.webp",
-    "source_image": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Hoshimi_Miyabi_cosplay_during_Zenless_Zone_Zero_%28ZZZ%29_Graffiti_Drip_Fest_%282024-07-12%29.jpg",
-    "source_page": "https://commons.wikimedia.org/wiki/File:Hoshimi_Miyabi_cosplay_during_Zenless_Zone_Zero_(ZZZ)_Graffiti_Drip_Fest_(2024-07-12).jpg",
-    "credit": "© VulcanSphere / Wikimedia Commons / CC BY 4.0. Cosplay por Kaila Reina.",
-    "license": "https://creativecommons.org/licenses/by/4.0/",
-    "note": "Foto de cosplay no Graffiti Drip Fest, recortada e redimensionada em WebP (480 × 480) para o Atlas."
+    "asset": "assets/card-art/zzz-miyabi-icon.png",
+    "source_image": "https://raw.githubusercontent.com/m4urlclo0/ZZZ-Assets/main/Assets/UI/IconRoleCircle13.png",
+    "source_page": "https://github.com/m4urlclo0/ZZZ-Assets/blob/main/Assets/UI/IconRoleCircle13.png",
+    "credit": "Arte do jogo Zenless Zone Zero © HoYoverse; arquivo extraído de ZZZ-Assets, acervo sem licença de redistribuição declarada.",
+    "note": "Ícone circular da personagem Hoshimi Miyabi (142 × 142 PNG), confirmado visualmente; substitui a fotografia de cosplay. Uso não oficial sujeito aos direitos dos titulares."
   },
   {
     "id": "zzz-remielle",

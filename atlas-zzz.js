@@ -64,12 +64,13 @@
     </div></div>`;
   }
 
-  const portraitPath = "./assets/card-art/zzz-miyabi-cosplay.webp";
+  const portraitPath = "./assets/card-art/zzz-miyabi-icon.png";
   function imageCredit(item) {
     const credit = window.T20_PORTRAIT_SOURCES?.local?.[portraitPath];
-    if (item.id !== "zzz-miyabi" || item.key && item.key !== "principal" || !credit?.license) return "";
-    return `<p class="zzz-v2-credit">Cosplay de Kaila Reina · <a href="${escape(credit.source)}" target="_blank" rel="noopener noreferrer">© VulcanSphere / Wikimedia Commons</a> /
-      <a href="${escape(credit.license)}" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · foto recortada e redimensionada</p>`;
+    if (item.id !== "zzz-miyabi" || (item.key && item.key !== "principal") || !credit?.source) return "";
+    return `<p class="zzz-v2-credit">Retrato original de Miyabi · © HoYoverse ·
+      <a href="${escape(credit.source)}" target="_blank" rel="noopener noreferrer">Fonte: ZZZ-Assets</a>
+      · uso não oficial; permissões de redistribuição não declaradas no acervo</p>`;
   }
 
   function card(item, {href, portrait, variants, actions, selected}) {

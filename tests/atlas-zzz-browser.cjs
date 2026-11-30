@@ -10,7 +10,7 @@ const route = "#/atlas/zenless-zone-zero";
 const widths = [360, 390, 768, 1024, 1440];
 const screenshots = process.env.T20_ZZZ_SCREENSHOTS;
 const portraits = {
-  "zzz-miyabi": ["Hoshimi Miyabi", "./assets/card-art/zzz-miyabi-cosplay.webp", [480, 480]],
+  "zzz-miyabi": ["Hoshimi Miyabi", "./assets/card-art/zzz-miyabi-icon.png", [142, 142]],
   "zzz-remielle": ["Remielle Dan", "./assets/card-art/zzz-remielle.webp", [383, 680]]
 };
 const shell = page => page.locator('.zzz-v2-section[data-atlas-directory="zzz"]');
@@ -78,7 +78,7 @@ async function exercise(page, width) {
     nodes.map(node => node.dataset.atlasRecord))).sort(), Object.keys(portraits).sort());
   await assertPortraits(page);
   await assertLayout(page, "V2", true);
-  assert.match(await card(page,"zzz-miyabi").locator(".zzz-v2-credit").textContent(), /VulcanSphere.*CC BY 4.0/s);
+  assert.match(await card(page,"zzz-miyabi").locator(".zzz-v2-credit").textContent(), /HoYoverse.*ZZZ-Assets/s);
   await capture(page, width, "v2");
 
   await active(page,"data-atlas-zzz-layout","v1").click();
