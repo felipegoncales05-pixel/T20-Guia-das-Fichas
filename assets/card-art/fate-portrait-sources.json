@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "id": "fate-jeanne",
+    "key": "principal",
+    "url": "./assets/card-art/fate/fate-jeanne--principal.jpg",
+    "source": "https://www.deviantart.com/kikoldraws/art/Ruler-Jeanne-d%27Arc-684652980",
+    "permission": "https://www.deviantart.com/kikoldraws/art/Ruler-Jeanne-d%27Arc-684652980",
+    "credit": "Liang Xing (Kikoldraws)",
+    "license": "CC BY-NC-ND 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/3.0/",
+    "width": 750,
+    "height": 1000
+  }
+]

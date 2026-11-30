@@ -19,8 +19,9 @@ function portraitSources(){
  for(const {id,key,...entry} of readList("assets/card-art/fate-portrait-sources.json")){
   const identity=id+"--"+key;
   if(!/^fate-[a-z0-9-]+$/.test(id)||!(/^[a-z0-9-]+$/).test(key)||Object.hasOwn(fate,identity)||
-   !(/^\.\/assets\/card-art\/fate\/[a-z0-9-]+\.webp$/.test(entry.url)||/^https:\/\//.test(entry.url))||
+   !(/^\.\/assets\/card-art\/fate\/[a-z0-9-]+\.(?:webp|jpg|png)$/.test(entry.url)||/^https:\/\//.test(entry.url))||
    !/^https:\/\//.test(entry.source)||!/^https:\/\//.test(entry.permission)||!entry.credit||!entry.license||
+   !/^https:\/\//.test(entry.licenseUrl)||
    !Number.isInteger(entry.width)||entry.width<1||!Number.isInteger(entry.height)||entry.height<1||
    (entry.url.startsWith("./")&&!fs.existsSync(path.join(root,entry.url)))){
    throw Error("Origem de retrato Fate inválida: "+identity);

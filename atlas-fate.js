@@ -56,10 +56,12 @@ function medallion(item){
 }
 function media(item,portrait){
   const initials=item.name.split(/[\s—]+/).slice(0,2).map(word=>Array.from(word)[0]).join("");
+  const credit=portrait&&window.T20_CATALOG_VIEW?.fatePortraitCredit?.(item.id,item.key);
   return '<figure class="fate-portrait"><div class="fate-portrait-stage">'+portrait+
     '<div class="fate-reserve" role="img" aria-label="Retrato pendente de '+escape(item.name)+' · '+escape(item.fateClass)+
     '"><span aria-hidden="true">'+escape(initials)+'</span><small aria-hidden="true">Retrato pendente</small></div></div>'+
-    '<figcaption>'+escape(item.fateClass||"Classe Fate não cadastrada")+'</figcaption></figure>';
+    '<figcaption>'+escape(item.fateClass||"Classe Fate não cadastrada")+'</figcaption>'+
+    (credit?'<span class="fate-art-credit">'+credit+'</span>':"")+'</figure>';
 }
 function details(item,compare=false){
   return '<dl class="fate-data"><div><dt>Classe T20</dt><dd>'+escape(item.className)+'</dd></div>'+

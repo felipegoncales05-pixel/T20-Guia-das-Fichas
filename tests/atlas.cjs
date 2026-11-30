@@ -2,6 +2,7 @@
 const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const path=require("node:path");
+const {createHash}=require("node:crypto");
 const vm=require("node:vm");
 const {js}=require("../scripts/build-site.cjs");
 const root=path.resolve(__dirname,"..");
@@ -67,6 +68,16 @@ assert.equal(new Set(fateForms.map(([id,key])=>id+"--"+key)).size,148);
 const fateMedia=JSON.parse(fs.readFileSync(path.join(root,"assets/card-art/fate-portrait-sources.json"),"utf8"));
 assert.deepEqual(fateMedia.map(row=>row.id+"--"+row.key).sort(),
   mediaAudit.filter(row=>row.estado==="validado").map(row=>row.id+"--"+row.key).sort());
+for(const source of fateMedia){
+  const audited=mediaAudit.find(row=>row.id===source.id&&row.key===source.key);
+  assert.equal(source.source,audited.origemURL);
+  assert.equal(source.licenseUrl,audited.licençaURL);
+  if(!audited.retratoLocal)continue;
+  assert.equal(source.url,"./"+audited.retratoLocal);
+  const bytes=fs.readFileSync(path.join(root,audited.retratoLocal));
+  assert.equal(bytes.length,audited.bytes);
+  assert.equal(createHash("sha256").update(bytes).digest("hex"),audited.sha256,"O arquivo deve preservar os bytes auditados");
+}
 assert.ok(index.indexOf("atlas-fate.js")<index.indexOf("atlas.js"));
 const zenless=items.filter(item=>item.universeSlug==="zenless-zone-zero");
 assert.deepEqual(Array.from(zenless,item=>[item.id,item.faction.id,item.editions.length]).sort(),

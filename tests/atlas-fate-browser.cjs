@@ -8,6 +8,9 @@ const { chromium } = require("playwright");
 const site = pathToFileURL(path.resolve(__dirname, "../index.html")).href;
 const baseline = process.env.T20_FATE_BASELINE;
 const captures = process.env.T20_FATE_SCREENSHOTS;
+const portraitSources = require("../assets/card-art/fate-portrait-sources.json");
+const mediaAudit = require("../docs/atlas-fate/media-audit.json").registros;
+const fixtureArt = '<svg xmlns="http://www.w3.org/2000/svg" width="360" height="480"><path fill="#bad8e3" d="M0 0h360v480H0z"/><circle cx="180" cy="170" r="70" fill="#193957"/></svg>';
 const widths = [360, 390, 768, 1024, 1440];
 const card = (page, id) => page.locator('[data-atlas-record="fate-' + id + '"]');
 const link = card => card.locator(".atlas-result-actions a");
@@ -68,7 +71,10 @@ async function verifyViewport(browser, width) {
   assert.equal(await page.locator("[data-atlas-record]").count(), 12);
   assert.equal(await page.locator(".fate-hero-stats dd").allTextContents().then(value => value.join("/")), "98/50/10");
   assert.equal(await classChip(page, "Saber").getAttribute("aria-label"), "Saber · 18 dossiês");
-  assert.equal(await page.locator("#atlasResults img").count(), 0);
+  const expectedPortraits = await page.locator("#atlasResults [data-fate-key]").evaluateAll((cards, sources) =>
+    cards.filter(element => sources.some(source => source.id === element.dataset.atlasRecord && source.key === element.dataset.fateKey)).length,
+    portraitSources);
+  assert.equal(await page.locator("#atlasResults img").count(), expectedPortraits);
   await noOverflow(page, "Cabeçalho");
   await capture(page, "depois", null);
 
@@ -206,8 +212,7 @@ async function verifyMedia(browser) {
     }
     if (url.endsWith("offline.svg")) return route.abort("internetdisconnected");
     // Arquivo geométrico usado apenas pelo teste, sem representar personagem.
-    const body = '<svg xmlns="http://www.w3.org/2000/svg" width="360" height="480"><path fill="#bad8e3" d="M0 0h360v480H0z"/><circle cx="180" cy="170" r="70" fill="#193957"/></svg>';
-    return route.fulfill({ contentType: "image/svg+xml", body });
+    return route.fulfill({ contentType: "image/svg+xml", body: fixtureArt });
   });
   await page.goto(site + "#/atlas/fate");
   await page.evaluate(url => {
@@ -289,11 +294,184 @@ async function verifyMedia(browser) {
   console.log("OK mídia em Chromium · decode, lentidão, 404, rede indisponível e cache de falha");
 }
 
+async function verifyPublishedPortraits(browser, width) {
+  if (!portraitSources.length) return;
+  const page = await browser.newPage({ viewport: { width, height: width === 390 ? 920 : 1040 }, reducedMotion: "reduce" });
+  const allowedUrls = new Set(portraitSources.map(art => art.url));
+  await page.route(/^https?:\/\//, route => allowedUrls.has(route.request().url()) ? route.continue() : route.abort());
+  try {
+    await page.goto(site + "#/atlas/fate");
+    for (const art of portraitSources) {
+      const identity = mediaAudit.find(item => item.id === art.id && item.key === art.key);
+      const record = page.locator('[data-atlas-record="' + art.id + '"]');
+      const stage = record.locator(".fate-portrait-stage");
+      const image = record.locator('img[data-fate-portrait="ready"]');
+      const credit = record.locator(".fate-art-credit");
+      await search(page, art.id);
+      const switcher = variant(record, art.key);
+      if (await switcher.count()) await switcher.click();
+      assert.equal(await record.getAttribute("data-fate-key"), identity.key);
+      assert.equal(await record.locator("figcaption").textContent(), identity.classeFate);
+      for (const layout of ["saint", "database", "spirit"]) {
+        await page.locator('[data-atlas-fate-layout="' + layout + '"]').click();
+        await stage.scrollIntoViewIfNeeded();
+        await image.waitFor();
+        const metrics = await image.evaluate(async element => {
+          await element.decode();
+          const style = getComputedStyle(element);
+          const bounds = element.getBoundingClientRect();
+          const frame = element.parentElement.getBoundingClientRect();
+          return {
+            src: element.currentSrc, naturalSize: [element.naturalWidth, element.naturalHeight],
+            fit: style.objectFit, opacity: style.opacity, clipPath: style.clipPath,
+            inFrame: bounds.width > 0 && bounds.height > 0 &&
+              bounds.left >= frame.left && bounds.right <= frame.right &&
+              bounds.top >= frame.top && bounds.bottom <= frame.bottom
+          };
+        });
+        assert.deepEqual(metrics, {
+          src: new URL(art.url, site).href, naturalSize: [art.width, art.height],
+          fit: "contain", opacity: "1", clipPath: "none", inFrame: true
+        });
+        assert.equal(await image.getAttribute("alt"), "Retrato de " + identity.nome + " · " + identity.classeFate);
+        assert.equal(await credit.getByRole("link", { name: "Arte · " + art.credit }).getAttribute("href"), art.source);
+        assert.equal(await credit.getByRole("link", { name: art.license }).getAttribute("href"), art.licenseUrl);
+        assert.ok(await credit.isVisible());
+        await noOverflow(page, art.id + " · " + layout);
+        await capture(page, "real-" + art.id + "-" + art.key + "-" + layout, '[data-atlas-record="' + art.id + '"]');
+      }
+      // A arte deve pertencer apenas à forma cadastrada.
+      for (const key of await record.locator("[data-atlas-variant]").evaluateAll(buttons => buttons.map(button => button.dataset.atlasVariant))) {
+        if (portraitSources.some(source => source.id === art.id && source.key === key)) continue;
+        await variant(record, key).click();
+        assert.equal(await record.locator("[data-fate-portrait]").count(), 0);
+        assert.ok(await record.locator(".fate-reserve").isVisible());
+      }
+      if (await switcher.count()) await switcher.click();
+      await link(record).click();
+      await page.locator("#character-title").waitFor();
+      assert.equal(await page.locator(".hero-portrait img").getAttribute("src"), art.url);
+      const dossierLicense = page.locator(".media-caption").getByRole("link", { name: art.license, exact: true }).first();
+      assert.equal(await dossierLicense.getAttribute("href"), art.licenseUrl);
+      await page.goBack();
+      await page.locator(".fate-archive-root").waitFor();
+    }
+  } finally {
+    await page.close();
+  }
+  console.log("OK acervo publicado · " + portraitSources.length + " retrato(s) real(is) em " + width + "px · decode, créditos, forma e enquadramento");
+}
+
+async function verifyPortraitDeadline(browser) {
+  const page = await browser.newPage({ viewport: { width: 390, height: 920 }, reducedMotion: "reduce" });
+  await page.clock.install();
+  await page.addInitScript(() => {
+    const queued = new WeakMap();
+    window.deliverFateIntersection = element => {
+      const deliver = queued.get(element);
+      queued.delete(element);
+      if (!deliver) throw Error("Interseção não observada");
+      deliver();
+    };
+    const NativeObserver = window.IntersectionObserver;
+    window.IntersectionObserver = class extends NativeObserver {
+      constructor(deliver, options) {
+        super(deliver, options);
+        this.deliver = deliver;
+      }
+      observe(target) {
+        if (!target.matches('img[data-fate-portrait]')) return super.observe(target);
+        // Preserva a notificação já enfileirada mesmo após unobserve().
+        queued.set(target, () => this.deliver([{ target, isIntersecting: true }], this));
+      }
+    };
+  });
+  const fixture = new URL("https://fixture.invalid/");
+  const delayed = new Map();
+  await page.route(/^https?:\/\//, async route => {
+    const url = new URL(route.request().url());
+    if (url.origin !== fixture.origin) return route.abort();
+    if (url.pathname !== "/early.svg") {
+      const released = await new Promise(resolve => delayed.set(url.pathname, resolve));
+      if (!released) return route.abort().catch(() => {});
+    }
+    return route.fulfill({ contentType: "image/svg+xml", body: fixtureArt });
+  });
+  try {
+    await page.goto(site + "#/atlas/fate");
+    await page.evaluate(url => {
+      window.T20_PORTRAIT_SOURCES.fate["fate-artoria--principal"] =
+        { url, source: url, credit: "Imagem de teste", license: "Teste", width: 360, height: 480 };
+    }, new URL("early.svg", fixture).href);
+    await search(page, "artoria pendragon");
+    const record = card(page, "artoria");
+    const stage = record.locator(".fate-portrait-stage");
+    const image = record.locator("img");
+    const ready = record.locator('img[data-fate-portrait="ready"]');
+    const pending = record.locator('img[data-fate-portrait="pending"]');
+    const intersect = () => image.evaluate(element => window.deliverFateIntersection(element));
+    const changeSource = async file => {
+      const url = new URL(file, fixture).href;
+      await Promise.all([
+        page.waitForRequest(url),
+        image.evaluate((element, src) => { element.src = src; }, url)
+      ]);
+      await pending.waitFor();
+      await intersect();
+    };
+
+    // Carrega o retrato antes de o card entrar na área visível e entrega a
+    // interseção depois de o navegador ter decodificado o arquivo.
+    assert.ok(await stage.evaluate(element => element.getBoundingClientRect().top > window.innerHeight));
+    await image.evaluate(element => { element.loading = "eager"; });
+    await ready.waitFor();
+    await stage.scrollIntoViewIfNeeded();
+    await intersect();
+    await page.clock.fastForward(12_001);
+    assert.equal(await ready.count(), 1, "A interseção após o decode não pode iniciar um prazo");
+    assert.deepEqual(await ready.evaluate(async element => {
+      await element.decode();
+      return [element.naturalWidth, element.naturalHeight, getComputedStyle(element).opacity];
+    }), [360, 480, "1"]);
+    assert.ok(await record.locator(".fate-art-credit").isVisible());
+
+    await changeSource("superseded.svg");
+    await page.clock.fastForward(9_000);
+    await changeSource("replacement.svg");
+    await page.clock.fastForward(3_001);
+    assert.equal(await pending.count(), 1, "O prazo anterior não pode remover a fonte atual");
+    delayed.get("/replacement.svg")(true);
+    await ready.waitFor();
+    assert.equal(await ready.getAttribute("src"), new URL("replacement.svg", fixture).href);
+
+    await changeSource("detached.svg");
+    await search(page, "mash kyrielight");
+    await page.clock.fastForward(12_001);
+    assert.equal(await record.count(), 0);
+    assert.ok(await page.evaluate(() =>
+      Object.values(sessionStorage).every(value => !/early\.svg|superseded\.svg|replacement\.svg|detached\.svg/.test(value))));
+
+    await search(page, "artoria pendragon");
+    await ready.waitFor();
+    await changeSource("deadline.svg");
+    await page.clock.fastForward(12_001);
+    assert.equal(await image.count(), 0, "O prazo ainda remove uma fonte que não respondeu");
+    assert.ok(await record.locator(".fate-reserve").isVisible());
+    assert.ok(await link(record).isEnabled());
+  } finally {
+    for (const release of delayed.values()) release(false);
+    await page.close();
+  }
+  console.log("OK temporização de Chaldea · decode antes da interseção, troca de src, remoção e prazo ativo");
+}
+
 (async () => {
   const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_PATH || undefined, args: ["--no-sandbox"] });
   try {
+    await verifyPortraitDeadline(browser);
     for (const width of widths) await verifyViewport(browser, width);
     await verifyMedia(browser);
+    for (const width of [390, 1440]) await verifyPublishedPortraits(browser, width);
   } finally {
     await browser.close();
   }
