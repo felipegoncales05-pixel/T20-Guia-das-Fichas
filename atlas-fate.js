@@ -62,7 +62,7 @@ function dossierPoster(item){
     ' (arte simbólica, não é retrato do Servo)" width="600" height="840" loading="lazy" decoding="async">';
 }
 function media(item,portrait){
-  const initials=item.name.split(/[\\s—]+/).slice(0,2).map(word=>Array.from(word)[0]).join("");
+  const initials=item.name.split(/[\s—]+/).slice(0,2).map(word=>Array.from(word)[0]).join("");
   const credit=portrait&&window.T20_CATALOG_VIEW?.fatePortraitCredit?.(item.id,item.key);
   const poster=portrait?"":dossierPoster(item);
   return '<figure class="fate-portrait"><div class="fate-portrait-stage">'+portrait+poster+
