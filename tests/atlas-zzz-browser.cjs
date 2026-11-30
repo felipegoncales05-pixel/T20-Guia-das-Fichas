@@ -146,7 +146,7 @@ async function verifySlowPortrait(browser) {
     await page.route(/^https?:\/\//, network=>network.abort());
     let release;
     const delay=new Promise(resolve=>{release=resolve;});
-    await page.route("**/assets/card-art/zzz-miyabi-cosplay.webp",async network=>{
+    await page.route("**/assets/card-art/zzz-miyabi-icon.png",async network=>{
       await delay;
       await network.continue();
     });
@@ -170,7 +170,7 @@ async function verifyBrokenPortrait(browser) {
   const page=await browser.newPage({viewport:{width:390,height:1000}});
   try {
     await page.route(/^https?:\/\//, network=>network.abort());
-    await page.route("**/assets/card-art/zzz-miyabi-cosplay.webp", network=>network.abort());
+    await page.route("**/assets/card-art/zzz-miyabi-icon.png", network=>network.abort());
     await page.goto(site+route);
     const entry=card(page,"zzz-miyabi");
     await entry.locator(".zzz-v2-portrait-circle").scrollIntoViewIfNeeded();
