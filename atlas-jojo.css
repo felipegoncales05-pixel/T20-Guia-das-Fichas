@@ -1,0 +1,445 @@
+/* Edição de coleção de JoJo. Cada parte imprime a sua própria capa e lombada. */
+.atlas-shell[data-atlas-directory=jojo] {
+  --jojo-paper:#f7f3eb;
+  --jojo-sheet:#fffdf9;
+  --jojo-stock:#f0ebe1;
+  --jojo-ink:#171419;
+  --jojo-muted:#514956;
+  --jojo-accent:#741a72;
+  --jojo-poster:#9b215b;
+  --jojo-ribbon:#edbd59;
+  --jojo-display:"Atlas Cinzel",Georgia,serif;
+  --jojo-hero:linear-gradient(133deg,#171419 12%,#41164a 62%,#691849);
+  --directory-bg:var(--jojo-paper);
+  --directory-panel:var(--jojo-sheet);
+  --directory-field:var(--jojo-stock);
+  --directory-ink:var(--jojo-ink);
+  --directory-muted:var(--jojo-muted);
+  --directory-accent:var(--jojo-accent);
+  --directory-select:var(--jojo-poster);
+  --directory-line:var(--jojo-ink);
+  --directory-title:var(--jojo-display);
+  --directory-label:var(--body);
+  --directory-radius:0px;
+  --directory-columns:4;
+  color-scheme:light;
+  background:radial-gradient(circle at 2px 2px,#23132927 1px,transparent 1.25px) 0 0 / 18px 18px,var(--jojo-paper);
+}
+.atlas-shell[data-atlas-directory=jojo][data-atlas-theme$="/phantom-blood"],
+.atlas-shell[data-atlas-directory=jojo] .atlas-result[data-atlas-theme$="/phantom-blood"] {
+  --jojo-paper:#eef0f5;
+  --jojo-stock:#e3e7f0;
+  --jojo-accent:#1e2d5a;
+  --jojo-poster:#9c2432;
+  --jojo-ribbon:#e8b867;
+  --jojo-hero:linear-gradient(133deg,#10172b 12%,#1e2d5a 62%,#4d1924);
+}
+.atlas-shell[data-atlas-directory=jojo][data-atlas-theme$="/battle-tendency"],
+.atlas-shell[data-atlas-directory=jojo] .atlas-result[data-atlas-theme$="/battle-tendency"] {
+  --jojo-paper:#f6f1e6;
+  --jojo-stock:#ebe3d3;
+  --jojo-accent:#205c48;
+  --jojo-poster:#8f351d;
+  --jojo-ribbon:#ffc361;
+  --jojo-display:var(--head);
+  --jojo-hero:linear-gradient(133deg,#102e26 12%,#1d5b46 62%,#7e301b);
+}
+.atlas-shell[data-atlas-directory=jojo][data-atlas-theme$="/stardust-crusaders"],
+.atlas-shell[data-atlas-directory=jojo] .atlas-result[data-atlas-theme$="/stardust-crusaders"] {
+  --jojo-paper:#f3f0ea;
+  --jojo-stock:#e7e2d8;
+  --jojo-accent:#2c2459;
+  --jojo-poster:#72440d;
+  --jojo-ribbon:#f9c65e;
+  --jojo-hero:linear-gradient(133deg,#18142e 12%,#2c2459 62%,#624116);
+}
+.atlas-shell[data-atlas-directory=jojo][data-atlas-theme$="/diamond-is-unbreakable"],
+.atlas-shell[data-atlas-directory=jojo] .atlas-result[data-atlas-theme$="/diamond-is-unbreakable"] {
+  --jojo-paper:#f5f2f9;
+  --jojo-stock:#eae3f3;
+  --jojo-accent:#553388;
+  --jojo-poster:#196771;
+  --jojo-ribbon:#ff99ca;
+  --jojo-display:Georgia,serif;
+  --jojo-hero:linear-gradient(133deg,#291747 12%,#573287 62%,#15515a);
+}
+.atlas-shell[data-atlas-directory=jojo][data-atlas-theme$="/golden-wind"],
+.atlas-shell[data-atlas-directory=jojo] .atlas-result[data-atlas-theme$="/golden-wind"] {
+  --jojo-paper:#faf4eb;
+  --jojo-stock:#f2e7d5;
+  --jojo-accent:#8f1d45;
+  --jojo-poster:#254d3a;
+  --jojo-ribbon:#f8cb69;
+  --jojo-display:Georgia,serif;
+  --jojo-hero:linear-gradient(133deg,#3a1224 12%,#7f2045 62%,#5c4020);
+}
+.atlas-shell[data-atlas-directory=jojo][data-atlas-theme$="/stone-ocean"],
+.atlas-shell[data-atlas-directory=jojo] .atlas-result[data-atlas-theme$="/stone-ocean"] {
+  --jojo-paper:#eff6f5;
+  --jojo-stock:#e0efed;
+  --jojo-accent:#125d54;
+  --jojo-poster:#97305f;
+  --jojo-ribbon:#a9efb9;
+  --jojo-display:var(--head);
+  --jojo-hero:linear-gradient(133deg,#102e2b 12%,#22594f 62%,#742246);
+}
+.atlas-shell[data-atlas-directory=jojo][data-atlas-theme$="/steel-ball-run"],
+.atlas-shell[data-atlas-directory=jojo] .atlas-result[data-atlas-theme$="/steel-ball-run"] {
+  --jojo-paper:#f5efe2;
+  --jojo-stock:#ebe1ce;
+  --jojo-accent:#2e6028;
+  --jojo-poster:#653c23;
+  --jojo-ribbon:#f3a8ce;
+  --jojo-display:Georgia,serif;
+  --jojo-hero:linear-gradient(123deg,#37251b 12%,#523822 54%,#263f24);
+}
+.atlas-shell[data-atlas-directory=jojo][data-atlas-theme$="/jojolion"],
+.atlas-shell[data-atlas-directory=jojo] .atlas-result[data-atlas-theme$="/jojolion"] {
+  --jojo-paper:#f2f5fa;
+  --jojo-stock:#e3e9f4;
+  --jojo-accent:#244b83;
+  --jojo-poster:#9d305b;
+  --jojo-ribbon:#ffaccc;
+  --jojo-hero:linear-gradient(133deg,#14243a 12%,#244b83 62%,#6a2547);
+}
+.atlas-shell[data-atlas-directory=jojo][data-atlas-theme$="/the-jojolands"],
+.atlas-shell[data-atlas-directory=jojo] .atlas-result[data-atlas-theme$="/the-jojolands"] {
+  --jojo-paper:#eff6f8;
+  --jojo-stock:#dfeef2;
+  --jojo-accent:#195970;
+  --jojo-poster:#8b3f31;
+  --jojo-ribbon:#a6e888;
+  --jojo-display:var(--head);
+  --jojo-hero:linear-gradient(133deg,#13323c 12%,#20546c 62%,#763e36);
+}
+.atlas-shell[data-atlas-directory=jojo][data-atlas-theme$="/steel-ball-run"] {
+  background:
+    linear-gradient(90deg,#653c2319 1px,transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(#653c2319 1px,transparent 1px) 0 0 / 44px 44px,
+    var(--jojo-paper);
+}
+
+.atlas-shell[data-atlas-directory=jojo] .atlas-trail :is(a,span) {color:var(--jojo-accent)}
+.atlas-shell[data-atlas-directory=jojo] .atlas-directory-hero {
+  border:2px solid var(--jojo-ink);
+  background:var(--jojo-hero);
+  box-shadow:4px 4px 0 var(--jojo-ink);
+}
+.atlas-shell[data-atlas-directory=jojo] .atlas-directory-hero::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:linear-gradient(118deg,transparent 63%,#fff1 63%,#fff1 69%,transparent 69%,transparent 71%,#fff1 71%,#fff1 72%,transparent 72%);
+}
+.atlas-shell[data-atlas-directory=jojo] .atlas-directory-hero :is(.atlas-world-copy,.atlas-directory-tools) {z-index:1}
+.atlas-shell[data-atlas-directory=jojo] .atlas-directory-hero .atlas-world-copy h1 {
+  color:#fffdf9;
+  font-weight:800;
+  font-size:clamp(2rem,5.25vw,4.8rem);
+  letter-spacing:-.035em;
+  font-style:normal;
+  text-transform:uppercase;
+  overflow-wrap:anywhere;
+}
+.atlas-shell[data-atlas-directory=jojo] .atlas-directory-hero .atlas-world-copy p {color:#fff3ec}
+.atlas-shell[data-atlas-directory=jojo] .atlas-directory-hero .atlas-eyebrow {
+  color:var(--jojo-ink);
+  background:var(--jojo-ribbon);
+  border:1px solid var(--jojo-ink);
+  border-radius:0;
+  box-shadow:2px 2px 0 var(--jojo-ink);
+  font-weight:800;
+  letter-spacing:.1em;
+}
+.atlas-shell[data-atlas-directory=jojo] .atlas-directory-hero .atlas-world-visual {opacity:.42}
+.atlas-shell[data-atlas-directory=jojo] .atlas-directory-hero .atlas-scene {color:var(--jojo-ribbon)}
+.atlas-shell[data-atlas-directory=jojo] .atlas-directory-hero :is(a,button):focus-visible {
+  outline:2px solid var(--jojo-ribbon);
+  outline-offset:2px;
+}
+.atlas-shell[data-atlas-directory=jojo][data-atlas-theme$="/steel-ball-run"] .atlas-directory-hero::after {
+  background:
+    linear-gradient(90deg,#f5efe216 1px,transparent 1px) 0 0 / 35px 35px,
+    linear-gradient(#f5efe216 1px,transparent 1px) 0 0 / 35px 35px;
+}
+.atlas-shell[data-atlas-directory=jojo][data-atlas-theme$="/steel-ball-run"] .atlas-directory-hero .atlas-world-copy h1 {
+  letter-spacing:.035em;
+}
+.atlas-shell[data-atlas-directory=jojo][data-atlas-theme$="/steel-ball-run"] .atlas-directory-hero {
+  outline:1px dashed #f3a8ceaa;
+  outline-offset:-8px;
+}
+.atlas-shell[data-atlas-directory=jojo] .atlas-directory-parts {
+  gap:7px;
+  margin:16px 0 0;
+  padding:10px;
+  border:2px solid var(--jojo-ink);
+  border-top:6px solid var(--jojo-accent);
+  background:var(--jojo-sheet);
+  box-shadow:3px 3px 0 var(--jojo-ink);
+}
+.atlas-shell[data-atlas-directory=jojo] .atlas-directory-parts button {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-height:38px;
+  padding:5px 10px;
+  border:1px solid var(--jojo-ink);
+  border-radius:0;
+  background:var(--jojo-stock);
+  color:var(--jojo-ink);
+  text-align:start;
+}
+.atlas-shell[data-atlas-directory=jojo] .atlas-directory-parts button:hover {
+  background:var(--jojo-ribbon);
+  color:var(--jojo-ink);
+}
+.atlas-shell[data-atlas-directory=jojo] .atlas-directory-parts button[aria-pressed=true] {
+  background:var(--jojo-accent);
+  color:var(--jojo-sheet);
+  box-shadow:inset 0 -3px var(--jojo-ribbon);
+}
+.atlas-shell[data-atlas-directory=jojo] .atlas-directory-parts button:focus-visible {
+  outline-offset:2px;
+}
+.atlas-shell[data-atlas-directory=jojo] .atlas-part-count {
+  min-width:1.5em;
+  padding:1px 3px;
+  background:var(--jojo-ink);
+  color:var(--jojo-sheet);
+  font-variant-numeric:tabular-nums;
+  text-align:center;
+}
+.atlas-shell[data-atlas-directory=jojo] .atlas-directory-count {
+  background:var(--jojo-sheet);
+  border:1px solid var(--jojo-ink);
+  box-shadow:2px 2px 0 var(--jojo-ink);
+}
+.atlas-shell[data-atlas-directory=jojo] .atlas-directory-views {
+  background:var(--jojo-sheet);
+  box-shadow:2px 2px 0 var(--jojo-ink);
+}
+.atlas-shell[data-atlas-directory=jojo] .atlas-directory-views button[aria-pressed=true] {
+  color:#fffdf9;
+  background:var(--jojo-accent);
+}
+.atlas-shell[data-atlas-directory=jojo] .atlas-jojo-route {display:none}
+.atlas-shell[data-atlas-directory=jojo][data-atlas-theme$="/steel-ball-run"] .atlas-jojo-route {
+  display:grid;
+  grid-template-columns:auto auto minmax(18px,1fr) auto;
+  grid-template-areas:"title from line to";
+  align-items:center;
+  gap:8px 14px;
+  margin:13px 0 0;
+  padding:9px 12px;
+  border:2px solid var(--jojo-ink);
+  background:var(--jojo-stock);
+  color:var(--jojo-poster);
+  font:700 .75rem/1.3 var(--mono);
+  text-transform:uppercase;
+}
+.atlas-shell[data-atlas-directory=jojo] .atlas-jojo-route strong {
+  grid-area:title;
+  justify-self:start;
+  padding:4px 6px;
+  color:var(--jojo-ink);
+  background:var(--jojo-ribbon);
+}
+.atlas-shell[data-atlas-directory=jojo] .atlas-jojo-route span:first-of-type {grid-area:from}
+.atlas-shell[data-atlas-directory=jojo] .atlas-jojo-route span:last-of-type {grid-area:to}
+.atlas-shell[data-atlas-directory=jojo] .atlas-jojo-route::after {
+  content:"";
+  grid-area:line;
+  border-block-start:2px dashed var(--jojo-accent);
+}
+
+.atlas-shell[data-atlas-directory=jojo] .atlas-directory>.atlas-section-head {
+  padding:6px 0;
+  border-bottom:3px double var(--jojo-ink);
+  background:var(--jojo-paper);
+}
+.atlas-shell[data-atlas-directory=jojo] .atlas-directory h2 {
+  color:var(--jojo-ink);
+  font-size:1.25rem;
+  text-transform:uppercase;
+}
+.atlas-shell[data-atlas-directory=jojo] .atlas-controls {
+  border:2px solid var(--jojo-ink);
+  box-shadow:3px 3px 0 var(--jojo-ink);
+  color-scheme:light;
+}
+.atlas-shell[data-atlas-directory=jojo] .atlas-controls :is(input,select) {border-color:var(--jojo-muted)}
+.atlas-shell[data-atlas-directory=jojo] .atlas-results-head {background:var(--jojo-paper)}
+.atlas-shell[data-atlas-directory=jojo] :is(.atlas-pager,.atlas-compare-slot dt,.atlas-disclaimer) {color:var(--jojo-muted)}
+.atlas-shell[data-atlas-directory=jojo] :is(.atlas-empty,.atlas-pager button) {
+  border-color:var(--jojo-ink);
+  box-shadow:2px 2px 0 var(--jojo-ink);
+}
+.atlas-shell[data-atlas-directory=jojo] .atlas-pager button:not(:disabled):hover {
+  background:var(--jojo-ribbon);
+  color:var(--jojo-ink);
+}
+
+.atlas-shell[data-atlas-directory=jojo] .atlas-result[data-atlas-portrait-card] {
+  --directory-accent:var(--jojo-accent);
+  --directory-select:var(--jojo-poster);
+  --directory-title:var(--jojo-display);
+  --directory-field:var(--jojo-stock);
+  border:2px solid var(--jojo-ink);
+  background:var(--jojo-sheet);
+  box-shadow:3px 3px 0 var(--jojo-ink);
+}
+.atlas-shell[data-atlas-directory=jojo] .atlas-result[data-atlas-portrait-card]:is(:hover,:focus-within,[data-atlas-selected]) {
+  border-color:var(--jojo-accent);
+  box-shadow:3px 3px 0 var(--jojo-accent);
+}
+.atlas-shell[data-atlas-directory=jojo] .atlas-portrait-register {
+  display:flex;
+  justify-content:space-between;
+  align-items:start;
+  gap:.5em;
+  padding:7px 9px;
+  border-bottom:1px solid var(--jojo-ink);
+  background:var(--jojo-ink);
+  color:var(--jojo-ribbon);
+  font-family:var(--mono);
+  font-size:.69rem;
+  text-transform:uppercase;
+}
+.atlas-shell[data-atlas-directory=jojo] .atlas-portrait-register span:nth-child(2) {text-align:end}
+.atlas-shell[data-atlas-directory=jojo] .atlas-result[data-atlas-theme$="/steel-ball-run"] .atlas-portrait-register {
+  border-bottom:3px solid var(--jojo-ribbon);
+  background:var(--jojo-accent);
+  color:var(--jojo-sheet);
+}
+.atlas-shell[data-atlas-directory=jojo] .atlas-result-portrait {
+  background:
+    radial-gradient(circle,#1f172329 1px,transparent 1.25px) 0 0 / 10px 10px,
+    radial-gradient(ellipse at 55% 30%,var(--jojo-sheet),var(--jojo-stock) 80%);
+}
+.atlas-shell[data-atlas-directory=jojo] .atlas-result[data-atlas-theme$="/steel-ball-run"] .atlas-result-portrait {
+  background:
+    linear-gradient(90deg,#653c2329 1px,transparent 1px) 0 0 / 23px 23px,
+    linear-gradient(#653c2329 1px,transparent 1px) 0 0 / 23px 23px,
+    var(--jojo-stock);
+}
+.atlas-shell[data-atlas-directory=jojo] .atlas-portrait-register + .atlas-result-portrait .atlas-portrait-part {display:none}
+.atlas-shell[data-atlas-directory=jojo] .atlas-result-meta :is(h3,p) {overflow-wrap:anywhere}
+.atlas-shell[data-atlas-directory=jojo] .atlas-result-meta h3 {font-weight:800}
+.atlas-shell[data-atlas-directory=jojo] .atlas-result-meta>span {
+  font:700 .67rem/1.3 var(--mono);
+  letter-spacing:.035em;
+  text-transform:uppercase;
+}
+.atlas-shell[data-atlas-directory=jojo] .atlas-result-actions {border-top:1px solid var(--jojo-ink)}
+.atlas-shell[data-atlas-directory=jojo] .atlas-result-actions a {
+  color:var(--jojo-sheet);
+  background:var(--jojo-accent);
+}
+.atlas-shell[data-atlas-directory=jojo] .atlas-result-actions a:hover {
+  color:var(--jojo-sheet);
+  background:var(--jojo-poster);
+}
+.atlas-shell[data-atlas-directory=jojo] .atlas-result-actions button[aria-pressed=true] {
+  background:var(--jojo-ribbon);
+  color:var(--jojo-ink);
+}
+.atlas-shell[data-atlas-directory=jojo] .atlas-variant-options {
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  min-width:0;
+  margin:0 10px 10px;
+}
+.atlas-shell[data-atlas-directory=jojo] .atlas-variant-options button {
+  flex:1 1 6rem;
+  min-width:0;
+  min-height:40px;
+  padding:4px 6px;
+  border:1px solid var(--jojo-ink);
+  border-radius:0;
+  background:var(--jojo-stock);
+  color:var(--jojo-ink);
+  font:650 .74rem/1.25 var(--body);
+  overflow-wrap:anywhere;
+}
+.atlas-shell[data-atlas-directory=jojo] .atlas-variant-options button[aria-pressed=true] {
+  background:var(--jojo-accent);
+  color:var(--jojo-sheet);
+}
+.atlas-shell[data-atlas-directory=jojo] .atlas-variant-options button:not(:disabled):hover {box-shadow:inset 0 0 0 1px var(--jojo-ink)}
+.atlas-shell[data-atlas-directory=jojo] .atlas-variant-options button:disabled {
+  border-color:var(--jojo-muted);
+  border-style:dashed;
+  color:var(--jojo-muted);
+  cursor:not-allowed;
+}
+.atlas-shell[data-atlas-directory=jojo][data-atlas-view=list] .atlas-result[data-atlas-portrait-card]:has(.atlas-variant-options) {
+  grid-template-areas:"photo copy actions" "photo variants actions";
+}
+.atlas-shell[data-atlas-directory=jojo][data-atlas-view=list] .atlas-variant-options {
+  grid-area:variants;
+  justify-content:start;
+  margin:0;
+}
+.atlas-shell[data-atlas-directory=jojo][data-atlas-view=list] .atlas-variant-options button {flex:0 1 auto}
+.atlas-shell[data-atlas-directory=jojo][data-atlas-view=list] .atlas-result-actions {border:0}
+
+.atlas-shell[data-atlas-directory=jojo] [data-atlas-compact-compare] {
+  border:2px solid var(--jojo-ink);
+  background:var(--jojo-sheet);
+  box-shadow:3px 3px 0 var(--jojo-ink);
+}
+.atlas-shell[data-atlas-directory=jojo] .atlas-compare-dock strong {
+  color:var(--jojo-ink);
+  font-family:var(--jojo-display);
+  text-transform:uppercase;
+}
+.atlas-shell[data-atlas-directory=jojo] .atlas-compare-dock li {background:var(--jojo-stock)}
+.atlas-shell[data-atlas-directory=jojo] .atlas-compare-dock button {border-radius:0}
+.atlas-shell[data-atlas-directory=jojo] .atlas-compare-dock [data-atlas-expand-compare] {color:var(--jojo-sheet)}
+.atlas-shell[data-atlas-directory=jojo] .atlas-compare-details .atlas-compare-slot {
+  color:var(--jojo-ink);
+  border:1px solid var(--jojo-ink);
+  border-top:3px solid var(--jojo-accent);
+  background:var(--jojo-stock);
+}
+.atlas-shell[data-atlas-directory=jojo] .atlas-compare-slot>span {color:var(--jojo-accent)}
+
+@media (max-width:1099px) {
+  .atlas-shell[data-atlas-directory=jojo] {--directory-columns:3}
+}
+@media (max-width:830px) {
+  .atlas-shell[data-atlas-directory=jojo] {--directory-columns:2}
+}
+@media (max-width:620px) {
+  .atlas-shell[data-atlas-directory=jojo] {--directory-columns:1}
+  .atlas-shell[data-atlas-directory=jojo] .atlas-directory-hero .atlas-world-copy h1 {
+    font-size:clamp(1.9rem,8.6vw,3.15rem);
+  }
+  .atlas-shell[data-atlas-directory=jojo] .atlas-directory-parts {
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    scrollbar-width:thin;
+    scrollbar-color:var(--jojo-accent) var(--jojo-stock);
+    scroll-padding-inline:10px;
+  }
+  .atlas-shell[data-atlas-directory=jojo] .atlas-directory-parts button {
+    flex:none;
+    white-space:nowrap;
+  }
+  .atlas-shell[data-atlas-directory=jojo] .atlas-directory-parts button,
+  .atlas-shell[data-atlas-directory=jojo] .atlas-variant-options button {min-height:44px}
+  .atlas-shell[data-atlas-directory=jojo][data-atlas-view=list] .atlas-result[data-atlas-portrait-card]:has(.atlas-variant-options) {
+    grid-template-areas:"photo copy" "variants variants" "actions actions";
+  }
+}
+@media (max-width:400px) {
+  .atlas-shell[data-atlas-directory=jojo][data-atlas-theme$="/steel-ball-run"] .atlas-jojo-route {
+    grid-template-columns:auto minmax(18px,1fr) auto;
+    grid-template-areas:"title title title" "from line to";
+    gap:5px 10px;
+  }
+}

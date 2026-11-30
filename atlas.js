@@ -3,12 +3,15 @@
 "use strict";
 const PAGE_SIZE=24;
 const DIRECTORY_PAGE_SIZE=12;
+const JOJO="jojo-s-bizarre-adventure";
 const manhwaWorks=new Set(["the-greatest-estate-developer","swordmaster-s-youngest-son"]);
 const highlights=["jojo-s-bizarre-adventure","cyberpunk","fate","honkai-star-rail","cavaleiros-do-zodiaco","uma-musume"];
 const themes=window.T20_ATLAS_THEMES;
 const art=window.T20_ATLAS_ART;
 const state={continuity:"",search:"",universe:"",classType:"",race:"",sort:"name",page:1,compare:[]};
 const directoryViews=new Map();
+const selectedEditions=new Map();
+let tracenView="selection";
 let cacheSource=null,cacheSize=-1,cache=[];
 const {norm,groupFor}=themes;
 const esc=s=>String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
@@ -19,6 +22,14 @@ function dossierMetadata(c){
   return {className,classType:className.split(/\s*[/+(]\s*/)[0].trim()||className,
     race:String(c.info?.race||"Não informada"),origin:String(c.info?.origin||"Não informada")};
 }
+function searchText(c,universe,metadata,...extra){
+  const {className,race,origin}=metadata;
+  return norm([c.name,c.id,c.universe,universe,c.label,c.excerpt,c.summary,className,race,origin,
+    c.info?.role,c.info?.devotion,...(Array.isArray(c.initial)?c.initial:[]),
+    ...(Array.isArray(c.techniques)?c.techniques.flatMap(t=>[t.name,t.mechanic]):[]),
+    ...(Array.isArray(c.searchAliases)?c.searchAliases:[]),
+    ...(Array.isArray(c.aliases)?c.aliases:[]),...extra].filter(Boolean).join(" "));
+}
 function createIndex(characters){
   const records=Array.isArray(characters)?characters:[];
   const seen=new Set();
@@ -26,19 +37,26 @@ function createIndex(characters){
     const universe=groupFor(c);
     const universeSlug=slug(universe);
     const theme=themes.forWork(universeSlug,norm(c.universe));
-    const editions=Object.entries(c.id==="goku"?(window.T20_GOKU_VARIANTS||{}):{}).map(([key,form])=>
+    let editions=Object.entries(c.id==="goku"?(window.T20_GOKU_VARIANTS||{}):{}).map(([key,form])=>
       ({key,theme:themes.forWork(universeSlug,norm(form.universe),key),work:form.universe,
         portrait:form.portrait,label:form.label,...dossierMetadata(form)}));
+    if(universeSlug===JOJO){
+      const forms=c.id==="diego"?[
+        ["normal","Scary Monsters",c],
+        ["alternative","THE WORLD",window.T20_ALTERNATES?.diego?.alternative]
+      ]:(window.T20_DOSSIER_VARIANTS?.[c.id]||[]);
+      editions=forms.filter(([, ,form])=>form).map(([key,variantLabel,form])=>{
+        const info=dossierMetadata(form);
+        return {key,variantLabel,name:form.name,theme:themes.forWork(universeSlug,norm(form.universe),key),
+          work:form.universe,portrait:form.portrait,label:form.label,...info,
+          search:searchText(form,universe,info,c.name,variantLabel,form._mega?.identity)};
+      });
+    }
     const metadata=dossierMetadata(c);
-    const {className,race,origin}=metadata;
-    const searchParts=[c.name,c.id,c.universe,universe,c.label,c.excerpt,c.summary,className,race,origin,
-      c.info?.role,c.info?.devotion,...(Array.isArray(c.initial)?c.initial:[]),
-      ...(Array.isArray(c.techniques)?c.techniques.flatMap(t=>[t.name,t.mechanic]):[]),
-      ...(Array.isArray(c.searchAliases)?c.searchAliases:[]),
-      ...(Array.isArray(c.aliases)?c.aliases:[]),...editions.map(edition=>edition.work)];
     return {id:String(c.id),name:String(c.name||c.id),universe,universeSlug,theme,editions,
-      work:String(c.universe||universe),portrait:c.portrait,label:c.label,number:c.number,...metadata,
-      isPending:c.status==="pendente",search:norm(searchParts.filter(Boolean).join(" "))};
+      record:c,work:String(c.universe||universe),portrait:c.portrait,label:c.label,number:c.number,...metadata,
+      isPending:c.status==="pendente",search:searchText(c,universe,metadata,
+        universeSlug===JOJO?c._mega?.identity:null,...editions.map(edition=>edition.work))};
   });
 }
 function getIndex(){
@@ -99,12 +117,27 @@ function displayEntry(item){
   const edition=item.editions.find(e=>e.theme.id===themeId);
   return edition?{...item,...edition}:item;
 }
+function comparisonLabel(item){
+  return item.variantLabel || (item.key?item.work:item.universe);
+}
 function compareIndex(entry){
   return state.compare.findIndex(item=>item.id===entry.id&&item.key===entry.key);
 }
+function toggleComparison(entry){
+  const index=compareIndex(entry);
+  if(index!==-1)state.compare.splice(index,1);
+  else if(state.compare.length<2)state.compare.push(entry);
+  updateResults();
+}
+function comparisonControl(entry){
+  return [...document.querySelectorAll(".atlas-directory:not([hidden]) [data-atlas-compare]")]
+    .find(button=>!entry||(button.dataset.atlasCompare===entry.id&&button.dataset.atlasKey===(entry.key||"")))||
+    document.querySelector(".atlas-tracen-training:not([hidden]) [data-tracen-compare]")||
+    document.querySelector(".atlas-directory:not([hidden]) [data-atlas-reset]");
+}
 function compareCard(item){
   if(!item)return '<article class="atlas-compare-slot"><span>Espaço disponível</span><p>Adicione um dossiê ou versão pelos resultados.</p></article>';
-  return '<article class="atlas-compare-slot"><span>'+esc(item.key?item.work:item.universe)+'</span><h3>'+esc(item.name)+'</h3>'+
+  return '<article class="atlas-compare-slot"><span>'+esc(comparisonLabel(item))+'</span><h3>'+esc(item.name)+'</h3>'+
     '<dl><div><dt>Classe</dt><dd>'+esc(item.className)+'</dd></div><div><dt>Raça</dt><dd>'+esc(item.race)+'</dd></div>'+
     '<div><dt>Origem</dt><dd>'+esc(item.origin)+'</dd></div></dl>'+
     '<a href="'+dossierHref(item)+'">ABRIR DOSSIÊ ↗</a></article>';
@@ -117,7 +150,7 @@ function renderComparison(){
     slot.hidden=!choices.length;
     slot.innerHTML=choices.length?'<div class="atlas-compare-dock">'+
       '<strong>Comparação <span>'+choices.length+'/2</span></strong>'+
-      '<ul>'+choices.map((item,index)=>'<li><span>'+esc(item.name)+(item.key?' · '+esc(item.work):'')+'</span>'+
+      '<ul>'+choices.map((item,index)=>'<li><span>'+esc(item.name)+(item.key?' · '+esc(comparisonLabel(item)):'')+'</span>'+
         '<button type="button" data-atlas-remove-compare="'+index+'" aria-label="Remover '+esc(item.name)+' da comparação">×</button></li>').join("")+'</ul>'+
       (choices.length===2?'<button type="button" data-atlas-expand-compare aria-expanded="'+open+
         '" aria-controls="atlasCompareDetails">Comparar fichas</button>':'')+
@@ -155,11 +188,20 @@ function matchesWorld(c){
     (!state.continuity||c.theme.id===state.continuity||c.editions.some(e=>e.theme.id===state.continuity));
 }
 function filtered(items){
-  const words=norm(state.search).split(" ").filter(Boolean);
-  const result=items.filter(matchesWorld)
-    .map(displayEntry).filter(c=>(!state.classType||c.classType===state.classType)&&(!state.race||c.race===state.race)&&
-    words.every(word=>c.search.includes(word)));
+  const words=norm(state.search).split(/\s+/).filter(Boolean);
+  const matches=c=>(!state.classType||c.classType===state.classType)&&(!state.race||c.race===state.race)&&
+    words.every(word=>c.search.includes(word));
+  const result=items.filter(matchesWorld).flatMap(item=>{
+    if(state.universe===JOJO&&item.editions.length){
+      const eligible=item.editions.filter(edition=>matches(edition)&&(!state.continuity||edition.theme.id===state.continuity));
+      const edition=eligible.find(candidate=>candidate.key===selectedEditions.get(item.id))||eligible[0];
+      return edition?[{...item,...edition,eligibleEditions:eligible.map(candidate=>candidate.key)}]:[];
+    }
+    const entry=displayEntry(item);
+    return matches(entry)?[entry]:[];
+  });
   result.sort((a,b)=>{
+    if(state.sort==="part")return (a.theme.partNumber||Infinity)-(b.theme.partNumber||Infinity)||sortBR(a.name,b.name);
     if(state.sort==="universe")return sortBR(a.universe,b.universe)||sortBR(a.name,b.name);
     if(state.sort==="class")return sortBR(a.className,b.className)||sortBR(a.name,b.name);
     return sortBR(a.name,b.name)||sortBR(a.universe,b.universe);
@@ -169,7 +211,7 @@ function filtered(items){
 function resultActions(item,href,selected){
   const full=!selected&&state.compare.length>=2;
   return '<div class="atlas-result-actions"><a href="'+href+'" aria-label="Abrir ficha de '+esc(item.name)+'">VER FICHA ↗</a>'+
-    '<button type="button" data-atlas-compare="'+esc(item.id)+'" aria-pressed="'+selected+'"'+
+    '<button type="button" data-atlas-compare="'+esc(item.id)+'" data-atlas-key="'+esc(item.key||"")+'" aria-pressed="'+selected+'"'+
     ' aria-label="'+(selected?'Remover ':'Comparar ')+esc(item.name)+(selected?' da comparação':'')+'"'+
     (full?' disabled title="Remova uma escolha para adicionar outro dossiê ou versão"':'')+'>'+
     (selected?'REMOVER':'COMPARAR')+'</button></div>';
@@ -179,12 +221,20 @@ function portraitResult(item,href,selected,directory){
   const part=theme.id.includes("/")?theme.label:item.universe;
   const photo=window.T20_CATALOG_VIEW?.portrait(item)||
     '<span class="atlas-portrait-placeholder">'+art.emblem(theme)+'Retrato indisponível</span>';
-  return '<article class="atlas-result"'+themeAttrs(theme)+' data-atlas-portrait-card'+(selected?' data-atlas-selected':'')+'>'+
-    (directory.style==="night-city"&&item.number?'<div class="atlas-portrait-register">Dossiê // '+esc(item.number)+'</div>':'')+
+  const editorial=directory.partIndex;
+  const register=editorial?'<div class="atlas-portrait-register"><span>'+
+    esc(theme.partNumber?"Parte "+theme.partNumber+" · "+part:part)+'</span>'+
+    (item.number?'<span>Dossiê '+esc(item.number)+'</span>':'')+'</div>':
+    (["night-city","signalis"].includes(directory.style)&&item.number?'<div class="atlas-portrait-register">Dossiê // '+esc(item.number)+'</div>':'');
+  const variants=item.eligibleEditions?'<div class="atlas-variant-options" role="group" aria-label="Versões do dossiê">'+
+    item.editions.map(edition=>'<button type="button" data-atlas-variant="'+esc(edition.key)+'" aria-pressed="'+
+      (item.key===edition.key)+'"'+(item.eligibleEditions.includes(edition.key)?'':' disabled')+'>'+esc(edition.variantLabel)+'</button>').join("")+'</div>':"";
+  return '<article class="atlas-result"'+themeAttrs(theme)+' data-atlas-portrait-card data-atlas-record="'+esc(item.id)+'"'+
+    (selected?' data-atlas-selected':'')+'>'+register+
     '<div class="atlas-result-portrait">'+photo+'<span class="atlas-portrait-part">'+esc(part)+'</span></div>'+
     '<div class="atlas-result-meta"><span>'+esc(item.label||part)+'</span>'+
     '<h3><a href="'+href+'">'+esc(item.name)+'</a></h3>'+
-    '<p>'+esc(item.race)+' · '+esc(item.className)+'</p></div>'+
+    '<p>'+esc(item.race)+' · '+esc(item.className)+'</p></div>'+variants+
     resultActions(item,href,selected)+'</article>';
 }
 function updateResults(){
@@ -217,6 +267,7 @@ function updateResults(){
     '<span>'+state.page+' / '+pages+'</span>'+
     '<button type="button" data-atlas-page="1"'+(state.page===pages?' disabled':'')+'>PRÓXIMA →</button>';
   renderComparison();
+  renderTraining();
 }
 function worldHero(name,theme,count){
   const label=state.continuity?name:theme.label;
@@ -228,19 +279,32 @@ function worldHero(name,theme,count){
     '<button type="button" class="atlas-cta" data-atlas-jump="atlasDirectoryTitle">'+count+' '+(count===1?'dossiê':'dossiês')+' <span aria-hidden="true">↓</span></button>'+
     '</div></div></header>';
 }
-function directoryHero(name,theme,count,total,continuities,view){
+function directoryParts(directory,continuities,count){
+  if(!continuities.length)return "";
+  return '<div class="atlas-directory-parts" role="group" aria-label="'+(directory.partIndex?'Partes':'Continuidade')+'">'+
+    [{id:"",label:"Todas",count},...continuities].map(part=>{
+      const shortLabel=part.partNumber?"Parte "+part.partNumber:
+        directory.partLabels?.[part.id.split("/").at(-1)]||part.label;
+      const accessibleLabel=directory.partIndex?shortLabel+(part.partNumber?" · "+part.label:"")+
+        " · "+part.count+" "+(part.count===1?"dossiê":"dossiês"):part.label;
+      return '<button type="button" data-atlas-part="'+esc(part.id)+'" aria-label="'+esc(accessibleLabel)+
+        '" aria-pressed="'+(state.continuity===part.id)+'">'+esc(shortLabel)+
+        (directory.partIndex?'<span class="atlas-part-count" aria-hidden="true">'+part.count+'</span>':'')+'</button>';
+    }).join("")+'</div>';
+}
+function directoryHero(name,theme,count,total,parts,view){
   const directory=theme.directory;
-  const parts=continuities.length?'<div class="atlas-directory-parts" role="group" aria-label="Continuidade">'+
-    [{id:"",label:"Todas"},...continuities].map(part=>'<button type="button" data-atlas-part="'+esc(part.id)+
-      '" aria-label="'+esc(part.label)+'" aria-pressed="'+(state.continuity===part.id)+'">'+
-      esc(directory.partLabels?.[part.id.split("/").at(-1)]||part.label)+'</button>').join("")+'</div>':"";
+  const tracen=directory.style==="tracen";
+  const modes=tracen?'<div class="atlas-tracen-views" role="group" aria-label="Área da Tracen">'+
+    '<button type="button" data-atlas-tracen-view="selection" aria-controls="atlasDirectory" aria-pressed="'+(tracenView==="selection")+'">Seleção</button>'+
+    '<button type="button" data-atlas-tracen-view="training" aria-controls="atlasTracenTraining" aria-pressed="'+(tracenView==="training")+'">Treinamento</button></div>':"";
   return '<header class="atlas-hero atlas-world-hero atlas-directory-hero" data-world-name="'+esc(name)+'">'+
     '<div class="atlas-world-visual">'+art.scene(theme)+'</div>'+
     '<div class="atlas-world-copy"><span class="atlas-eyebrow">'+esc(directory.label)+'</span>'+
-    '<h1 tabindex="-1">'+esc(name)+'</h1><p>'+esc(directory.description)+'</p>'+parts+'</div>'+
+    '<h1 tabindex="-1">'+esc(directory.title||name)+'</h1><p>'+esc(directory.description)+'</p>'+parts+'</div>'+
     '<div class="atlas-directory-tools"><button type="button" class="atlas-directory-count" data-atlas-jump="atlasDirectoryTitle">'+
-    '<span data-atlas-world-count>'+count+' '+(count===1?'dossiê':'dossiês')+'</span><span>Acervo · '+total+' fichas</span></button>'+
-    '<div class="atlas-directory-views" role="group" aria-label="Modo de exibição">'+
+    '<span data-atlas-world-count>'+count+' '+(count===1?'dossiê':'dossiês')+'</span><span>Acervo · '+total+' fichas</span></button>'+modes+
+    '<div class="atlas-directory-views" role="group" aria-label="Modo de exibição"'+(tracen&&tracenView==="training"?' hidden':'')+'>'+
     '<button type="button" data-atlas-view-switch="gallery" aria-controls="atlasResults" aria-pressed="'+(view==="gallery")+'"><span aria-hidden="true">▦</span> Galeria</button>'+
     '<button type="button" data-atlas-view-switch="list" aria-controls="atlasResults" aria-pressed="'+(view==="list")+'"><span aria-hidden="true">≡</span> Lista</button>'+
     '</div></div></header>';
@@ -265,13 +329,13 @@ function updateContinuity(){
   shell.style.cssText=themeStyle(theme);
   const previous=shell.querySelector(".atlas-world-hero");
   const name=previous.dataset.worldName;
-  const title=state.continuity?theme.label:name;
+  const title=state.continuity?theme.label:theme.directory?.title||name;
   const count=getIndex().filter(matchesWorld).length;
   if(theme.directory){
     previous.querySelector("h1").textContent=title;
     previous.querySelector(".atlas-world-visual").innerHTML=art.scene(theme);
     previous.querySelector("[data-atlas-world-count]").textContent=count+" "+(count===1?"dossiê":"dossiês");
-    for(const button of previous.querySelectorAll("[data-atlas-part]")){
+    for(const button of shell.querySelectorAll("[data-atlas-part]")){
       button.setAttribute("aria-pressed",String(button.dataset.atlasPart===state.continuity));
     }
   }else previous.outerHTML=worldHero(name,theme,count);
@@ -284,11 +348,34 @@ function selectContinuity(value){
   if(select)select.value=value;
   updateContinuity();
 }
+function renderTraining(){
+  const slot=document.querySelector(".atlas-tracen-training:not([hidden])");
+  if(!slot)return;
+  window.T20_ATLAS_TRACEN?.render(slot,getIndex().filter(item=>item.universeSlug==="uma-musume"),{
+    isCompared:item=>compareIndex(item)!==-1,
+    canCompare:item=>compareIndex(item)!==-1||state.compare.length<2,
+    toggleCompare:toggleComparison
+  });
+}
+function setTracenView(view){
+  tracenView=view;
+  const shell=document.querySelector('.atlas-shell[data-atlas-directory="tracen"]');
+  if(!shell)return;
+  const training=view==="training";
+  shell.querySelector("#atlasDirectory").hidden=training;
+  shell.querySelector(".atlas-tracen-training").hidden=!training;
+  shell.querySelector(".atlas-directory-views").hidden=training;
+  for(const button of shell.querySelectorAll("[data-atlas-tracen-view]")){
+    button.setAttribute("aria-pressed",String(button.dataset.atlasTracenView===view));
+  }
+  renderTraining();
+}
 function render(root,requestedSlug){
   const items=getIndex(),groups=groupIndex(items);
   const nextSlug=requestedSlug==="j-pop-cantora-japonesa"?"ado":String(requestedSlug||"");
   if(state.universe!==nextSlug)state.continuity="";
   state.universe=nextSlug==="manhwa"||groups.some(g=>g.slug===nextSlug)?nextSlug:"";
+  if(state.universe!==JOJO&&state.sort==="part")state.sort="name";
   state.page=1;
   document.body.removeAttribute("data-theme");
   document.body.removeAttribute("data-world");
@@ -307,7 +394,9 @@ function render(root,requestedSlug){
   const view=directoryViews.get(state.universe)||"gallery";
   const isManhwa=state.universe==="manhwa";
   const worldItems=items.filter(c=>matchesUniverse(c.universeSlug));
-  const continuities=[...new Map((selected?worldItems:[])
+  const continuities=directory?.partIndex?themes.partsFor(JOJO).map(part=>({...part,
+    count:worldItems.filter(item=>item.theme.id===part.id||item.editions.some(edition=>edition.theme.id===part.id)).length
+  })):[...new Map((selected?worldItems:[])
     .flatMap(c=>[c.theme,...c.editions.map(e=>e.theme)])
     .filter(theme=>theme.id.includes("/")).map(theme=>[theme.id,theme])).values()].sort((a,b)=>sortBR(a.label,b.label));
   document.title=(selected?.name||(isManhwa?"Manhwa":"Atlas Multiversal"))+" // O Sistema · T20";
@@ -315,19 +404,25 @@ function render(root,requestedSlug){
   const filterItems=directory?worldItems:items;
   const classes=[...new Set([state.classType,...filterItems.flatMap(c=>[c.classType,...c.editions.map(e=>e.classType)])])].filter(Boolean).sort(sortBR);
   const races=[...new Set([state.race,...filterItems.flatMap(c=>[c.race,...c.editions.map(e=>e.race)])])].filter(Boolean).sort(sortBR);
-  const hero=directory?directoryHero(selected.name,theme,selected.count,items.length,continuities,view):
+  const parts=directory?directoryParts(directory,continuities,selected.count):"";
+  const hero=directory?directoryHero(selected.name,theme,selected.count,items.length,directory.partIndex?"":parts,view):
     selected?worldHero(selected.name,theme,selected.count):
     centralHero(worldItems.length,isManhwa?manhwaWorks.size:groups.length,isManhwa);
   const directoryAttrs=directory?' data-atlas-directory="'+directory.style+'" data-atlas-view="'+view+'"':"";
+  const tracen=directory?.style==="tracen";
+  const training=tracen&&tracenView==="training";
+  const jojoRoute=directory?.partIndex?'<div class="atlas-jojo-route" aria-label="Traçado da Steel Ball Run">'+
+    '<strong>Steel Ball Run</strong><span>San Diego</span><span>Nova York</span></div>':"";
   root.innerHTML='<div class="atlas-shell"'+(theme?themeAttrs(theme):"")+directoryAttrs+'><div class="atlas-container">'+
     '<nav class="atlas-trail" aria-label="Navegação do Atlas"><a href="'+
     (state.universe?'#/atlas':'#/')+'" class="back-link">← '+(state.universe?'Voltar ao Atlas':'Guia das fichas')+'</a>'+
-    '<div class="atlas-shortcuts"><a href="#/laboratorio">Laboratório</a><a href="#/arquivo">Fontes e revisões</a></div></nav>'+hero+
+    '<div class="atlas-shortcuts"><a href="#/laboratorio">Laboratório</a><a href="#/arquivo">Fontes e revisões</a></div></nav>'+hero+jojoRoute+
+    (directory?.partIndex?parts:"")+
     (selected?'':'<section class="atlas-universe-section" aria-labelledby="atlasUniverseTitle">'+
       '<div class="atlas-section-head"><h2 id="atlasUniverseTitle" tabindex="-1">Universos</h2></div>'+
       '<div class="atlas-universe-grid" id="atlasUniverseList"></div></section>')+
-    '<section class="atlas-directory" aria-labelledby="atlasDirectoryTitle"><div class="atlas-section-head">'+
-    '<h2 id="atlasDirectoryTitle" tabindex="-1">Dossiês</h2></div>'+
+    '<section class="atlas-directory" id="atlasDirectory" aria-labelledby="atlasDirectoryTitle"'+(training?' hidden':'')+'><div class="atlas-section-head">'+
+    '<h2 id="atlasDirectoryTitle" tabindex="-1">'+(tracen?'Seleção de corredoras':'Dossiês')+'</h2></div>'+
     '<div class="atlas-dossier-index"><div class="atlas-controls"><label class="atlas-search">Buscar ficha'+
     '<input type="search" id="atlasSearch" aria-keyshortcuts="/" autocomplete="off" placeholder="Nome, classe ou técnica" value="'+esc(state.search)+'"></label>'+
     '<label>Universo<select id="atlasUniverse">'+option("","Todos os universos",state.universe)+
@@ -341,10 +436,12 @@ function render(root,requestedSlug){
     '<label>Raça<select id="atlasRace">'+option("",directory?"Todas":"Todas as raças",state.race)+
        races.map(c=>option(c,c,state.race)).join("")+'</select></label>'+
     '<label>Ordenar<select id="atlasSort">'+option("name","Nome A–Z",state.sort)+
+      (directory?.partIndex?option("part","Ordem das partes",state.sort):"")+
       option("universe","Universo",state.sort)+option("class","Classe",state.sort)+'</select></label></div>'+
     '<div class="atlas-records"><div class="atlas-results-head"><span id="atlasResultCount" role="status" aria-live="polite"></span>'+
     '<button type="button" data-atlas-reset>Limpar filtros</button></div>'+
     '<div class="atlas-results" id="atlasResults"></div><nav class="atlas-pager" id="atlasPager" aria-label="Paginação dos personagens"></nav></div></div></section>'+
+    (tracen?'<section class="atlas-tracen-training" id="atlasTracenTraining" aria-label="Painel de treinamento"'+(training?'':' hidden')+'></section>':'')+
     '<section class="atlas-compare" id="atlasComparison" aria-label="Comparação de personagens"'+
     (directory?' data-atlas-compact-compare hidden':'')+'></section>'+
     '</div></div>';
@@ -391,9 +488,12 @@ document.addEventListener("change",event=>{
 document.addEventListener("click",event=>{
   if(!location.hash.startsWith("#/atlas"))return;
   const target=event.target.closest("[data-atlas-compare],[data-atlas-clear-compare],[data-atlas-remove-compare],"+
-    "[data-atlas-expand-compare],[data-atlas-page],[data-atlas-reset],[data-atlas-jump],[data-atlas-part],[data-atlas-view-switch]");
-  if(!target)return;
-  if(target.hasAttribute("data-atlas-view-switch")){
+    "[data-atlas-expand-compare],[data-atlas-page],[data-atlas-reset],[data-atlas-jump],[data-atlas-part],"+
+    "[data-atlas-view-switch],[data-atlas-tracen-view],[data-atlas-variant]");
+  if(!target||target.disabled)return;
+  if(target.hasAttribute("data-atlas-tracen-view")){
+    setTracenView(target.dataset.atlasTracenView);
+  }else if(target.hasAttribute("data-atlas-view-switch")){
     const shell=target.closest(".atlas-shell[data-atlas-directory]");
     const view=target.dataset.atlasViewSwitch;
     directoryViews.set(state.universe,view);
@@ -407,18 +507,25 @@ document.addEventListener("click",event=>{
     state.page=1;updateResults();
   }else if(target.hasAttribute("data-atlas-jump")){
     const heading=document.getElementById(target.dataset.atlasJump);
+    if(heading?.closest("#atlasDirectory[hidden]"))setTracenView("selection");
     heading?.focus({preventScroll:true});
     heading?.scrollIntoView({block:"start"});
+  }else if(target.hasAttribute("data-atlas-variant")){
+    const id=target.closest("[data-atlas-record]")?.dataset.atlasRecord;
+    const key=target.dataset.atlasVariant;
+    if(!id||target.getAttribute("aria-pressed")==="true")return;
+    selectedEditions.set(id,key);
+    updateResults();
+    [...document.querySelectorAll("[data-atlas-record]")].find(card=>card.dataset.atlasRecord===id)
+      ?.querySelector('[data-atlas-variant][aria-pressed="true"]')?.focus({preventScroll:true});
   }else if(target.hasAttribute("data-atlas-compare")){
     const id=target.getAttribute("data-atlas-compare");
     const item=getIndex().find(c=>c.id===id);
     if(!item)return;
-    const entry=displayEntry(item);
-    const index=compareIndex(entry);
-    if(index!==-1)state.compare.splice(index,1);
-    else if(state.compare.length<2)state.compare.push(entry);
-    updateResults();
-    [...document.querySelectorAll("[data-atlas-compare]")].find(button=>button.dataset.atlasCompare===id)?.focus();
+    const edition=item.editions.find(form=>form.key===target.dataset.atlasKey);
+    const entry=edition?{...item,...edition}:item;
+    toggleComparison(entry);
+    comparisonControl(entry)?.focus({preventScroll:true});
   }else if(target.hasAttribute("data-atlas-expand-compare")){
     const open=target.getAttribute("aria-expanded")==="true";
     target.setAttribute("aria-expanded",String(!open));
@@ -427,11 +534,10 @@ document.addEventListener("click",event=>{
     const [removed]=state.compare.splice(Number(target.dataset.atlasRemoveCompare),1);
     updateResults();
     const remaining=document.querySelector("[data-atlas-remove-compare]");
-    const card=[...document.querySelectorAll("[data-atlas-compare]")].find(button=>button.dataset.atlasCompare===removed?.id);
-    (remaining||card||document.querySelector("[data-atlas-reset]"))?.focus();
+    (remaining||comparisonControl(removed))?.focus();
   }else if(target.hasAttribute("data-atlas-clear-compare")){
     state.compare=[];updateResults();
-    (document.querySelector("[data-atlas-compare]")||document.querySelector("[data-atlas-reset]"))?.focus();
+    comparisonControl()?.focus();
   }else if(target.hasAttribute("data-atlas-page")){
     state.page+=Number(target.getAttribute("data-atlas-page"));
     updateResults();

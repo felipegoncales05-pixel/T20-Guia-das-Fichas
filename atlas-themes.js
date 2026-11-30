@@ -92,6 +92,19 @@
     cyberpunk: {
       style:"night-city", label:"Terminal de Night City",
       description:"Consulte os registros de Night City por série, classe ou raça."
+    },
+    signalis: {
+      style:"signalis", label:"Arquivo de unidades",
+      description:"Consulte os registros de SIGNALIS e acesse os dossiês de Tormenta20."
+    },
+    "uma-musume": {
+      style:"tracen", label:"Tracen Academy", title:"Uma Musume: Pretty Derby",
+      description:"Selecione uma corredora ou consulte seu painel de treinamento."
+    },
+    "jojo-s-bizarre-adventure": {
+      style:"jojo", label:"Arquivo editorial",
+      description:"Explore as Partes, os personagens e suas versões no Atlas.",
+      partIndex:true
     }
   };
 
@@ -110,7 +123,8 @@
       ["golden-wind","Golden Wind",/parte 5\b|golden wind|vento aureo/,"filigree","book","#ffda83"],
       ["stone-ocean","Stone Ocean",/parte 6\b|stone ocean/,"stitch","modern","#b0f5cc"],
       ["steel-ball-run","Steel Ball Run",/parte 7\b|steel ball run/,"western","slab","#734119"],
-      ["jojolion","JoJolion",/parte 8\b|jojolion/,"wave","modern","#bde2ff"]
+      ["jojolion","JoJolion",/parte 8\b|jojolion/,"wave","modern","#bde2ff"],
+      ["the-jojolands","The JOJOLands",/parte 9\b|the jojolands|the jojo lands/,"map","book","#cce7b3"]
     ],
     "cavaleiros-do-zodiaco": [
       ["classico","Clássico",/classico/,"temple","book","#f9d88b"],
@@ -150,7 +164,15 @@
     "uma-musume": [
       ["cinderella-gray","Cinderella Gray",/cinderella gray/,"ink","display","#d4f4e8"],
       ["road-to-the-top","Road to the Top",/road to the top/,"score","display","#b9dcff"],
-      ["nova-era","Nova Era",/nova era/,"cinema","display","#ffdc98"]
+      ["nova-era","Nova Era",/nova era/,"cinema","display","#ffdc98"],
+      ["spica","Spica",/\bspica\b/,"track","display","#b8f0d2"],
+      ["canopus","Canopus",/\bcanopus\b/,"track","display","#b8e0ff"],
+      ["temporada-2","Temporada 2",/temporada 2\b/,"track","display","#f7d6a9"],
+      ["temporada-3","Temporada 3",/temporada 3\b/,"track","display","#f4cbe4"],
+      ["bnw","BNW",/\bbnw\b/,"track","display","#bce2f2"],
+      ["palco-e-rivais","Palco e Rivais",/palco e rivais/,"track","display","#ead4ff"],
+      ["lendas","Lendas",/\blendas\b/,"track","display","#ffdf92"],
+      ["geracao-dourada","Geração Dourada",/geracao dourada/,"track","display","#f7dea5"]
     ],
     "the-boys": [
       ["equipe-principal","Equipe principal · Prime Video",/\bequipe principal\b/,"press","display","#862b3f",{
@@ -169,10 +191,11 @@
   };
 
   for (const [id, entries] of Object.entries(variants)) {
-    for (const [part, label, , layout, font, accent, overrides] of entries) {
+    for (const [index, [part, label, , layout, font, accent, overrides]] of entries.entries()) {
       const parent = registry.get(id);
       registry.set(id+"/"+part, {
         ...parent, id:id+"/"+part, layout, accent, font:fonts[font], label, ...artFor(layout),
+        ...(parent.directory?.partIndex && {partNumber:index+1}),
         drawing:directions.find(direction=>direction[1]===layout)?.[8] || parent.drawing,
         ...(id==="jojo-s-bizarre-adventure" && part!=="steel-ball-run" && {
           background:"#23182c", panel:"#372741", ink:"#fff4ef", colorScheme:"dark"
@@ -208,6 +231,7 @@
   const workName = (text, id) => workAliases.find(([pattern])=>pattern.test(text))?.[1]
     || (id==="ado" || /\bado\b/.test(text) ? "Ado" : "");
   const resolve = id => registry.get(id) || fallback;
+  const partsFor = id => (variants[id] || []).map(([part])=>resolve(id+"/"+part));
   const forWork = (universe, work, variant) => {
     const parts = variants[universe];
     const part = parts?.find(([key]) => variant === key) || parts?.find(([, , pattern]) => pattern.test(work));
@@ -248,5 +272,5 @@
     return name||"Universo não classificado";
   }
 
-  window.T20_ATLAS_THEMES = {resolve, forWork, groupFor, norm};
+  window.T20_ATLAS_THEMES = {resolve, forWork, partsFor, groupFor, norm};
 })();

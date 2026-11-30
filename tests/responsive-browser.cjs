@@ -270,11 +270,12 @@ async function assertPortraitInFrame(frame,label){
     assert.match(await page.locator('[data-open="goku"] img:not(.portrait-underlay)').getAttribute("src"),/goku-super\.webp$/);
     await assertLayout(page,width+" variantes no catálogo");
    }
-   await page.locator('[data-open="ado"]').scrollIntoViewIfNeeded();
-   const poster=page.locator('[data-open="ado"] .portrait-underlay');
-   await poster.waitFor();
-   await page.waitForFunction(()=>document.querySelector('[data-open="ado"] .portrait-underlay')?.naturalWidth>0,{timeout:10000});
-   assert.ok(await poster.isVisible(),width+": imagem offline de reserva ausente");
+   const adoSelector='[data-open="ado"] .photo img[data-media-character="ado"]';
+   const ado=page.locator(adoSelector);
+   await ado.scrollIntoViewIfNeeded();
+   await page.waitForFunction(selector=>document.querySelector(selector)?.naturalWidth>0,adoSelector,{timeout:10000});
+   assert.equal(await ado.getAttribute("src"),"./assets/card-art/ado.webp",width+": retrato local fora do modo offline");
+   assert.equal(await page.locator('[data-open="ado"] .photo img').count(),1,width+": pôster requisitado com retrato válido");
    if([375,768,1440].includes(width)){
     await page.locator('#roster-title').scrollIntoViewIfNeeded();
     await page.screenshot({path:"tests/screenshots/"+width+"-catalogo.png"});

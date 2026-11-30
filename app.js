@@ -68,9 +68,10 @@ let failedFromSession=[];
 try{failedFromSession=JSON.parse(sessionStorage.getItem(brokenImageKey)||"[]")}catch{}
 const failedImageSources=new Set(Array.isArray(failedFromSession)?failedFromSession:[]);
 function rememberFailedImage(src){
- if(!/^https:\/\//.test(src))return;
+ if(!isLocalArt(src)&&!isRemoteImage(src))return;
+ if(failedImageSources.size>=400)failedImageSources.delete(failedImageSources.values().next().value);
  failedImageSources.add(src);
- try{sessionStorage.setItem(brokenImageKey,JSON.stringify([...failedImageSources].slice(-400)))}catch{}
+ try{sessionStorage.setItem(brokenImageKey,JSON.stringify([...failedImageSources]))}catch{}
 }
 const normalizeSearch=(v)=>String(v??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("pt-BR").replace(/[^a-z0-9]+/g," ").trim();
 const archiveCategory=(c)=>c.catalogCategory||(["gyro","diego"].includes(c.id)?"jojo":["cipher","cyrene"].includes(c.id)?"chrysos":["rentarou","marin"].includes(c.id)?"romcom":["yoru","makima"].includes(c.id)?"chainsaw":c.id==="ado"?"music":c.id==="optimus"?"transformers":"cyberpunk");
@@ -83,25 +84,24 @@ const charById=(id)=>id==="goku"&&window.T20_GOKU_VARIANTS?.[gokuMode]?window.T2
  id==="diego"&&diegoMode==="alternative"&&window.T20_ALTERNATES?.diego?.alternative?window.T20_ALTERNATES.diego.alternative:
  dossierForms(id).length?variantByKey(id,catalogModes[id]||defaultForm(id)):
  data.characters.find(c=>c.id===id);
-function image(src,alt,css="",attrs="",priority="lazy"){return '<img class="'+e(css)+'" '+attrs+' loading="'+(priority==="eager"?"eager":"lazy")+'" fetchpriority="'+(priority==="eager"?"high":"low")+'" decoding="async" referrerpolicy="no-referrer" src="'+imageUrl(src)+'" alt="'+e(alt)+'">'}
-const isPoster=src=>/^(?:data:image\/svg\+xml|\.\/assets\/portraits\/)/.test(src||"");
+function image(src,alt,css="",attrs="",priority="lazy"){return '<img class="'+e(css)+'" '+attrs+' loading="'+(priority==="eager"?"eager":"lazy")+'" fetchpriority="'+(priority==="eager"?"high":"low")+'" decoding="async" referrerpolicy="no-referrer"'+(src?' src="'+imageUrl(src)+'"':'')+' alt="'+e(alt)+'">'}
+const isPoster=src=>/^data:image\/svg\+xml|^\.\/assets\/portraits\/[a-z0-9-]+\.svg$/.test(src||"");
 const isLocalArt=src=>String(src||"").startsWith("./assets/")&&!isPoster(src);
 const isRemoteImage=src=>/^https:\/\//.test(src||"");
-function portraitBackup(c){
+function portraitBackup(c,key){
  if(c?.portrait?.fallback)return c.portrait.fallback;
  const id=c?.id;
- if(!id||window.T20_UMA?.ids.has(id)||window.T20_CROSSOVERS?.ids.has(id)||window.T20_WAVE7?.ids.has(id))return "";
+ if(!id||(key&&key!==baseVariant(id))||window.T20_UMA?.ids.has(id)||window.T20_CROSSOVERS?.ids.has(id)||window.T20_WAVE7?.ids.has(id))return "";
  return "./assets/portraits/"+id+".svg";
 }
-function portraitUnderlay(c){
- const backup=portraitBackup(c);
- return backup&&backup!==c.portrait.url?image(backup,"","portrait-underlay",'aria-hidden="true"'):"";
+function originalArt(src){
+ const optimized=/^\.\/assets\/art-optimized\/([a-z0-9-]+)\.webp$/.exec(src||"");
+ return optimized?"./assets/art/"+optimized[1]+".png":"";
 }
-function mediaBackup(c,primary,isPortrait,tried,poster){
+function mediaBackup(c,key,primary,tried){
  const art=c?.portrait?.url;
- const original=primary?.replace(/^\.\/assets\/art-optimized\/([a-z0-9-]+)\.webp$/,"./assets/art/$1.png");
- const candidates=[original,isPortrait||isLocalArt(art)?art:null,
-  ...(window.T20_MEDIA_BACKUPS?.[primary]||[]),poster,portraitBackup(c),window.T20_MEDIA_POSTERS?.[primary]]
+ const candidates=[originalArt(primary),isLocalArt(art)?art:null,
+  ...(window.T20_MEDIA_BACKUPS?.[primary]||[]),portraitBackup(c,key)]
   .filter(src=>src&&src!==primary&&!tried?.has(src)&&!failedImageSources.has(src));
  return candidates.find(isLocalArt)||candidates.find(isRemoteImage)||candidates.find(isPoster);
 }
@@ -109,12 +109,12 @@ function mediaNotice(src,recovered){
  return isPoster(src)?"Pôster de reserva":recovered?"Imagem de reserva":"";
 }
 const mediaAlt=(notice,alt)=>notice?notice+" · "+alt:alt;
-function displayedMedia(c,src,alt,{portrait=false,attrs="",priority="lazy"}={}){
- const shown=failedImageSources.has(src)?mediaBackup(c,src,portrait)||src:src;
+function displayedMedia(c,src,alt){
+ const shown=failedImageSources.has(src)?mediaBackup(c,activeVariant(c.id),src)||src:src;
  const recovered=shown!==src;
  const notice=mediaNotice(shown,recovered);
  const metadata=' data-media-alt="'+e(alt)+'"'+(recovered?' data-recovered="true" data-media-original="'+imageUrl(src)+'"':"");
- return image(shown,mediaAlt(notice,alt),"",attrs+metadata,priority)+
+ return image(shown,mediaAlt(notice,alt),"",metadata)+
   '<span class="media-reserve" aria-hidden="true"'+(notice?"":" hidden")+'>'+notice+'</span>';
 }
 function toast(msg){const el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),3200)}
@@ -125,6 +125,7 @@ const guideFor=(c)=>c._guide||(c.id==="diego"&&c.theme==="diego-alt"&&window.T20
 const variants=(id)=>id==="diego"?[["normal","Scary Monsters",data.characters.find(c=>c.id==="diego")],["alternative","THE WORLD",window.T20_ALTERNATES?.diego?.alternative]].filter(x=>x[2]):id==="goku"?[["z","DBZ",window.T20_GOKU_VARIANTS?.z],["gt","GT",window.T20_GOKU_VARIANTS?.gt],["daima","Daima",window.T20_GOKU_VARIANTS?.daima],["super","Super",window.T20_GOKU_VARIANTS?.super]].filter(x=>x[2]):dossierForms(id).length?dossierForms(id):[["principal",plannedById(id)?"Pendente":"Principal",data.characters.find(c=>c.id===id)||plannedById(id)]];
 const activeVariant=(id)=>id==="diego"?diegoMode:id==="goku"?gokuMode:catalogModes[id]||defaultForm(id);
 const variantByKey=(id,key)=>variants(id).find(v=>v[0]===key)?.[2]||variants(id)[0]?.[2];
+const baseVariant=id=>id==="diego"?"normal":id==="goku"?"z":defaultForm(id);
 const attrDelta=(c,n,k)=>window.T20_WAVE7?.ids.has(c.id)?window.T20_WAVE7.delta(c,n,k):window.T20_CROSSOVERS?.ids.has(c.id)?window.T20_CROSSOVERS.delta(c,n,k):window.T20_UMA?.ids.has(c.id)?window.T20_UMA.delta(c,n,k):window.T20_MEGA?.ids.has(c.id)?window.T20_MEGA.delta(c,n,k):window.T20_EXPANSION.delta(c,n,k);
 const levelClamp=(v)=>Math.min(12,Math.max(1,Number(v)||1));
 const fmt=(n)=>(n>=0?"+":"")+n;
@@ -251,17 +252,49 @@ function linkFor(c,tab="overview",key=activeVariant(c.id)){
  const version=key&&hasVersions?encodeURIComponent(key)+"/":"";
  return "#/"+encodeURIComponent(c.id)+"/"+version+tab;
 }
-function atlasPortrait(entry){
- const record=variantByKey(entry.id,entry.key||defaultForm(entry.id));
- const primary=entry.portrait?.url||record?.portrait?.url;
- const sources=[primary,...(window.T20_MEDIA_BACKUPS?.[primary]||[])];
- const src=sources.find(isLocalArt)||sources.find(isRemoteImage)||primary||portraitBackup(record);
- if(!src)return "";
- const [width,height,position]=src===primary&&!entry.key&&!isPoster(src)?window.T20_PORTRAIT_FRAMES?.[entry.id]||[]:[];
- const attrs=' data-media-character="'+e(entry.id)+'" data-media-variant="'+e(entry.key||"")+'"'+
+const portraitFrameBySource={
+ "./assets/card-art/elster.webp":[600,600],
+ "./assets/card-art/diego.webp":[600,759],
+ "./assets/card-art/diego-alternative.webp":[600,810]
+};
+const canTry=(src,tried)=>src&&!failedImageSources.has(src)&&!tried?.has(src);
+function portraitChoice(c,key,preferred,tried){
+ const primary=c.portrait?.url;
+ const service=window.T20_PORTRAIT_RECOVERY;
+ const reference=service?.reference(c,key);
+ const original=window.T20_PORTRAIT_SOURCES?.local?.[primary];
+ const backup=portraitBackup(c,key);
+ const sources=[preferred,primary,originalArt(primary),...(window.T20_MEDIA_BACKUPS?.[preferred]||[]),
+  ...(window.T20_MEDIA_BACKUPS?.[primary]||[]),reference?.url,original?.url,backup].filter(src=>canTry(src,tried));
+ // Capas editoriais são uma mídia explícita do catálogo. Os demais slots escolhem o retrato local primeiro.
+ const src=(canTry(preferred,tried)&&!isPoster(preferred)?preferred:null)||
+  sources.find(isLocalArt)||sources.find(isRemoteImage);
+ if(src)return {src,art:[reference,original].find(entry=>entry?.url===src)};
+ const art=service?.result(c,key);
+ if(art&&canTry(art.url,tried))return {src:art.url,art};
+ if(art===undefined&&service?.supports(c,key))return {lookup:true};
+ return {src:sources.find(isPoster)};
+}
+function portraitMedia(c,key,alt,{preferred="",attrs="",priority="lazy",atlas=false}={}){
+ const {src,lookup,art}=portraitChoice(c,key,preferred);
+ if(!src&&!lookup)return '<span class="img-fallback art-recovery" role="img" aria-label="Imagem indisponível para '+e(alt)+'">'+e(c.name)+'</span>';
+ const recovered=failedImageSources.has(preferred||c.portrait?.url);
+ const [width,height,position]=(art?.width&&art.height?[art.width,art.height]:portraitFrameBySource[src])||
+  (src&&src===c.portrait?.url&&key===baseVariant(c.id)?window.T20_PORTRAIT_FRAMES?.[c.id]:[])||[];
+ const notice=lookup?"":mediaNotice(src,recovered);
+ const metadata=' data-media-character="'+e(c.id)+'" data-media-variant="'+e(key)+'" data-media-alt="'+e(alt)+'"'+
+  (preferred?' data-media-preferred="'+e(preferred)+'"':"")+(lookup?' data-portrait-lookup="pending"':"")+
+  (recovered?' data-recovered="true"':"")+
   (width&&height?' width="'+width+'" height="'+height+'"':"")+
-  (position?' data-atlas-crop style="--atlas-portrait-position:'+e(position)+'"':"");
- return displayedMedia(record,src,"Retrato de "+entry.name,{portrait:true,attrs});
+  (atlas&&position?' data-atlas-crop style="--atlas-portrait-position:'+e(position)+'"':"")+
+  (art?' title="'+e(art.credit)+'" data-media-source="'+url(art.source)+'"':"");
+ return image(src,lookup?"":mediaAlt(notice,alt),"",attrs+metadata,priority)+
+  '<span class="media-reserve" aria-hidden="true"'+(notice?"":" hidden")+'>'+notice+'</span>';
+}
+function atlasPortrait(entry){
+ const key=entry.key||catalogModes[entry.id]||baseVariant(entry.id);
+ const record=variants(entry.id).find(form=>form[0]===key)?.[2];
+ return record?portraitMedia(record,key,"Retrato de "+record.name,{atlas:true}):"";
 }
 window.T20_CATALOG_VIEW={
  portrait:atlasPortrait,
@@ -284,15 +317,15 @@ function card(c,priority="lazy"){
  const forms=dossierForms(c.id);
  const nForms=forms.length;
  const alternate=c.id==="diego"?"2 VERSÕES · SCARY MONSTERS / THE WORLD":c.id==="goku"?"4 VERSÕES · DBZ / GT / DAIMA / SUPER":nForms>1?nForms+" VERSÕES"+(c._cosmos?"":" · "+forms.map(x=>x[1]).join(" / ")):"";
- const mode=catalogModes[c.id]||defaultForm(c.id);
- const shown=mode===defaultForm(c.id)?c:variantByKey(c.id,mode);
+ const mode=catalogModes[c.id]||baseVariant(c.id);
+ const shown=variantByKey(c.id,mode)||c;
  const visual=visualFor(shown,mode);
- const cover=!(c.id==="diego"&&mode==="alternative")?window.T20_CATALOG_COVERS?.[c.id]:null;
+ const cover=mode===baseVariant(c.id)?window.T20_CATALOG_COVERS?.[c.id]:null;
  const world=archiveCategory(c);
- const featured=displayedMedia(shown,cover?.image||cardPortraits[shown.id]||shown.portrait.url,(cover?"Capa editorial de ":"Retrato ilustrativo de ")+shown.name,
-  {portrait:true,attrs:cover?' data-cover-volume="'+e(cover.volume||"")+'"':"",priority});
+ const featured=portraitMedia(shown,mode,"Retrato ilustrativo de "+shown.name,
+  {preferred:cover?.image||cardPortraits[shown.id],attrs:cover?' data-cover-volume="'+e(cover.volume||"")+'"':"",priority});
  const button='<button type="button" class="roster-card '+e(c.theme)+'" style="'+visualStyle(visual)+'" data-world="'+e(world)+'"'+visualAttrs(visual)+' data-open="'+e(c.id)+'" aria-label="Abrir ficha de '+e(c.name)+(alternate?' · versão '+mode:'')+'">'+
-  '<div class="photo">'+portraitUnderlay(shown)+featured+'</div>'+
+  '<div class="photo">'+featured+'</div>'+
   '<div class="art-insignia" aria-hidden="true"><span>'+e(visual.motif)+'</span><i></i></div><span class="art-series" aria-hidden="true">'+e(visual.series)+'</span>'+
   (FX_CARD_IDS.has(c.id)?'<div class="character-fx" aria-hidden="true"><i class="fx-a"></i><i class="fx-b"></i><i class="fx-c"></i></div>':"")+cardEffect(c.id)+
   '<span class="card-no">DOSSIÊ // '+e(c.number)+'</span><span class="world-mark" aria-hidden="true">'+e(worldMarks[world]||"O SISTEMA")+'</span><span class="card-topline" aria-hidden="true"></span>'+
@@ -360,14 +393,19 @@ function updateCards(){
  pagination();
 }
 
-function cover(c){const v=visualFor(c,activeVariant(c.id));return '<section class="detail-hero" aria-labelledby="character-title"><div class="hero-watermark" aria-hidden="true">'+icon(c.symbol)+'</div><div class="dossier-ornament" aria-hidden="true">'+e(v.motif)+'</div><div class="hero-copy"><div class="kicker">DOSSIÊ '+e(c.number)+' // '+e(c.label)+'</div><span class="dossier-series">'+e(v.series)+' <b>◆</b> '+e(c.universe)+'</span><h1 id="character-title">'+e(c.name)+'</h1><p>'+e(c.excerpt)+'</p><div class="hero-chips"><span class="chip strong">NÍVEL INICIAL 01</span><span class="chip">'+e(c.info.race)+'</span><span class="chip">'+e(c.info.className)+'</span></div></div><div class="hero-portrait">'+portraitUnderlay(c)+displayedMedia(c,c.portrait.url,"Referência de "+c.name,{portrait:true})+'</div><div class="dossier-foot" aria-hidden="true"><span>O SISTEMA / '+e(c.number)+'</span><span>'+e(v.motif)+' // '+e(activeVariant(c.id).toUpperCase())+'</span></div></section>'}
+function cover(c){const key=activeVariant(c.id),v=visualFor(c,key);return '<section class="detail-hero" aria-labelledby="character-title"><div class="hero-watermark" aria-hidden="true">'+icon(c.symbol)+'</div><div class="dossier-ornament" aria-hidden="true">'+e(v.motif)+'</div><div class="hero-copy"><div class="kicker">DOSSIÊ '+e(c.number)+' // '+e(c.label)+'</div><span class="dossier-series">'+e(v.series)+' <b>◆</b> '+e(c.universe)+'</span><h1 id="character-title">'+e(c.name)+'</h1><p>'+e(c.excerpt)+'</p><div class="hero-chips"><span class="chip strong">NÍVEL INICIAL 01</span><span class="chip">'+e(c.info.race)+'</span><span class="chip">'+e(c.info.className)+'</span></div></div><div class="hero-portrait">'+portraitMedia(c,key,"Referência de "+c.name)+'</div><div class="dossier-foot" aria-hidden="true"><span>O SISTEMA / '+e(c.number)+'</span><span>'+e(v.motif)+' // '+e(key.toUpperCase())+'</span></div></section>'}
 function quickStats(c){
  const v=statFor(c,selectedLevel);
  return '<div class="detail-meta" aria-label="Estatísticas do nível selecionado">'+[
  ["PV",v.pv],["PM",v.pm],["DEFESA",v.defense],["MOVIMENTO",v.move]
  ].map(([k,n])=>'<div class="meta-tile"><small>'+e(k)+' // NÍVEL <span data-stat-level>'+String(selectedLevel).padStart(2,"0")+'</span></small><b data-stat="'+e(k)+'">'+e(n)+'</b></div>').join("")+'</div>';
 }
-function mediaGallery(c){return '<div class="media-grid">'+c.media.map(m=>'<article class="media-card"><div class="media-photo">'+displayedMedia(c,m.image,m.name)+'</div><div class="media-caption"><strong>'+e(m.name)+'</strong><small>'+e(m.credit)+'</small><a href="'+url(m.source)+'" target="_blank" rel="noopener noreferrer">VER ORIGEM DA IMAGEM ↗</a></div></article>').join("")+'</div>'}
+function mediaGallery(c){
+ const key=activeVariant(c.id);
+ return '<div class="media-grid">'+c.media.map(m=>'<article class="media-card"><div class="media-photo">'+
+  (m.image===c.portrait.url?portraitMedia(c,key,m.name):displayedMedia(c,m.image,m.name))+
+  '</div><div class="media-caption"><strong>'+e(m.name)+'</strong><small>'+e(m.credit)+'</small><a href="'+url(m.source)+'" target="_blank" rel="noopener noreferrer">VER ORIGEM DA IMAGEM ↗</a></div></article>').join("")+'</div>';
+}
 function overview(c){const info=[["Raça",c.info.race],["Classe",c.info.className],["Origem",c.info.origin],["Divindade",c.info.devotion],["Função",c.info.role],["Companheiro",c.info.partner]];return shell("Identidade e história","01 / DOSSIÊ",'<div class="section-grid"><article class="panel prose"><div class="panel-title">REGISTRO DE PERSONAGEM</div><h3>'+e(c.name)+'</h3>'+c.history.map(p=>"<p>"+e(p)+"</p>").join("")+'<div class="panel-title" style="margin-top:23px">PROPOSTA DE ADAPTAÇÃO</div><p>'+e(c.summary)+'</p></article><aside class="panel"><div class="panel-title">IDENTIFICAÇÃO DE SISTEMA</div><div class="bio-grid">'+info.map(([k,v])=>'<div class="bio-item"><small>'+e(k.toUpperCase())+'</small><strong>'+e(v)+'</strong></div>').join("")+'</div></aside></div><div class="section-head"><div><div class="kicker">ARQUIVO FOTOGRÁFICO</div><h2>Referências visuais</h2></div></div>'+mediaGallery(c),c.notes.overview)}
 function radar(c){const cx=180,cy=165,maxR=112,keys=c.attrs.map(a=>({...a,value:a.value+attrDelta(c,selectedLevel,a.key)}));const pos=(i,r)=>{const theta=(-90+i*60)*Math.PI/180;return [cx+Math.cos(theta)*r,cy+Math.sin(theta)*r]};const pts=(r)=>keys.map((a,i)=>pos(i,r)).map(p=>p.map(n=>n.toFixed(1)).join(",")).join(" ");const grid=[1,2,3,4,5].map(n=>'<polygon class="radar-grid" points="'+pts(n*maxR/5)+'"/>').join("");const axes=keys.map((a,i)=>{const [x,y]=pos(i,maxR);return '<line class="radar-axis" x1="'+cx+'" y1="'+cy+'" x2="'+x+'" y2="'+y+'"/>'}).join("");const dataPoints=keys.map((a,i)=>pos(i,Math.min(5,Math.max(0,a.value))*maxR/5));const poly=dataPoints.map(p=>p.map(n=>n.toFixed(1)).join(",")).join(" ");const dots=dataPoints.map(p=>'<circle class="radar-node" cx="'+p[0]+'" cy="'+p[1]+'" r="4"/>').join("");const labels=keys.map((a,i)=>{const [x,y]=pos(i,141);return '<text class="radar-label" x="'+x+'" y="'+(y-4)+'" text-anchor="middle">'+e(a.key)+'</text><text class="radar-value" x="'+x+'" y="'+(y+13)+'" text-anchor="middle">+'+a.value+'</text>'}).join("");return '<svg class="radar-svg" viewBox="0 0 360 335" role="img" aria-label="Radar de atributos CON, CAR, SAB, INT, FOR e DEX"><g>'+grid+axes+'<polygon class="radar-data" points="'+poly+'"/>'+dots+labels+'</g></svg>'}
 function attributes(c){const total=c.attrs.reduce((sum,a)=>sum+(a.buy===3?4:a.buy===2?2:a.buy===1?1:a.buy===0?0:0),0);return shell("Atributos iniciais","02 / CONFIGURAÇÃO",'<div class="section-grid"><div class="panel"><div class="panel-title">ANÁLISE HEXAGONAL // '+e(visualFor(c,activeVariant(c.id)).motif)+'</div><div class="radar-zone"><div id="attrRadar">'+radar(c)+'</div><div class="attr-list">'+c.attrs.map(a=>'<div class="attr-row"><strong>'+e(a.key)+'</strong><span>'+e(a.why)+'</span><b data-current-attr="'+e(a.key)+'">+'+(a.value+attrDelta(c,selectedLevel,a.key))+'</b></div>').join("")+'</div></div><p style="font-size:12px;color:var(--faint);margin:4px 0 0">Gráfico ilustrativo de modificadores, escala de 0 a +5; não representa uma nova regra de Tormenta20.</p></div><div class="panel"><div class="panel-title">COMPRA DE ATRIBUTOS // NÍVEL 01</div><table class="attr-breakdown"><thead><tr><th>ATR.</th><th>COMPRA</th><th>RAÇA</th><th>FINAL</th></tr></thead><tbody>'+c.attrs.map(a=>'<tr><td>'+e(a.key)+'</td><td>+'+a.buy+'</td><td>'+(a.race?'+'+a.race:'—')+'</td><td class="highlight">+'+a.value+'</td></tr>').join("")+'</tbody></table><p style="font:12px var(--mono);color:var(--muted);margin:14px 0">Pontos investidos na compra: '+total+'/10. Bônus raciais já incorporados.</p><div class="panel-title" style="margin-top:17px">ATRIBUTOS DERIVADOS // INÍCIO</div><div class="stat-tiles">'+[["PV",c.stats.pv],["PM",c.stats.pm],["DEF",c.stats.defense],["MOV",c.stats.speed]].map(([k,v])=>'<div class="stat-panel"><small>'+k+'</small><b>'+e(v)+'</b></div>').join("")+'</div></div></div>',c.notes.attributes)}
@@ -656,31 +694,7 @@ document.addEventListener("change",evt=>{if(evt.target.id==="universe"){universe
  const file=evt.target.files?.[0];if(!file)return;file.text().then(content=>{try{const count=window.T20_REVIEW.importRecords(content);const slot=document.getElementById('reviewRecords');if(slot)slot.innerHTML=reviewItems(getRoute().character||getRoute().planned);toast(count+' registros importados.')}catch{toast('Arquivo JSON inválido. A revisão atual foi preservada.')}evt.target.value=''});
 }});
 document.addEventListener("submit",evt=>{if(evt.target.id!=="reviewForm")return;evt.preventDefault();const form=evt.target,values=Object.fromEntries(new FormData(form));try{window.T20_REVIEW.add(values);form.reset();const current=getRoute().character||getRoute().planned;if(current){document.getElementById('reviewCharacter').value=current.id}updateReviewVariants();const slot=document.getElementById('reviewRecords');if(slot)slot.innerHTML=reviewItems(current);toast('Registro salvo como pendente.')}catch(error){toast(error.message||'Não foi possível salvar.')}});
-document.addEventListener("error",evt=>{
- const im=evt.target;
- if(typeof HTMLImageElement==="undefined"||!(im instanceof HTMLImageElement))return;
- if(im.classList.contains("planned-art")){
-  const frame=im.closest(".planned-card,.planned-hero");
-  frame?.classList.add("art-unavailable");
-  frame?.querySelector(".pending-poster")?.setAttribute("aria-hidden","false");
-  im.remove();return;
- }
- if(im.classList.contains("portrait-underlay")||im.closest(".capri-hud")){im.remove();return}
- const original=im.getAttribute("src")||"";
- rememberFailedImage(original);
- const card=im.closest(".roster-card");
- const id=card?.dataset.open||im.dataset.mediaCharacter;
- const variant=card?catalogModes[id]:im.dataset.mediaVariant;
- const c=id?variantByKey(id,variant||defaultForm(id)):getRoute().character;
- const attempt=imageAttempts.get(im)||{primary:im.dataset.mediaOriginal||original,tried:new Set()};
- attempt.tried.add(original);imageAttempts.set(im,attempt);
- const next=mediaBackup(c,attempt.primary,!!(id||im.closest(".hero-portrait")),attempt.tried,im.dataset.posterFallback);
- if(imageFailures.length<150)imageFailures.push({id:id||c?.id||"",failed:original,backup:next||null});
- if(next){
-  im.dataset.recovered="true";
-  im.dataset.recoveryType=/^https:\/\//.test(next)?"external":"local";
-  im.src=next;return;
- }
+function unavailableImage(im,c){
  const label=im.dataset.mediaAlt||c?.name||im.alt;
  const marker=c?.symbol||c?._mega?.identity?.charAt(0)||"◈";
  const replacement=document.createElement("div");
@@ -694,16 +708,106 @@ document.addEventListener("error",evt=>{
  replacement.append(symbol,title,caption);
  if(im.nextElementSibling?.classList.contains("media-reserve"))im.nextElementSibling.remove();
  im.replaceWith(replacement);
+}
+function nextPortrait(im,c,key,attempt){
+ if(!im.isConnected)return;
+ const {src,lookup,art}=portraitChoice(c,key,im.dataset.mediaPreferred,attempt?.tried);
+ if(lookup){
+  if(im.dataset.portraitLookup==="running")return;
+  im.dataset.portraitLookup="running";
+  // O mesmo pedido alimenta cards, galeria e dossiê. Um nó removido jamais recebe seu resultado.
+  window.T20_PORTRAIT_RECOVERY.lookup(c,key).then(()=>{
+   delete im.dataset.portraitLookup;
+   nextPortrait(im,c,key,attempt);
+  });
+  return;
+ }
+ delete im.dataset.portraitLookup;
+ if(!src){unavailableImage(im,c);return;}
+ if(art){im.title=art.credit;im.dataset.mediaSource=art.source;}
+ else{im.removeAttribute("title");delete im.dataset.mediaSource;}
+ if(attempt){
+  im.dataset.recovered="true";
+  im.dataset.recoveryType=isRemoteImage(src)?"external":"local";
+ }
+ im.src=src;
+ return src;
+}
+function loadVisiblePortrait(im){
+ const {mediaCharacter:id,mediaVariant:key}=im.dataset;
+ const record=variants(id).find(form=>form[0]===key)?.[2];
+ if(record)nextPortrait(im,record,key);
+}
+const portraitObserver=typeof IntersectionObserver==="function"?new IntersectionObserver(entries=>{
+ for(const entry of entries)if(entry.isIntersecting){
+  portraitObserver.unobserve(entry.target);
+  loadVisiblePortrait(entry.target);
+ }
+},{rootMargin:"120px"}):null;
+const pendingPortraits='img[data-portrait-lookup="pending"]';
+function watchPortraits(node){
+ if(!node.querySelectorAll)return;
+ const images=node.matches?.(pendingPortraits)?[node]:node.querySelectorAll(pendingPortraits);
+ for(const im of images){
+  if(!im.isConnected)continue;
+  if(portraitObserver)portraitObserver.observe(im);
+  else loadVisiblePortrait(im);
+ }
+}
+if(typeof MutationObserver==="function")new MutationObserver(mutations=>{
+ for(const mutation of mutations){
+  for(const added of mutation.addedNodes)watchPortraits(added);
+  if(portraitObserver)for(const removed of mutation.removedNodes){
+   if(removed.matches?.(pendingPortraits))portraitObserver.unobserve(removed);
+   for(const im of removed.querySelectorAll?.(pendingPortraits)||[])portraitObserver.unobserve(im);
+  }
+ }
+}).observe(root,{childList:true,subtree:true});
+document.addEventListener("error",evt=>{
+ const im=evt.target;
+ if(typeof HTMLImageElement==="undefined"||!(im instanceof HTMLImageElement))return;
+ if(im.classList.contains("planned-art")){
+  const frame=im.closest(".planned-card,.planned-hero");
+  frame?.classList.add("art-unavailable");
+  frame?.querySelector(".pending-poster")?.setAttribute("aria-hidden","false");
+  im.remove();return;
+ }
+ if(im.closest(".capri-hud")){im.remove();return}
+ if(!im.dataset.mediaAlt)return;
+ const original=im.getAttribute("src")||"";
+ rememberFailedImage(original);
+ const {mediaCharacter:id,mediaVariant:key}=im.dataset;
+ const c=id?variants(id).find(form=>form[0]===key)?.[2]:getRoute().character;
+ const attempt=imageAttempts.get(im)||{primary:im.dataset.mediaOriginal||original,tried:new Set()};
+ attempt.tried.add(original);imageAttempts.set(im,attempt);
+ if(id&&c){
+  const next=nextPortrait(im,c,key,attempt);
+  if(imageFailures.length<150)imageFailures.push({id,failed:original,backup:next||null});
+  return;
+ }
+ const next=mediaBackup(c,c&&activeVariant(c.id),attempt.primary,attempt.tried);
+ if(imageFailures.length<150)imageFailures.push({id:c?.id||"",failed:original,backup:next||null});
+ if(next){
+  im.dataset.recovered="true";
+  im.dataset.recoveryType=isRemoteImage(next)?"external":"local";
+  im.src=next;return;
+ }
+ unavailableImage(im,c);
 },true);
 document.addEventListener("load",evt=>{
  const im=evt.target;
- if(typeof HTMLImageElement!=="undefined"&&im instanceof HTMLImageElement&&!im.classList.contains("portrait-underlay")){
+ if(typeof HTMLImageElement!=="undefined"&&im instanceof HTMLImageElement){
   const label=im.nextElementSibling;
   if(label?.classList.contains("media-reserve")){
    const notice=mediaNotice(im.getAttribute("src"),im.dataset.recovered==="true");
    label.textContent=notice;
    label.hidden=!notice;
    im.alt=mediaAlt(notice,im.dataset.mediaAlt);
+  }
+  const caption=im.closest(".media-card")?.querySelector(".media-caption");
+  if(caption&&im.dataset.mediaSource){
+   caption.querySelector("small").textContent=im.title;
+   caption.querySelector("a").href=im.dataset.mediaSource;
   }
   im.closest(".roster-card .photo,.hero-portrait")?.classList.add("portrait-ready");
  }

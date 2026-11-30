@@ -1,0 +1,290 @@
+[
+  {
+    "id": "jb-will-zeppeli",
+    "part": 1,
+    "url": "https://jojo-portal.com/wp-content/themes/jojo-portal/1st/assets/images/common/character/img_chara_03.png",
+    "source": "https://jojo-portal.com/anime/pb-bt/character/pb/03/",
+    "width": 353,
+    "height": 342,
+    "credit": "Arte oficial do anime · JoJo’s Bizarre Adventure"
+  },
+  {
+    "id": "jb-caesar-zeppeli",
+    "part": 2,
+    "url": "https://jojo-portal.com/wp-content/themes/jojo-portal/1st/assets/images/common/character/img_chara_07.png",
+    "source": "https://jojo-portal.com/anime/pb-bt/character/bt/02/",
+    "width": 353,
+    "height": 342,
+    "credit": "Arte oficial do anime · JoJo’s Bizarre Adventure"
+  },
+  {
+    "id": "jb-lisa-lisa",
+    "part": 2,
+    "url": "https://jojo-portal.com/wp-content/themes/jojo-portal/1st/assets/images/common/character/img_chara_08.png",
+    "source": "https://jojo-portal.com/anime/pb-bt/character/bt/03/",
+    "width": 353,
+    "height": 342,
+    "credit": "Arte oficial do anime · JoJo’s Bizarre Adventure"
+  },
+  {
+    "id": "jb-stroheim",
+    "part": 2,
+    "url": "https://jojo-portal.com/wp-content/themes/jojo-portal/1st/assets/images/common/character/img_chara_09.png",
+    "source": "https://jojo-portal.com/anime/pb-bt/character/bt/04/",
+    "width": 353,
+    "height": 342,
+    "credit": "Arte oficial do anime · JoJo’s Bizarre Adventure"
+  },
+  {
+    "id": "jb-avdol",
+    "part": 3,
+    "url": "https://jojo-portal.com/wp-content/themes/jojo-portal/2nd/assets/images/common/character/img_chara_05.png",
+    "source": "https://jojo-portal.com/anime/sc/character/05/",
+    "width": 392,
+    "height": 285,
+    "credit": "Arte oficial do anime · JoJo’s Bizarre Adventure"
+  },
+  {
+    "id": "jb-iggy",
+    "part": 3,
+    "url": "https://jojo-portal.com/wp-content/themes/jojo-portal/2nd/assets/images/common/character/img_chara_06.png",
+    "source": "https://jojo-portal.com/anime/sc/character/06/",
+    "width": 392,
+    "height": 285,
+    "credit": "Arte oficial do anime · JoJo’s Bizarre Adventure"
+  },
+  {
+    "id": "jb-kakyoin",
+    "part": 3,
+    "url": "https://jojo-portal.com/wp-content/themes/jojo-portal/2nd/assets/images/common/character/img_chara_02.png",
+    "source": "https://jojo-portal.com/anime/sc/character/02/",
+    "width": 392,
+    "height": 285,
+    "credit": "Arte oficial do anime · JoJo’s Bizarre Adventure"
+  },
+  {
+    "id": "jb-polnareff",
+    "part": 3,
+    "url": "https://jojo-portal.com/wp-content/themes/jojo-portal/2nd/assets/images/common/character/img_chara_03.png",
+    "source": "https://jojo-portal.com/anime/sc/character/03/",
+    "width": 392,
+    "height": 285,
+    "credit": "Arte oficial do anime · JoJo’s Bizarre Adventure"
+  },
+  {
+    "id": "jb-hayato",
+    "part": 4,
+    "url": "https://jojo-portal.com/wp-content/themes/jojo-portal/3rd/assets/images/common/character/img_chara_17.png",
+    "source": "https://jojo-portal.com/anime/du/character/17/",
+    "width": 326,
+    "height": 574,
+    "credit": "Arte oficial do anime · JoJo’s Bizarre Adventure"
+  },
+  {
+    "id": "jb-koichi",
+    "part": 4,
+    "url": "https://jojo-portal.com/wp-content/themes/jojo-portal/3rd/assets/images/common/character/img_chara_02.png",
+    "source": "https://jojo-portal.com/anime/du/character/02/",
+    "width": 384,
+    "height": 574,
+    "credit": "Arte oficial do anime · JoJo’s Bizarre Adventure"
+  },
+  {
+    "id": "jb-mikitaka",
+    "part": 4,
+    "url": "https://jojo-portal.com/wp-content/themes/jojo-portal/3rd/assets/images/common/character/img_chara_12.png",
+    "source": "https://jojo-portal.com/anime/du/character/12/",
+    "width": 326,
+    "height": 574,
+    "credit": "Arte oficial do anime · JoJo’s Bizarre Adventure"
+  },
+  {
+    "id": "jb-okuyasu",
+    "part": 4,
+    "url": "https://jojo-portal.com/wp-content/themes/jojo-portal/3rd/assets/images/common/character/img_chara_03.png",
+    "source": "https://jojo-portal.com/anime/du/character/03/",
+    "width": 384,
+    "height": 574,
+    "credit": "Arte oficial do anime · JoJo’s Bizarre Adventure"
+  },
+  {
+    "id": "jb-reimi",
+    "part": 4,
+    "url": "https://jojo-portal.com/wp-content/themes/jojo-portal/3rd/assets/images/common/character/img_chara_19.png",
+    "source": "https://jojo-portal.com/anime/du/character/19/",
+    "width": 326,
+    "height": 574,
+    "credit": "Arte oficial do anime · JoJo’s Bizarre Adventure"
+  },
+  {
+    "id": "jb-rohan",
+    "part": 4,
+    "url": "https://jojo-portal.com/wp-content/themes/jojo-portal/3rd/assets/images/common/character/img_chara_04.png",
+    "source": "https://jojo-portal.com/anime/du/character/04/",
+    "width": 384,
+    "height": 574,
+    "credit": "Arte oficial do anime · JoJo’s Bizarre Adventure"
+  },
+  {
+    "id": "jb-shigechi",
+    "part": 4,
+    "url": "https://jojo-portal.com/wp-content/themes/jojo-portal/3rd/assets/images/common/character/img_chara_11.png",
+    "source": "https://jojo-portal.com/anime/du/character/11/",
+    "width": 326,
+    "height": 574,
+    "credit": "Arte oficial do anime · JoJo’s Bizarre Adventure"
+  },
+  {
+    "id": "jb-tonio",
+    "part": 4,
+    "url": "https://jojo-portal.com/wp-content/themes/jojo-portal/3rd/assets/images/common/character/img_chara_15.png",
+    "source": "https://jojo-portal.com/anime/du/character/15/",
+    "width": 326,
+    "height": 574,
+    "credit": "Arte oficial do anime · JoJo’s Bizarre Adventure"
+  },
+  {
+    "id": "jb-yukako",
+    "part": 4,
+    "url": "https://jojo-portal.com/wp-content/themes/jojo-portal/3rd/assets/images/common/character/img_chara_13.png",
+    "source": "https://jojo-portal.com/anime/du/character/13/",
+    "width": 326,
+    "height": 574,
+    "credit": "Arte oficial do anime · JoJo’s Bizarre Adventure"
+  },
+  {
+    "id": "jb-yuya",
+    "part": 4,
+    "url": "https://jojo-portal.com/wp-content/themes/jojo-portal/3rd/assets/images/common/character/img_chara_26.png",
+    "source": "https://jojo-portal.com/anime/du/character/26/",
+    "width": 326,
+    "height": 574,
+    "credit": "Arte oficial do anime · JoJo’s Bizarre Adventure"
+  },
+  {
+    "id": "jb-abbacchio",
+    "part": 5,
+    "url": "https://jojo-portal.com/wp-content/themes/jojo-portal/4th/assets/images/common/character/img_chara_05.png",
+    "source": "https://jojo-portal.com/anime/gw/character/05/",
+    "width": 334,
+    "height": 584,
+    "credit": "Arte oficial do anime · JoJo’s Bizarre Adventure"
+  },
+  {
+    "id": "jb-fugo",
+    "part": 5,
+    "url": "https://jojo-portal.com/wp-content/themes/jojo-portal/4th/assets/images/common/character/img_chara_06.png",
+    "source": "https://jojo-portal.com/anime/gw/character/06/",
+    "width": 334,
+    "height": 584,
+    "credit": "Arte oficial do anime · JoJo’s Bizarre Adventure"
+  },
+  {
+    "id": "jb-mista",
+    "part": 5,
+    "url": "https://jojo-portal.com/wp-content/themes/jojo-portal/4th/assets/images/common/character/img_chara_03.png",
+    "source": "https://jojo-portal.com/anime/gw/character/03/",
+    "width": 334,
+    "height": 584,
+    "credit": "Arte oficial do anime · JoJo’s Bizarre Adventure"
+  },
+  {
+    "id": "jb-narancia",
+    "part": 5,
+    "url": "https://jojo-portal.com/wp-content/themes/jojo-portal/4th/assets/images/common/character/img_chara_04.png",
+    "source": "https://jojo-portal.com/anime/gw/character/04/",
+    "width": 334,
+    "height": 584,
+    "credit": "Arte oficial do anime · JoJo’s Bizarre Adventure"
+  },
+  {
+    "id": "jb-trish",
+    "part": 5,
+    "url": "https://jojo-portal.com/wp-content/themes/jojo-portal/4th/assets/images/common/character/img_chara_07.png",
+    "source": "https://jojo-portal.com/anime/gw/character/07/",
+    "width": 334,
+    "height": 584,
+    "credit": "Arte oficial do anime · JoJo’s Bizarre Adventure"
+  },
+  {
+    "id": "jb-anasui",
+    "part": 6,
+    "url": "https://jojo-portal.com/wp-content/themes/jojo-portal/so/assets/images/common/chara/img_chara_0601.png",
+    "source": "https://jojo-portal.com/anime/so/character/06/",
+    "width": 767,
+    "height": 1805,
+    "credit": "Arte oficial do anime · JoJo’s Bizarre Adventure"
+  },
+  {
+    "id": "jb-emporio",
+    "part": 6,
+    "url": "https://jojo-portal.com/wp-content/themes/jojo-portal/so/assets/images/common/chara/img_chara_0401.png",
+    "source": "https://jojo-portal.com/anime/so/character/04/",
+    "width": 257,
+    "height": 781,
+    "credit": "Arte oficial do anime · JoJo’s Bizarre Adventure"
+  },
+  {
+    "id": "jb-ermes",
+    "part": 6,
+    "url": "https://jojo-portal.com/wp-content/themes/jojo-portal/so/assets/images/common/chara/img_chara_0201.png",
+    "source": "https://jojo-portal.com/anime/so/character/02/",
+    "width": 830,
+    "height": 1799,
+    "credit": "Arte oficial do anime · JoJo’s Bizarre Adventure"
+  },
+  {
+    "id": "jb-foo-fighters",
+    "part": 6,
+    "url": "https://jojo-portal.com/wp-content/themes/jojo-portal/so/assets/images/common/chara/img_chara_0301.png",
+    "source": "https://jojo-portal.com/anime/so/character/03/",
+    "width": 621,
+    "height": 1646,
+    "credit": "Arte oficial do anime · JoJo’s Bizarre Adventure"
+  },
+  {
+    "id": "jb-weather-report",
+    "part": 6,
+    "url": "https://jojo-portal.com/wp-content/themes/jojo-portal/so/assets/images/common/chara/img_chara_0501.png",
+    "source": "https://jojo-portal.com/anime/so/character/05/",
+    "width": 795,
+    "height": 1784,
+    "credit": "Arte oficial do anime · JoJo’s Bizarre Adventure"
+  },
+  {
+    "id": "jb-hot-pants",
+    "part": 7,
+    "url": "https://jojo-portal.com/wp-content/themes/jojo-portal/sbr/assets/images/sp/character/img_character-visual-09.png",
+    "source": "https://jojo-portal.com/anime/sbr/character/09/",
+    "width": 1152,
+    "height": 1770,
+    "credit": "Arte oficial do anime · JoJo’s Bizarre Adventure"
+  },
+  {
+    "id": "jb-lucy-steel",
+    "part": 7,
+    "url": "https://jojo-portal.com/wp-content/themes/jojo-portal/sbr/assets/images/sp/character/img_character-visual-04.png",
+    "source": "https://jojo-portal.com/anime/sbr/character/04/",
+    "width": 1152,
+    "height": 1500,
+    "credit": "Arte oficial do anime · JoJo’s Bizarre Adventure"
+  },
+  {
+    "id": "jb-mountain-tim",
+    "part": 7,
+    "url": "https://jojo-portal.com/wp-content/themes/jojo-portal/sbr/assets/images/sp/character/img_character-visual-08.png",
+    "source": "https://jojo-portal.com/anime/sbr/character/08/",
+    "width": 1152,
+    "height": 1770,
+    "credit": "Arte oficial do anime · JoJo’s Bizarre Adventure"
+  },
+  {
+    "id": "jb-stephen-steel",
+    "part": 7,
+    "url": "https://jojo-portal.com/wp-content/themes/jojo-portal/sbr/assets/images/sp/character/img_character-visual-05.png",
+    "source": "https://jojo-portal.com/anime/sbr/character/05/",
+    "width": 1152,
+    "height": 1770,
+    "credit": "Arte oficial do anime · JoJo’s Bizarre Adventure"
+  }
+]

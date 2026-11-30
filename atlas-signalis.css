@@ -1,0 +1,257 @@
+/* Terminal de inventário do SIGNALIS V2, aplicado apenas ao diretório da obra. */
+.atlas-shell[data-atlas-directory="signalis"] {
+  --directory-bg:#08080a;
+  --directory-panel:#0d0d10;
+  --directory-field:#060608;
+  --directory-ink:#e8e6e1;
+  --directory-muted:#b5afa7;
+  --directory-accent:#ff865c;
+  --directory-select:#f2f0eb;
+  --directory-line:#c94624;
+  --directory-title:"Atlas Chakra Petch",var(--head);
+  --directory-label:var(--mono);
+  --directory-radius:0px;
+  --signalis-rust:#db5931;
+  --signalis-seam:#633426;
+  --signalis-selected:#21110e;
+  --signalis-pressed:#4f1c0e;
+  padding-top:clamp(14px,2.6vw,32px);
+  background:#050506;
+}
+
+.atlas-shell[data-atlas-directory="signalis"] .atlas-container {
+  padding:0 clamp(9px,1.4vw,18px) clamp(14px,2vw,24px);
+  border:2px solid var(--directory-line);
+  border-radius:8px;
+  background:repeating-linear-gradient(0deg,#ffffff03 0 1px,transparent 1px 4px),var(--directory-bg);
+  box-shadow:0 0 0 5px #0b0b0d,0 0 0 7px #1b1b20;
+}
+
+.atlas-shell[data-atlas-directory="signalis"] .atlas-trail {
+  position:relative;
+  gap:0 1rem;
+  margin-bottom:14px;
+  padding:6px 0 0;
+  border-bottom:1px solid var(--directory-line);
+}
+
+.atlas-shell[data-atlas-directory="signalis"] .atlas-trail::before {
+  content:"";
+  position:absolute;
+  inset:0 auto auto 0;
+  width:68px;
+  height:5px;
+  background:linear-gradient(90deg,
+    var(--directory-select) 0 14px,transparent 14px 18px,
+    var(--signalis-rust) 18px 32px,transparent 32px 36px),
+    repeating-linear-gradient(90deg,var(--signalis-seam) 0 14px,transparent 14px 18px);
+}
+
+.atlas-shell[data-atlas-directory="signalis"] .atlas-trail a {color:var(--directory-muted)}
+.atlas-shell[data-atlas-directory="signalis"] .atlas-trail a:hover {color:var(--directory-accent)}
+.atlas-shell[data-atlas-directory="signalis"] :is(a,button,input,select):focus-visible {
+  outline:2px solid var(--directory-select);
+  outline-offset:2px;
+}
+
+.atlas-shell[data-atlas-directory="signalis"] .atlas-directory-hero {
+  grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);
+  align-items:stretch;
+  gap:12px;
+  max-width:none;
+  min-height:0;
+  padding:0;
+  border:0;
+  background:none;
+  box-shadow:none;
+}
+
+.atlas-shell[data-atlas-directory="signalis"] .atlas-directory-hero .atlas-world-visual {
+  inset:28px 43% 2px auto;
+  z-index:2;
+  width:min(38%,310px);
+  opacity:.14;
+}
+
+.atlas-shell[data-atlas-directory="signalis"] .atlas-directory-hero .atlas-world-copy,
+.atlas-shell[data-atlas-directory="signalis"] .atlas-directory-tools {
+  align-content:start;
+  min-width:0;
+  border:1px solid var(--directory-line);
+  background:var(--directory-panel);
+}
+
+.atlas-shell[data-atlas-directory="signalis"] .atlas-directory-hero .atlas-eyebrow,
+.atlas-shell[data-atlas-directory="signalis"] .atlas-directory-count,
+.atlas-shell[data-atlas-directory="signalis"] .atlas-directory > .atlas-section-head {
+  display:block;
+  margin:0;
+  padding:6px 12px;
+  border:0;
+  border-radius:0;
+  background:var(--signalis-rust);
+  color:var(--directory-field);
+  font:700 .75rem/1.3 var(--directory-label);
+  letter-spacing:.055em;
+  text-transform:uppercase;
+}
+
+.atlas-shell[data-atlas-directory="signalis"] .atlas-directory-hero .atlas-world-copy h1 {
+  margin:10px 12px 5px;
+  font-size:clamp(1.8rem,4vw,2.65rem);
+  letter-spacing:.045em;
+  text-transform:uppercase;
+}
+
+.atlas-shell[data-atlas-directory="signalis"] .atlas-directory-hero .atlas-world-copy p {
+  margin:0 12px 14px;
+  max-width:58ch;
+  font:500 .83rem/1.55 var(--directory-label);
+}
+
+.atlas-shell[data-atlas-directory="signalis"] .atlas-directory-tools {
+  display:grid;
+  align-content:start;
+  justify-items:stretch;
+  gap:10px;
+}
+
+.atlas-shell[data-atlas-directory="signalis"] .atlas-directory-count {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:1px 10px;
+  min-height:44px;
+  background:var(--directory-ink);
+  text-align:start;
+}
+
+.atlas-shell[data-atlas-directory="signalis"] .atlas-directory-count span:first-child {color:inherit;font:inherit}
+.atlas-shell[data-atlas-directory="signalis"] .atlas-directory-count span:last-child {font-size:.67rem}
+.atlas-shell[data-atlas-directory="signalis"] .atlas-directory-count:focus-visible {outline-offset:-4px;outline-color:var(--directory-field)}
+.atlas-shell[data-atlas-directory="signalis"] .atlas-directory-count:hover {background:#fff}
+
+.atlas-shell[data-atlas-directory="signalis"] .atlas-directory-views {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:7px;
+  border:0;
+  margin:0 11px 11px;
+  padding:0;
+  background:none;
+}
+
+.atlas-shell[data-atlas-directory="signalis"] .atlas-directory-views button {
+  min-height:44px;
+  min-width:0;
+  border-color:var(--signalis-seam);
+  text-transform:uppercase;
+}
+
+.atlas-shell[data-atlas-directory="signalis"] .atlas-directory-views button[aria-pressed="true"] {
+  border-color:var(--directory-select);
+  background:var(--signalis-pressed);
+  color:var(--directory-ink);
+}
+
+.atlas-shell[data-atlas-directory="signalis"] .atlas-directory > .atlas-section-head h2 {color:inherit;font:inherit}
+.atlas-shell[data-atlas-directory="signalis"] .atlas-controls {border-top:0}
+.atlas-shell[data-atlas-directory="signalis"] .atlas-controls label {color:var(--directory-accent);text-transform:uppercase}
+.atlas-shell[data-atlas-directory="signalis"] .atlas-controls :is(input,select) {border-color:var(--directory-line)}
+
+.atlas-shell[data-atlas-directory="signalis"]:not([data-atlas-view="list"]) .atlas-results {
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,245px),1fr));
+  gap:12px;
+  align-items:start;
+}
+
+.atlas-shell[data-atlas-directory="signalis"] .atlas-result[data-atlas-portrait-card] {background:var(--directory-panel)}
+.atlas-shell[data-atlas-directory="signalis"] .atlas-result[data-atlas-selected] {background:var(--signalis-selected)}
+.atlas-shell[data-atlas-directory="signalis"] .atlas-result:focus-within {outline:1px solid var(--directory-select)}
+.atlas-shell[data-atlas-directory="signalis"] .atlas-portrait-register {
+  background:var(--signalis-rust);
+  color:var(--directory-field);
+  text-transform:uppercase;
+  letter-spacing:.055em;
+}
+
+.atlas-shell[data-atlas-directory="signalis"] .atlas-result-portrait {
+  background:radial-gradient(ellipse at 50% 45%,#221915,var(--directory-field) 78%);
+}
+
+.atlas-shell[data-atlas-directory="signalis"]:not([data-atlas-view="list"]) .atlas-result-portrait::after {
+  content:"";
+  position:absolute;
+  inset:6px;
+  z-index:1;
+  pointer-events:none;
+  --corner-x:linear-gradient(var(--directory-accent),var(--directory-accent)) no-repeat;
+  background:var(--corner-x) top left/11px 1px,var(--corner-x) top right/11px 1px,
+    var(--corner-x) bottom left/11px 1px,var(--corner-x) bottom right/11px 1px,
+    var(--corner-x) top left/1px 11px,var(--corner-x) top right/1px 11px,
+    var(--corner-x) bottom left/1px 11px,var(--corner-x) bottom right/1px 11px;
+}
+
+.atlas-shell[data-atlas-directory="signalis"] .atlas-result-meta h3 {text-transform:uppercase}
+.atlas-shell[data-atlas-directory="signalis"] .atlas-result-meta p {font-family:var(--directory-label)}
+.atlas-shell[data-atlas-directory="signalis"]:not([data-atlas-view="list"]) .atlas-result-actions {
+  grid-template-columns:minmax(0,1fr);
+  border-top-color:var(--signalis-seam);
+}
+
+.atlas-shell[data-atlas-directory="signalis"] .atlas-result-actions > * {
+  justify-content:space-between;
+  gap:4px;
+  padding-inline:8px;
+  text-transform:uppercase;
+}
+
+.atlas-shell[data-atlas-directory="signalis"] .atlas-result-actions a {
+  justify-content:flex-start;
+  background:var(--directory-field);
+  color:var(--directory-ink);
+  font-variant-emoji:text;
+}
+.atlas-shell[data-atlas-directory="signalis"] .atlas-result-actions a:hover {background:var(--signalis-pressed)}
+.atlas-shell[data-atlas-directory="signalis"] .atlas-result-actions button::after {
+  color:var(--directory-accent);
+  content:"+" / "";
+}
+.atlas-shell[data-atlas-directory="signalis"] .atlas-result-actions button[aria-pressed="true"] {
+  border-color:var(--directory-select);
+  background:var(--signalis-pressed);
+  color:var(--directory-ink);
+}
+.atlas-shell[data-atlas-directory="signalis"] .atlas-result-actions button[aria-pressed="true"]::after {content:"✓" / ""}
+.atlas-shell[data-atlas-directory="signalis"] .atlas-result-actions :focus-visible {outline-offset:-4px}
+
+.atlas-shell[data-atlas-directory="signalis"][data-atlas-view="list"] .atlas-result[data-atlas-portrait-card] {
+  grid-template-columns:72px minmax(0,1fr) auto;
+}
+
+.atlas-shell[data-atlas-directory="signalis"] [data-atlas-compact-compare] {border-top:3px solid var(--signalis-rust)}
+.atlas-shell[data-atlas-directory="signalis"] .atlas-compare-dock :is(strong,button) {text-transform:uppercase}
+.atlas-shell[data-atlas-directory="signalis"] .atlas-compare-dock button {min-height:44px;border-radius:0}
+.atlas-shell[data-atlas-directory="signalis"] .atlas-compare-dock [data-atlas-expand-compare] {background:var(--signalis-rust)}
+.atlas-shell[data-atlas-directory="signalis"] .atlas-compare-details .atlas-compare-slot {background:var(--signalis-selected)}
+
+@media (min-width:1100px) {
+  .atlas-shell[data-atlas-directory="signalis"] .atlas-controls:not(:has(#atlasContinuity)) {
+    grid-template-columns:minmax(180px,1.65fr) repeat(4,minmax(0,1fr));
+  }
+}
+
+@media (max-width:620px) {
+  .atlas-shell[data-atlas-directory="signalis"] .atlas-container {border-radius:5px;box-shadow:0 0 0 4px #1b1b20}
+  .atlas-shell[data-atlas-directory="signalis"] .atlas-directory-hero {grid-template-columns:minmax(0,1fr);gap:9px}
+  .atlas-shell[data-atlas-directory="signalis"] .atlas-directory-hero .atlas-world-visual {inset:25px 1px 38% auto;width:65%}
+  .atlas-shell[data-atlas-directory="signalis"] .atlas-directory-tools {gap:8px}
+  .atlas-shell[data-atlas-directory="signalis"][data-atlas-view="list"] .atlas-result[data-atlas-portrait-card] {
+    grid-template-columns:50px minmax(0,1fr);
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .atlas-shell[data-atlas-directory="signalis"] .atlas-container {background:var(--directory-bg)}
+}

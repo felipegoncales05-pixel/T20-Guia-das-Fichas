@@ -1,3 +1,5 @@
+/* Fontes de retratos dos manifestos de mídia */
+window.T20_PORTRAIT_SOURCES={"local":{"./assets/card-art/ado.webp":{"url":"https://rockinon.com/images/entry/default/207107/1","source":"https://rockinon.com/news/detail/207107","credit":"Persona ilustrada de Ado · divulgação em rockin'on"},"./assets/card-art/cipher.webp":{"url":"https://miyoversee.com/wp-content/uploads/2025/06/cipher.webp","source":"https://miyoversee.com/quantum/cipher/","credit":"Arte da personagem · Miyoversee"},"./assets/card-art/cyrene.webp":{"url":"https://static.zerochan.net/Cyrene.%28Honkai.Star.Rail%29.full.4623397.jpg","source":"https://www.hoyoverse.com/en-us/news/160640","credit":"Arte promocional da HoYoverse, reproduzida em Zerochan"},"./assets/card-art/david.webp":{"url":"https://i0.wp.com/thepathwitcher.blog/wp-content/uploads/2024/05/david-main-image.png?fit=1200%2C600&ssl=1","source":"https://thepathwitcher.blog/2024/05/16/david-martinez-myth-special/","credit":"Cena de Edgerunners · The Path"},"./assets/card-art/diego.webp":{"url":"https://jojo-portal-anime.com/sbr/assets/images/pc/character/img_character-visual-03.png","source":"https://jojo-portal-anime.com/sbr/character/03/","credit":"Arte oficial de Diego Brando · anime Steel Ball Run"},"./assets/card-art/diego-alternative.webp":{"url":"https://static.jojowiki.com/images/e/e9/latest/20230601020731/Alternate_World_Diego_ASBR.png","source":"https://jojowiki.com/File:Alternate_World_Diego_ASBR.png","credit":"Diego paralelo e THE WORLD · All-Star Battle R, via JoJo Wiki"},"./assets/card-art/elster.webp":{"url":"https://images.nintendolife.com/d03911fb9b35c/signalis-cover.cover_large.jpg","source":"https://www.nintendolife.com/reviews/switch-eshop/signalis","credit":"Arte de capa de SIGNALIS · Nintendo Life / rose-engine"},"./assets/card-art/em-acheron.webp":{"url":"https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_preview/1308.png","source":"https://hsr.hoyoverse.com/en-us/character","credit":"HoYoverse / materiais do jogo via StarRailRes"},"./assets/card-art/em-herta.webp":{"url":"https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_preview/1401.png","source":"https://hsr.hoyoverse.com/en-us/character","credit":"HoYoverse / materiais do jogo via StarRailRes"},"./assets/card-art/goku.webp":{"url":"https://cdn.dokkan.fyi/assets/en/character/card/1006760/card_1006760_character.png","source":"https://en.dragon-ball-official.com/","credit":"Dragon Ball Dokkan Battle — imagem do jogo"},"./assets/card-art/goku-daima.webp":{"url":"https://images8.alphacoders.com/135/1355535.jpeg","source":"https://en.dragon-ball-official.com/","credit":"Dragon Ball Daima / imagem promocional"},"./assets/card-art/goku-gt.webp":{"url":"https://i.imgur.com/uAL1QP5.jpg","source":"https://en.dragon-ball-official.com/","credit":"Imagem promocional Dragon Ball GT"},"./assets/card-art/goku-super.webp":{"url":"https://en.dragon-ball-official.com/dragonball/jp/news/2023/12/%E3%83%AC%E3%82%B8%E3%82%A7%E3%83%B3%E3%82%BA%E7%94%A8%E6%82%9F%E7%A9%BA%28CMYK%29_%E5%85%88%E7%94%9F%E3%81%AE%E3%82%B5%E3%82%A4%E3%83%B3%E4%BB%98%E3%81%8D.jpg?_=1771666020","source":"https://en.dragon-ball-official.com/","credit":"Dragon Ball Official — Toyotarou"},"./assets/card-art/hsr-aglaea.webp":{"url":"https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_preview/1402.png","source":"https://hsr.hoyoverse.com/en-us/character","credit":"HoYoverse / materiais do jogo via StarRailRes"},"./assets/card-art/hsr-anaxa.webp":{"url":"https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_preview/1405.png","source":"https://hsr.hoyoverse.com/en-us/character","credit":"HoYoverse / materiais do jogo via StarRailRes"},"./assets/card-art/hsr-castorice.webp":{"url":"https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_preview/1407.png","source":"https://hsr.hoyoverse.com/en-us/character","credit":"HoYoverse / materiais do jogo via StarRailRes"},"./assets/card-art/hsr-cerydra.webp":{"url":"https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_preview/1412.png","source":"https://hsr.hoyoverse.com/en-us/character","credit":"HoYoverse / materiais do jogo via StarRailRes"},"./assets/card-art/hsr-evernight.webp":{"url":"https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_preview/1413.png","source":"https://hsr.hoyoverse.com/en-us/character","credit":"HoYoverse / materiais do jogo via StarRailRes"},"./assets/card-art/hsr-hyacine.webp":{"url":"https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_preview/1409.png","source":"https://hsr.hoyoverse.com/en-us/character","credit":"HoYoverse / materiais do jogo via StarRailRes"},"./assets/card-art/hsr-hysilens.webp":{"url":"https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_preview/1410.png","source":"https://hsr.hoyoverse.com/en-us/character","credit":"HoYoverse / materiais do jogo via StarRailRes"},"./assets/card-art/hsr-mydei.webp":{"url":"https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_preview/1404.png","source":"https://hsr.hoyoverse.com/en-us/character","credit":"HoYoverse / materiais do jogo via StarRailRes"},"./assets/card-art/hsr-phainon.webp":{"url":"https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_preview/1408.png","source":"https://hsr.hoyoverse.com/en-us/character","credit":"HoYoverse / materiais do jogo via StarRailRes"},"./assets/card-art/hsr-terrae.webp":{"url":"https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_preview/1414.png","source":"https://hsr.hoyoverse.com/en-us/character","credit":"HoYoverse / materiais do jogo via StarRailRes"},"./assets/card-art/hsr-tribbie.webp":{"url":"https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/image/character_preview/1403.png","source":"https://hsr.hoyoverse.com/en-us/character","credit":"HoYoverse / materiais do jogo via StarRailRes"},"./assets/card-art/makima.webp":{"url":"https://images8.alphacoders.com/128/thumb-1920-1284789.jpg","source":"https://chainsaw-man.fandom.com/wiki/Makima","credit":"Ilustração de Makima por eastman, via Wallpaper Abyss"},"./assets/card-art/marin.webp":{"url":"https://static.zerochan.net/Kitagawa.Marin.full.3561466.jpg","source":"https://www.zerochan.net/3561466","credit":"Design de Marin Kitagawa por Ishida Kazumasa · reprodução em Zerochan"},"./assets/card-art/optimus.webp":{"url":"https://www.deviantart.com/barricade24/art/Optimus-Prime-Prime-Beast-Hunters-Promo-655061791","source":"https://www.deviantart.com/barricade24/art/Optimus-Prime-Prime-Beast-Hunters-Promo-655061791","credit":"Render de Optimus Prime Beast Hunters por Barricade24 · DeviantArt"},"./assets/card-art/rentarou.webp":{"url":"https://hyakkano.com/xUtUy1FY/wp-content/themes/hyakkano_v1/assets/images/common/character/rentaro/img_rentaro.png","source":"https://hyakkano.com/character/rentaro/","credit":"Arte oficial do anime · hyakkano.com"},"./assets/card-art/yoru.webp":{"url":"https://statico.soapcentral.com/editor/2025/08/82cc1-17555889435280-1920.jpg","source":"https://chainsaw-man.fandom.com/wiki/Yoru","credit":"Painel de Chainsaw Man, reproduzido em SoapCentral"},"./assets/card-art/yuta.webp":{"url":"https://a.storyblok.com/f/178900/750x719/abf59283d4/df68b91a4f7c133352f2a4867d1bf5771627578039_main.png/m/filters%3Aquality%2895%29format%28webp%29","source":"https://jujutsu-kaisen.fandom.com/wiki/Yuta_Okkotsu","credit":"Crunchyroll / arte promocional de JJK 0"},"./assets/character-art/jojo-kars.webp":{"url":"https://static.jojowiki.com/images/thumb/8/88/latest/20240224164606/Kars_Infobox_Manga.png/800px-Kars_Infobox_Manga.png","source":"https://jojowiki.com/Kars","credit":"Hirohiko Araki / Shueisha · JoJo Wiki"},"./assets/character-art/jojo-jonathan.webp":{"url":"https://static.jojowiki.com/images/thumb/b/bd/latest/20221006234855/Jonathan_Infobox_Manga.png/800px-Jonathan_Infobox_Manga.png","source":"https://jojowiki.com/Jonathan_Joestar","credit":"Hirohiko Araki / Shueisha · JoJo Wiki"},"./assets/character-art/jojo-joseph.webp":{"url":"https://static.jojowiki.com/images/thumb/e/e2/latest/20221006235618/Joseph_Joestar_Infobox_Manga.png/800px-Joseph_Joestar_Infobox_Manga.png","source":"https://jojowiki.com/Joseph_Joestar","credit":"Hirohiko Araki / Shueisha · JoJo Wiki"},"./assets/character-art/jojo-jotaro.webp":{"url":"https://static.jojowiki.com/images/6/69/latest/20201130220440/Jotaro_SC_Infobox_Manga.png","source":"https://jojowiki.com/Jotaro_Kujo","credit":"Hirohiko Araki / Shueisha · JoJo Wiki"},"./assets/character-art/jojo-josuke4.webp":{"url":"https://static.jojowiki.com/images/thumb/a/a1/latest/20221007024100/Josuke_DU_Infobox_Manga.png/800px-Josuke_DU_Infobox_Manga.png","source":"https://jojowiki.com/Josuke_Higashikata","credit":"Hirohiko Araki / Shueisha · JoJo Wiki"},"./assets/character-art/jojo-giorno.webp":{"url":"https://static.jojowiki.com/images/thumb/2/21/latest/20210313222135/Giorno_Giovanna_Infobox_Manga.png/800px-Giorno_Giovanna_Infobox_Manga.png","source":"https://jojowiki.com/Giorno_Giovanna","credit":"Hirohiko Araki / Shueisha · JoJo Wiki"},"./assets/character-art/jojo-jolyne.webp":{"url":"https://static.jojowiki.com/images/2/20/latest/20200923041552/Jolyne_Infobox_Manga.png","source":"https://jojowiki.com/Jolyne_Cujoh","credit":"Hirohiko Araki / Shueisha · JoJo Wiki"},"./assets/character-art/jojo-johnny.webp":{"url":"https://static.jojowiki.com/images/thumb/b/b7/latest/20230129074253/Johnny_Joestar_Infobox_Manga.png/800px-Johnny_Joestar_Infobox_Manga.png","source":"https://jojowiki.com/Johnny_Joestar","credit":"Hirohiko Araki / Shueisha · JoJo Wiki"},"./assets/character-art/jojo-gappy.webp":{"url":"https://static.jojowiki.com/images/thumb/3/3a/latest/20210617175837/Josuke_JJL_Infobox_Manga.png/800px-Josuke_JJL_Infobox_Manga.png","source":"https://jojowiki.com/Josuke_Higashikata_(JoJolion)","credit":"Hirohiko Araki / Shueisha · JoJo Wiki"},"./assets/character-art/denji.webp":{"url":"https://chainsawman.dog/tvseries/assets/img/chara/chara_1_stand.png","source":"https://chainsawman.dog/tvseries/character/","credit":"Chainsaw Man · site oficial do anime"},"./assets/character-art/satoru-gojo.webp":{"url":"https://jujutsukaisen.jp/images/chara_category6/chara_detail1_2nd.png","source":"https://jujutsukaisen.jp/character/category6.php","credit":"Jujutsu Kaisen · site oficial do anime"},"./assets/character-art/shigaraki.webp":{"url":"https://heroaca.com/wp/wp-content/uploads/2020/09/01-3.png","source":"https://heroaca.com/character/chara_group06/06-01/","credit":"My Hero Academia · site oficial do anime"},"./assets/character-art/midoriya.webp":{"url":"https://heroaca.com/wp/wp-content/uploads/2020/09/h01.png","source":"https://heroaca.com/character/chara_group01/01-01/","credit":"My Hero Academia · site oficial do anime"},"./assets/character-art/em-phantylia.webp":{"url":"https://static.zerochan.net/Phantylia.the.Undying.1024.4688312.webp","source":"https://www.zerochan.net/4688312","credit":"HoYoverse · reprodução via Zerochan"},"./assets/character-art/em-irontomb.webp":{"url":"https://static.zerochan.net/Irontomb.1024.4688315.webp","source":"https://www.zerochan.net/4688315","credit":"HoYoverse · reprodução via Zerochan"},"./assets/character-art/em-archforger.webp":{"url":"https://static.zerochan.net/Archforger.full.4689072.png","source":"https://www.zerochan.net/4689072","credit":"HoYoverse · reprodução via Zerochan"},"./assets/character-art/em-celenova.webp":{"url":"https://static.beebom.com/wp-content/uploads/2025/06/Lord-Ravager-Celenova-Honkai-Star-Rail.jpg?quality=75&strip=all","source":"https://beebom.com/honkai-star-rail-lord-ravagers/","credit":"HoYoverse · imagem de trailer via Beebom"},"./assets/character-art/em-asat.webp":{"url":"https://staticg.sportskeeda.com/editor/2025/06/eb916-17507578953452-1920.jpg","source":"https://www.sportskeeda.com/esports/honkai-star-rail-hsr-all-lord-ravagers-revealed-myriad-celestia-trailer-fables-about-stars-part-2","credit":"HoYoverse · imagem de trailer via Sportskeeda"},"./assets/character-art/em-zephyro.webp":{"url":"https://static.beebom.com/wp-content/uploads/2025/06/Lord-Ravager-Zephyro-Honkai-Star-Rail.jpg?quality=75&strip=all","source":"https://beebom.com/honkai-star-rail-lord-ravagers/","credit":"HoYoverse · imagem de trailer via Beebom"},"./assets/character-art/em-luxbane.webp":{"url":"https://static.beebom.com/wp-content/uploads/2025/06/Lord-Ravager-Luxbane-Honkai-Star-Rail.jpg?quality=75&strip=all","source":"https://beebom.com/honkai-star-rail-lord-ravagers/","credit":"HoYoverse · imagem de trailer via Beebom"}},"jojo":{"jb-will-zeppeli":{"part":1,"url":"https://jojo-portal.com/wp-content/themes/jojo-portal/1st/assets/images/common/character/img_chara_03.png","source":"https://jojo-portal.com/anime/pb-bt/character/pb/03/","width":353,"height":342,"credit":"Arte oficial do anime · JoJo’s Bizarre Adventure"},"jb-caesar-zeppeli":{"part":2,"url":"https://jojo-portal.com/wp-content/themes/jojo-portal/1st/assets/images/common/character/img_chara_07.png","source":"https://jojo-portal.com/anime/pb-bt/character/bt/02/","width":353,"height":342,"credit":"Arte oficial do anime · JoJo’s Bizarre Adventure"},"jb-lisa-lisa":{"part":2,"url":"https://jojo-portal.com/wp-content/themes/jojo-portal/1st/assets/images/common/character/img_chara_08.png","source":"https://jojo-portal.com/anime/pb-bt/character/bt/03/","width":353,"height":342,"credit":"Arte oficial do anime · JoJo’s Bizarre Adventure"},"jb-stroheim":{"part":2,"url":"https://jojo-portal.com/wp-content/themes/jojo-portal/1st/assets/images/common/character/img_chara_09.png","source":"https://jojo-portal.com/anime/pb-bt/character/bt/04/","width":353,"height":342,"credit":"Arte oficial do anime · JoJo’s Bizarre Adventure"},"jb-avdol":{"part":3,"url":"https://jojo-portal.com/wp-content/themes/jojo-portal/2nd/assets/images/common/character/img_chara_05.png","source":"https://jojo-portal.com/anime/sc/character/05/","width":392,"height":285,"credit":"Arte oficial do anime · JoJo’s Bizarre Adventure"},"jb-iggy":{"part":3,"url":"https://jojo-portal.com/wp-content/themes/jojo-portal/2nd/assets/images/common/character/img_chara_06.png","source":"https://jojo-portal.com/anime/sc/character/06/","width":392,"height":285,"credit":"Arte oficial do anime · JoJo’s Bizarre Adventure"},"jb-kakyoin":{"part":3,"url":"https://jojo-portal.com/wp-content/themes/jojo-portal/2nd/assets/images/common/character/img_chara_02.png","source":"https://jojo-portal.com/anime/sc/character/02/","width":392,"height":285,"credit":"Arte oficial do anime · JoJo’s Bizarre Adventure"},"jb-polnareff":{"part":3,"url":"https://jojo-portal.com/wp-content/themes/jojo-portal/2nd/assets/images/common/character/img_chara_03.png","source":"https://jojo-portal.com/anime/sc/character/03/","width":392,"height":285,"credit":"Arte oficial do anime · JoJo’s Bizarre Adventure"},"jb-hayato":{"part":4,"url":"https://jojo-portal.com/wp-content/themes/jojo-portal/3rd/assets/images/common/character/img_chara_17.png","source":"https://jojo-portal.com/anime/du/character/17/","width":326,"height":574,"credit":"Arte oficial do anime · JoJo’s Bizarre Adventure"},"jb-koichi":{"part":4,"url":"https://jojo-portal.com/wp-content/themes/jojo-portal/3rd/assets/images/common/character/img_chara_02.png","source":"https://jojo-portal.com/anime/du/character/02/","width":384,"height":574,"credit":"Arte oficial do anime · JoJo’s Bizarre Adventure"},"jb-mikitaka":{"part":4,"url":"https://jojo-portal.com/wp-content/themes/jojo-portal/3rd/assets/images/common/character/img_chara_12.png","source":"https://jojo-portal.com/anime/du/character/12/","width":326,"height":574,"credit":"Arte oficial do anime · JoJo’s Bizarre Adventure"},"jb-okuyasu":{"part":4,"url":"https://jojo-portal.com/wp-content/themes/jojo-portal/3rd/assets/images/common/character/img_chara_03.png","source":"https://jojo-portal.com/anime/du/character/03/","width":384,"height":574,"credit":"Arte oficial do anime · JoJo’s Bizarre Adventure"},"jb-reimi":{"part":4,"url":"https://jojo-portal.com/wp-content/themes/jojo-portal/3rd/assets/images/common/character/img_chara_19.png","source":"https://jojo-portal.com/anime/du/character/19/","width":326,"height":574,"credit":"Arte oficial do anime · JoJo’s Bizarre Adventure"},"jb-rohan":{"part":4,"url":"https://jojo-portal.com/wp-content/themes/jojo-portal/3rd/assets/images/common/character/img_chara_04.png","source":"https://jojo-portal.com/anime/du/character/04/","width":384,"height":574,"credit":"Arte oficial do anime · JoJo’s Bizarre Adventure"},"jb-shigechi":{"part":4,"url":"https://jojo-portal.com/wp-content/themes/jojo-portal/3rd/assets/images/common/character/img_chara_11.png","source":"https://jojo-portal.com/anime/du/character/11/","width":326,"height":574,"credit":"Arte oficial do anime · JoJo’s Bizarre Adventure"},"jb-tonio":{"part":4,"url":"https://jojo-portal.com/wp-content/themes/jojo-portal/3rd/assets/images/common/character/img_chara_15.png","source":"https://jojo-portal.com/anime/du/character/15/","width":326,"height":574,"credit":"Arte oficial do anime · JoJo’s Bizarre Adventure"},"jb-yukako":{"part":4,"url":"https://jojo-portal.com/wp-content/themes/jojo-portal/3rd/assets/images/common/character/img_chara_13.png","source":"https://jojo-portal.com/anime/du/character/13/","width":326,"height":574,"credit":"Arte oficial do anime · JoJo’s Bizarre Adventure"},"jb-yuya":{"part":4,"url":"https://jojo-portal.com/wp-content/themes/jojo-portal/3rd/assets/images/common/character/img_chara_26.png","source":"https://jojo-portal.com/anime/du/character/26/","width":326,"height":574,"credit":"Arte oficial do anime · JoJo’s Bizarre Adventure"},"jb-abbacchio":{"part":5,"url":"https://jojo-portal.com/wp-content/themes/jojo-portal/4th/assets/images/common/character/img_chara_05.png","source":"https://jojo-portal.com/anime/gw/character/05/","width":334,"height":584,"credit":"Arte oficial do anime · JoJo’s Bizarre Adventure"},"jb-fugo":{"part":5,"url":"https://jojo-portal.com/wp-content/themes/jojo-portal/4th/assets/images/common/character/img_chara_06.png","source":"https://jojo-portal.com/anime/gw/character/06/","width":334,"height":584,"credit":"Arte oficial do anime · JoJo’s Bizarre Adventure"},"jb-mista":{"part":5,"url":"https://jojo-portal.com/wp-content/themes/jojo-portal/4th/assets/images/common/character/img_chara_03.png","source":"https://jojo-portal.com/anime/gw/character/03/","width":334,"height":584,"credit":"Arte oficial do anime · JoJo’s Bizarre Adventure"},"jb-narancia":{"part":5,"url":"https://jojo-portal.com/wp-content/themes/jojo-portal/4th/assets/images/common/character/img_chara_04.png","source":"https://jojo-portal.com/anime/gw/character/04/","width":334,"height":584,"credit":"Arte oficial do anime · JoJo’s Bizarre Adventure"},"jb-trish":{"part":5,"url":"https://jojo-portal.com/wp-content/themes/jojo-portal/4th/assets/images/common/character/img_chara_07.png","source":"https://jojo-portal.com/anime/gw/character/07/","width":334,"height":584,"credit":"Arte oficial do anime · JoJo’s Bizarre Adventure"},"jb-anasui":{"part":6,"url":"https://jojo-portal.com/wp-content/themes/jojo-portal/so/assets/images/common/chara/img_chara_0601.png","source":"https://jojo-portal.com/anime/so/character/06/","width":767,"height":1805,"credit":"Arte oficial do anime · JoJo’s Bizarre Adventure"},"jb-emporio":{"part":6,"url":"https://jojo-portal.com/wp-content/themes/jojo-portal/so/assets/images/common/chara/img_chara_0401.png","source":"https://jojo-portal.com/anime/so/character/04/","width":257,"height":781,"credit":"Arte oficial do anime · JoJo’s Bizarre Adventure"},"jb-ermes":{"part":6,"url":"https://jojo-portal.com/wp-content/themes/jojo-portal/so/assets/images/common/chara/img_chara_0201.png","source":"https://jojo-portal.com/anime/so/character/02/","width":830,"height":1799,"credit":"Arte oficial do anime · JoJo’s Bizarre Adventure"},"jb-foo-fighters":{"part":6,"url":"https://jojo-portal.com/wp-content/themes/jojo-portal/so/assets/images/common/chara/img_chara_0301.png","source":"https://jojo-portal.com/anime/so/character/03/","width":621,"height":1646,"credit":"Arte oficial do anime · JoJo’s Bizarre Adventure"},"jb-weather-report":{"part":6,"url":"https://jojo-portal.com/wp-content/themes/jojo-portal/so/assets/images/common/chara/img_chara_0501.png","source":"https://jojo-portal.com/anime/so/character/05/","width":795,"height":1784,"credit":"Arte oficial do anime · JoJo’s Bizarre Adventure"},"jb-hot-pants":{"part":7,"url":"https://jojo-portal.com/wp-content/themes/jojo-portal/sbr/assets/images/sp/character/img_character-visual-09.png","source":"https://jojo-portal.com/anime/sbr/character/09/","width":1152,"height":1770,"credit":"Arte oficial do anime · JoJo’s Bizarre Adventure"},"jb-lucy-steel":{"part":7,"url":"https://jojo-portal.com/wp-content/themes/jojo-portal/sbr/assets/images/sp/character/img_character-visual-04.png","source":"https://jojo-portal.com/anime/sbr/character/04/","width":1152,"height":1500,"credit":"Arte oficial do anime · JoJo’s Bizarre Adventure"},"jb-mountain-tim":{"part":7,"url":"https://jojo-portal.com/wp-content/themes/jojo-portal/sbr/assets/images/sp/character/img_character-visual-08.png","source":"https://jojo-portal.com/anime/sbr/character/08/","width":1152,"height":1770,"credit":"Arte oficial do anime · JoJo’s Bizarre Adventure"},"jb-stephen-steel":{"part":7,"url":"https://jojo-portal.com/wp-content/themes/jojo-portal/sbr/assets/images/sp/character/img_character-visual-05.png","source":"https://jojo-portal.com/anime/sbr/character/05/","width":1152,"height":1770,"credit":"Arte oficial do anime · JoJo’s Bizarre Adventure"}}};
 
 /* catalog-revision.js */
 /* FASE IV // Manifesto de auditoria dos 69 dossiês e quatro versões extras.
@@ -2774,6 +2776,148 @@ window.T20_COSMOS_PORTRAITS=Object.freeze({
 })();
 
 
+/* remote-portraits.js */
+/* Recuperação gradual de retratos ainda simbólicos (Fate/JoJo).
+   Somente substitui um pôster quando nome e franquia/classe correspondem.
+   Sem imagens genéricas ou associações por similaridade ambígua. */
+(()=>{"use strict";
+const pending=new Map(),resolved=new Map(),unavailable=new Set();
+const cacheKey="t20-verified-portrait-cache-v2",cacheDuration=30*24*60*60*1000;
+let cache={};
+try{cache=JSON.parse(localStorage.getItem(cacheKey)||"{}")||{}}catch{cache={}}
+for(const [key,art] of Object.entries(cache))if(Date.now()-art?.stored>=cacheDuration)delete cache[key];
+function saveArt(key,art){
+ if(!art)return;
+ cache[key]={...art,stored:Date.now()};
+ try{localStorage.setItem(cacheKey,JSON.stringify(cache))}catch{}
+}
+// Nunca iniciar dezenas de pedidos de imagem ao mesmo tempo. Evita saturar APIs e navegador.
+const MAX_REMOTE_REQUESTS=2,workQueue=[];let activeRequests=0;
+function drain(){
+ while(activeRequests<MAX_REMOTE_REQUESTS&&workQueue.length){
+  const job=workQueue.shift();activeRequests++;
+  Promise.resolve().then(job.task).then(job.resolve,()=>job.resolve(null)).finally(()=>{
+   activeRequests--;drain();
+  });
+ }
+}
+function limited(task){return new Promise(resolve=>{workQueue.push({task,resolve});drain()})}
+const normalize=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()
+ .replace(/[’']/g,"").replace(/\(fate\)|\(strange fake\)/g,"").replace(/[^a-z0-9]+/g," ").trim();
+const sameTokens=(a,b)=>normalize(a).split(" ").filter(Boolean).sort().join(" ")===normalize(b).split(" ").filter(Boolean).sort().join(" ");
+const aliases={
+ "fate-artoria":["Altria Pendragon"],
+ "fate-cu-chulainn":["Cu Chulainn"],
+ "fate-sasakikojirou":["Sasaki Kojirou","Sasaki Kojiro"],
+ "fate-hassan-hundred":["Hassan of the Hundred Faces"],
+ "fate-jeanne":["Jeanne d'Arc"],
+ "fate-amakusa":["Amakusa Shirou Tokisada"],
+ "fate-king-hassan":["King Hassan"],
+ "fate-quatz":["Quetzalcoatl"],
+ "fate-scathach":["Scathach"],
+ "fate-skadi":["Scathach-Skadi"],
+ "fate-koyanskaya":["Koyanskaya of Light"],
+ "fate-arthur-proto":["Arthur Pendragon (Prototype)"],
+ "fate-ivan":["Ivan the Terrible"],
+ "fate-holmes":["Sherlock Holmes"],
+ "fate-yamato":["Yamato Takeru"]
+};
+function safeImage(value,kind){
+ if(typeof value!=="string"||!/^https:\/\/[^\s<>"']+\.(?:png|jpe?g|webp)(?:\?.*)?$/i.test(value))return null;
+ if(!URL.canParse(value))return null;
+ const {hostname}=new URL(value);
+ return (kind==="jojo"?/^(?:s[1-9]|cdn)\.anilist\.co$/:/^static\.atlasacademy\.io$/).test(hostname)?value:null;
+}
+const provider=c=>c.id.startsWith("fate-")?"fate":c.id.startsWith("jb-")?"jojo":"";
+async function request(kind,url,options){
+ if(unavailable.has(kind)||navigator.onLine===false)return null;
+ try{
+  const response=await fetch(url,{mode:"cors",signal:AbortSignal.timeout(5000),...options});
+  if([401,403,429,503].includes(response.status))unavailable.add(kind);
+  return response.ok?await response.json():null;
+ }catch{
+  unavailable.add(kind);
+  return null;
+ }
+}
+let servantList;
+async function servants(){
+ if(!servantList)servantList=request("fate","https://api.atlasacademy.io/export/JP/basic_servant_lang_en.json")
+  .then(data=>Array.isArray(data)?data:[]);
+ return servantList;
+}
+async function fatePortrait(c){
+ const all=await servants();
+ const names=[c.name,...(aliases[c.id]||[])];
+ const possible=all.filter(s=>names.some(name=>sameTokens(s.name,name)));
+ if(!possible.length)return null;
+ const role=normalize(c._wave7?.fateClass||"");
+ const matching=role?possible.filter(s=>normalize(s.className)===role):possible;
+ if(matching.length!==1)return null;
+ const selected=matching[0];
+ if(!Number.isInteger(selected.id)||selected.id<=0)return null;
+ const detail=await request("fate","https://api.atlasacademy.io/nice/JP/servant/"+selected.id);
+ const images=detail?.extraAssets?.narrowFigure?.ascension||detail?.extraAssets?.charaGraph?.ascension||{};
+ const image=safeImage(images["0"]||images["1"]||Object.values(images)[0],"fate");
+ return image?{url:image,credit:"Fate/Grand Order · TYPE-MOON / Lasengle (via Atlas Academy)",source:image}:null;
+}
+const jojoQuery="query ($search: String) { Page(perPage: 8) { characters(search: $search) { id name { full alternative } image { large } media(perPage: 10) { nodes { title { romaji english } } } } } }";
+const jojoContinuities={
+ 1:["jojo no kimyou na bouken the animation","jojos bizarre adventure the animation","phantom blood"],
+ 2:["jojo no kimyou na bouken the animation","jojos bizarre adventure the animation","battle tendency"],
+ 3:["stardust crusaders"],4:["diamond is unbreakable","diamond wa kudakenai"],
+ 5:["golden wind","ougon no kaze"],6:["stone ocean"],7:["steel ball run"],8:["jojolion"],9:["the jojolands"]
+};
+const jojoPart=c=>Number(/\bparte (\d+)\b/.exec(normalize(c.universe))?.[1]);
+async function jojoPortrait(c){
+ const works=jojoContinuities[jojoPart(c)];
+ if(!works)return null;
+ const json=await request("jojo","https://graphql.anilist.co",{method:"POST",
+  headers:{"Content-Type":"application/json","Accept":"application/json"},
+  body:JSON.stringify({query:jojoQuery,variables:{search:c.name}})});
+ const candidates=json?.data?.Page?.characters||[];
+ const matches=candidates.filter(x=>
+  [x.name?.full,...(x.name?.alternative||[])].some(name=>sameTokens(name,c.name))&&
+  (x.media?.nodes||[]).some(m=>[m.title?.romaji,m.title?.english].some(title=>{
+   const work=normalize(title);
+   return work.includes("jojo")&&works.some(known=>work.includes(known));
+  })));
+ if(matches.length!==1||!Number.isInteger(matches[0].id))return null;
+ const [matched]=matches;
+ const image=safeImage(matched.image?.large,"jojo");
+ return image?{url:image,credit:"JoJo's Bizarre Adventure · retrato de referência via AniList",source:"https://anilist.co/character/"+matched.id}:null;
+}
+const cacheId=(c,key)=>[c.id,key,c.name,c.universe,c._wave7?.fateClass].join("|");
+const supports=(c,key)=>provider(c)==="fate"||(provider(c)==="jojo"&&key==="principal");
+function reference(c,key){
+ const entry=window.T20_PORTRAIT_SOURCES?.jojo?.[c.id];
+ return key==="principal"&&entry?.part===jojoPart(c)?entry:null;
+}
+function result(c,key){
+ const id=cacheId(c,key);
+ if(resolved.has(id))return resolved.get(id);
+ const hit=cache[id];
+ if(hit&&Date.now()-hit.stored<cacheDuration&&safeImage(hit.url,provider(c)))return hit;
+ return unavailable.has(provider(c))?null:undefined;
+}
+function lookup(c,variant){
+ const known=result(c,variant);
+ if(known!==undefined||!supports(c,variant))return Promise.resolve(known||null);
+ const key=cacheId(c,variant);
+ if(!pending.has(key)){
+  pending.set(key,limited(()=>provider(c)==="fate"?fatePortrait(c):jojoPortrait(c)).then(art=>{
+   resolved.set(key,art);
+   saveArt(key,art);
+   pending.delete(key);
+   return art;
+  }));
+ }
+ return pending.get(key);
+}
+window.T20_PORTRAIT_RECOVERY={supports,reference,result,lookup};
+})();
+
+
 /* app.js */
 /* O Sistema // T20 — sem dependências, sem conta, sem Firebase. */
 (()=>{
@@ -2845,9 +2989,10 @@ let failedFromSession=[];
 try{failedFromSession=JSON.parse(sessionStorage.getItem(brokenImageKey)||"[]")}catch{}
 const failedImageSources=new Set(Array.isArray(failedFromSession)?failedFromSession:[]);
 function rememberFailedImage(src){
- if(!/^https:\/\//.test(src))return;
+ if(!isLocalArt(src)&&!isRemoteImage(src))return;
+ if(failedImageSources.size>=400)failedImageSources.delete(failedImageSources.values().next().value);
  failedImageSources.add(src);
- try{sessionStorage.setItem(brokenImageKey,JSON.stringify([...failedImageSources].slice(-400)))}catch{}
+ try{sessionStorage.setItem(brokenImageKey,JSON.stringify([...failedImageSources]))}catch{}
 }
 const normalizeSearch=(v)=>String(v??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("pt-BR").replace(/[^a-z0-9]+/g," ").trim();
 const archiveCategory=(c)=>c.catalogCategory||(["gyro","diego"].includes(c.id)?"jojo":["cipher","cyrene"].includes(c.id)?"chrysos":["rentarou","marin"].includes(c.id)?"romcom":["yoru","makima"].includes(c.id)?"chainsaw":c.id==="ado"?"music":c.id==="optimus"?"transformers":"cyberpunk");
@@ -2860,25 +3005,24 @@ const charById=(id)=>id==="goku"&&window.T20_GOKU_VARIANTS?.[gokuMode]?window.T2
  id==="diego"&&diegoMode==="alternative"&&window.T20_ALTERNATES?.diego?.alternative?window.T20_ALTERNATES.diego.alternative:
  dossierForms(id).length?variantByKey(id,catalogModes[id]||defaultForm(id)):
  data.characters.find(c=>c.id===id);
-function image(src,alt,css="",attrs="",priority="lazy"){return '<img class="'+e(css)+'" '+attrs+' loading="'+(priority==="eager"?"eager":"lazy")+'" fetchpriority="'+(priority==="eager"?"high":"low")+'" decoding="async" referrerpolicy="no-referrer" src="'+imageUrl(src)+'" alt="'+e(alt)+'">'}
-const isPoster=src=>/^(?:data:image\/svg\+xml|\.\/assets\/portraits\/)/.test(src||"");
+function image(src,alt,css="",attrs="",priority="lazy"){return '<img class="'+e(css)+'" '+attrs+' loading="'+(priority==="eager"?"eager":"lazy")+'" fetchpriority="'+(priority==="eager"?"high":"low")+'" decoding="async" referrerpolicy="no-referrer"'+(src?' src="'+imageUrl(src)+'"':'')+' alt="'+e(alt)+'">'}
+const isPoster=src=>/^data:image\/svg\+xml|^\.\/assets\/portraits\/[a-z0-9-]+\.svg$/.test(src||"");
 const isLocalArt=src=>String(src||"").startsWith("./assets/")&&!isPoster(src);
 const isRemoteImage=src=>/^https:\/\//.test(src||"");
-function portraitBackup(c){
+function portraitBackup(c,key){
  if(c?.portrait?.fallback)return c.portrait.fallback;
  const id=c?.id;
- if(!id||window.T20_UMA?.ids.has(id)||window.T20_CROSSOVERS?.ids.has(id)||window.T20_WAVE7?.ids.has(id))return "";
+ if(!id||(key&&key!==baseVariant(id))||window.T20_UMA?.ids.has(id)||window.T20_CROSSOVERS?.ids.has(id)||window.T20_WAVE7?.ids.has(id))return "";
  return "./assets/portraits/"+id+".svg";
 }
-function portraitUnderlay(c){
- const backup=portraitBackup(c);
- return backup&&backup!==c.portrait.url?image(backup,"","portrait-underlay",'aria-hidden="true"'):"";
+function originalArt(src){
+ const optimized=/^\.\/assets\/art-optimized\/([a-z0-9-]+)\.webp$/.exec(src||"");
+ return optimized?"./assets/art/"+optimized[1]+".png":"";
 }
-function mediaBackup(c,primary,isPortrait,tried,poster){
+function mediaBackup(c,key,primary,tried){
  const art=c?.portrait?.url;
- const original=primary?.replace(/^\.\/assets\/art-optimized\/([a-z0-9-]+)\.webp$/,"./assets/art/$1.png");
- const candidates=[original,isPortrait||isLocalArt(art)?art:null,
-  ...(window.T20_MEDIA_BACKUPS?.[primary]||[]),poster,portraitBackup(c),window.T20_MEDIA_POSTERS?.[primary]]
+ const candidates=[originalArt(primary),isLocalArt(art)?art:null,
+  ...(window.T20_MEDIA_BACKUPS?.[primary]||[]),portraitBackup(c,key)]
   .filter(src=>src&&src!==primary&&!tried?.has(src)&&!failedImageSources.has(src));
  return candidates.find(isLocalArt)||candidates.find(isRemoteImage)||candidates.find(isPoster);
 }
@@ -2886,12 +3030,12 @@ function mediaNotice(src,recovered){
  return isPoster(src)?"Pôster de reserva":recovered?"Imagem de reserva":"";
 }
 const mediaAlt=(notice,alt)=>notice?notice+" · "+alt:alt;
-function displayedMedia(c,src,alt,{portrait=false,attrs="",priority="lazy"}={}){
- const shown=failedImageSources.has(src)?mediaBackup(c,src,portrait)||src:src;
+function displayedMedia(c,src,alt){
+ const shown=failedImageSources.has(src)?mediaBackup(c,activeVariant(c.id),src)||src:src;
  const recovered=shown!==src;
  const notice=mediaNotice(shown,recovered);
  const metadata=' data-media-alt="'+e(alt)+'"'+(recovered?' data-recovered="true" data-media-original="'+imageUrl(src)+'"':"");
- return image(shown,mediaAlt(notice,alt),"",attrs+metadata,priority)+
+ return image(shown,mediaAlt(notice,alt),"",metadata)+
   '<span class="media-reserve" aria-hidden="true"'+(notice?"":" hidden")+'>'+notice+'</span>';
 }
 function toast(msg){const el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),3200)}
@@ -2902,6 +3046,7 @@ const guideFor=(c)=>c._guide||(c.id==="diego"&&c.theme==="diego-alt"&&window.T20
 const variants=(id)=>id==="diego"?[["normal","Scary Monsters",data.characters.find(c=>c.id==="diego")],["alternative","THE WORLD",window.T20_ALTERNATES?.diego?.alternative]].filter(x=>x[2]):id==="goku"?[["z","DBZ",window.T20_GOKU_VARIANTS?.z],["gt","GT",window.T20_GOKU_VARIANTS?.gt],["daima","Daima",window.T20_GOKU_VARIANTS?.daima],["super","Super",window.T20_GOKU_VARIANTS?.super]].filter(x=>x[2]):dossierForms(id).length?dossierForms(id):[["principal",plannedById(id)?"Pendente":"Principal",data.characters.find(c=>c.id===id)||plannedById(id)]];
 const activeVariant=(id)=>id==="diego"?diegoMode:id==="goku"?gokuMode:catalogModes[id]||defaultForm(id);
 const variantByKey=(id,key)=>variants(id).find(v=>v[0]===key)?.[2]||variants(id)[0]?.[2];
+const baseVariant=id=>id==="diego"?"normal":id==="goku"?"z":defaultForm(id);
 const attrDelta=(c,n,k)=>window.T20_WAVE7?.ids.has(c.id)?window.T20_WAVE7.delta(c,n,k):window.T20_CROSSOVERS?.ids.has(c.id)?window.T20_CROSSOVERS.delta(c,n,k):window.T20_UMA?.ids.has(c.id)?window.T20_UMA.delta(c,n,k):window.T20_MEGA?.ids.has(c.id)?window.T20_MEGA.delta(c,n,k):window.T20_EXPANSION.delta(c,n,k);
 const levelClamp=(v)=>Math.min(12,Math.max(1,Number(v)||1));
 const fmt=(n)=>(n>=0?"+":"")+n;
@@ -3028,17 +3173,49 @@ function linkFor(c,tab="overview",key=activeVariant(c.id)){
  const version=key&&hasVersions?encodeURIComponent(key)+"/":"";
  return "#/"+encodeURIComponent(c.id)+"/"+version+tab;
 }
-function atlasPortrait(entry){
- const record=variantByKey(entry.id,entry.key||defaultForm(entry.id));
- const primary=entry.portrait?.url||record?.portrait?.url;
- const sources=[primary,...(window.T20_MEDIA_BACKUPS?.[primary]||[])];
- const src=sources.find(isLocalArt)||sources.find(isRemoteImage)||primary||portraitBackup(record);
- if(!src)return "";
- const [width,height,position]=src===primary&&!entry.key&&!isPoster(src)?window.T20_PORTRAIT_FRAMES?.[entry.id]||[]:[];
- const attrs=' data-media-character="'+e(entry.id)+'" data-media-variant="'+e(entry.key||"")+'"'+
+const portraitFrameBySource={
+ "./assets/card-art/elster.webp":[600,600],
+ "./assets/card-art/diego.webp":[600,759],
+ "./assets/card-art/diego-alternative.webp":[600,810]
+};
+const canTry=(src,tried)=>src&&!failedImageSources.has(src)&&!tried?.has(src);
+function portraitChoice(c,key,preferred,tried){
+ const primary=c.portrait?.url;
+ const service=window.T20_PORTRAIT_RECOVERY;
+ const reference=service?.reference(c,key);
+ const original=window.T20_PORTRAIT_SOURCES?.local?.[primary];
+ const backup=portraitBackup(c,key);
+ const sources=[preferred,primary,originalArt(primary),...(window.T20_MEDIA_BACKUPS?.[preferred]||[]),
+  ...(window.T20_MEDIA_BACKUPS?.[primary]||[]),reference?.url,original?.url,backup].filter(src=>canTry(src,tried));
+ // Capas editoriais são uma mídia explícita do catálogo. Os demais slots escolhem o retrato local primeiro.
+ const src=(canTry(preferred,tried)&&!isPoster(preferred)?preferred:null)||
+  sources.find(isLocalArt)||sources.find(isRemoteImage);
+ if(src)return {src,art:[reference,original].find(entry=>entry?.url===src)};
+ const art=service?.result(c,key);
+ if(art&&canTry(art.url,tried))return {src:art.url,art};
+ if(art===undefined&&service?.supports(c,key))return {lookup:true};
+ return {src:sources.find(isPoster)};
+}
+function portraitMedia(c,key,alt,{preferred="",attrs="",priority="lazy",atlas=false}={}){
+ const {src,lookup,art}=portraitChoice(c,key,preferred);
+ if(!src&&!lookup)return '<span class="img-fallback art-recovery" role="img" aria-label="Imagem indisponível para '+e(alt)+'">'+e(c.name)+'</span>';
+ const recovered=failedImageSources.has(preferred||c.portrait?.url);
+ const [width,height,position]=(art?.width&&art.height?[art.width,art.height]:portraitFrameBySource[src])||
+  (src&&src===c.portrait?.url&&key===baseVariant(c.id)?window.T20_PORTRAIT_FRAMES?.[c.id]:[])||[];
+ const notice=lookup?"":mediaNotice(src,recovered);
+ const metadata=' data-media-character="'+e(c.id)+'" data-media-variant="'+e(key)+'" data-media-alt="'+e(alt)+'"'+
+  (preferred?' data-media-preferred="'+e(preferred)+'"':"")+(lookup?' data-portrait-lookup="pending"':"")+
+  (recovered?' data-recovered="true"':"")+
   (width&&height?' width="'+width+'" height="'+height+'"':"")+
-  (position?' data-atlas-crop style="--atlas-portrait-position:'+e(position)+'"':"");
- return displayedMedia(record,src,"Retrato de "+entry.name,{portrait:true,attrs});
+  (atlas&&position?' data-atlas-crop style="--atlas-portrait-position:'+e(position)+'"':"")+
+  (art?' title="'+e(art.credit)+'" data-media-source="'+url(art.source)+'"':"");
+ return image(src,lookup?"":mediaAlt(notice,alt),"",attrs+metadata,priority)+
+  '<span class="media-reserve" aria-hidden="true"'+(notice?"":" hidden")+'>'+notice+'</span>';
+}
+function atlasPortrait(entry){
+ const key=entry.key||catalogModes[entry.id]||baseVariant(entry.id);
+ const record=variants(entry.id).find(form=>form[0]===key)?.[2];
+ return record?portraitMedia(record,key,"Retrato de "+record.name,{atlas:true}):"";
 }
 window.T20_CATALOG_VIEW={
  portrait:atlasPortrait,
@@ -3061,15 +3238,15 @@ function card(c,priority="lazy"){
  const forms=dossierForms(c.id);
  const nForms=forms.length;
  const alternate=c.id==="diego"?"2 VERSÕES · SCARY MONSTERS / THE WORLD":c.id==="goku"?"4 VERSÕES · DBZ / GT / DAIMA / SUPER":nForms>1?nForms+" VERSÕES"+(c._cosmos?"":" · "+forms.map(x=>x[1]).join(" / ")):"";
- const mode=catalogModes[c.id]||defaultForm(c.id);
- const shown=mode===defaultForm(c.id)?c:variantByKey(c.id,mode);
+ const mode=catalogModes[c.id]||baseVariant(c.id);
+ const shown=variantByKey(c.id,mode)||c;
  const visual=visualFor(shown,mode);
- const cover=!(c.id==="diego"&&mode==="alternative")?window.T20_CATALOG_COVERS?.[c.id]:null;
+ const cover=mode===baseVariant(c.id)?window.T20_CATALOG_COVERS?.[c.id]:null;
  const world=archiveCategory(c);
- const featured=displayedMedia(shown,cover?.image||cardPortraits[shown.id]||shown.portrait.url,(cover?"Capa editorial de ":"Retrato ilustrativo de ")+shown.name,
-  {portrait:true,attrs:cover?' data-cover-volume="'+e(cover.volume||"")+'"':"",priority});
+ const featured=portraitMedia(shown,mode,"Retrato ilustrativo de "+shown.name,
+  {preferred:cover?.image||cardPortraits[shown.id],attrs:cover?' data-cover-volume="'+e(cover.volume||"")+'"':"",priority});
  const button='<button type="button" class="roster-card '+e(c.theme)+'" style="'+visualStyle(visual)+'" data-world="'+e(world)+'"'+visualAttrs(visual)+' data-open="'+e(c.id)+'" aria-label="Abrir ficha de '+e(c.name)+(alternate?' · versão '+mode:'')+'">'+
-  '<div class="photo">'+portraitUnderlay(shown)+featured+'</div>'+
+  '<div class="photo">'+featured+'</div>'+
   '<div class="art-insignia" aria-hidden="true"><span>'+e(visual.motif)+'</span><i></i></div><span class="art-series" aria-hidden="true">'+e(visual.series)+'</span>'+
   (FX_CARD_IDS.has(c.id)?'<div class="character-fx" aria-hidden="true"><i class="fx-a"></i><i class="fx-b"></i><i class="fx-c"></i></div>':"")+cardEffect(c.id)+
   '<span class="card-no">DOSSIÊ // '+e(c.number)+'</span><span class="world-mark" aria-hidden="true">'+e(worldMarks[world]||"O SISTEMA")+'</span><span class="card-topline" aria-hidden="true"></span>'+
@@ -3137,14 +3314,19 @@ function updateCards(){
  pagination();
 }
 
-function cover(c){const v=visualFor(c,activeVariant(c.id));return '<section class="detail-hero" aria-labelledby="character-title"><div class="hero-watermark" aria-hidden="true">'+icon(c.symbol)+'</div><div class="dossier-ornament" aria-hidden="true">'+e(v.motif)+'</div><div class="hero-copy"><div class="kicker">DOSSIÊ '+e(c.number)+' // '+e(c.label)+'</div><span class="dossier-series">'+e(v.series)+' <b>◆</b> '+e(c.universe)+'</span><h1 id="character-title">'+e(c.name)+'</h1><p>'+e(c.excerpt)+'</p><div class="hero-chips"><span class="chip strong">NÍVEL INICIAL 01</span><span class="chip">'+e(c.info.race)+'</span><span class="chip">'+e(c.info.className)+'</span></div></div><div class="hero-portrait">'+portraitUnderlay(c)+displayedMedia(c,c.portrait.url,"Referência de "+c.name,{portrait:true})+'</div><div class="dossier-foot" aria-hidden="true"><span>O SISTEMA / '+e(c.number)+'</span><span>'+e(v.motif)+' // '+e(activeVariant(c.id).toUpperCase())+'</span></div></section>'}
+function cover(c){const key=activeVariant(c.id),v=visualFor(c,key);return '<section class="detail-hero" aria-labelledby="character-title"><div class="hero-watermark" aria-hidden="true">'+icon(c.symbol)+'</div><div class="dossier-ornament" aria-hidden="true">'+e(v.motif)+'</div><div class="hero-copy"><div class="kicker">DOSSIÊ '+e(c.number)+' // '+e(c.label)+'</div><span class="dossier-series">'+e(v.series)+' <b>◆</b> '+e(c.universe)+'</span><h1 id="character-title">'+e(c.name)+'</h1><p>'+e(c.excerpt)+'</p><div class="hero-chips"><span class="chip strong">NÍVEL INICIAL 01</span><span class="chip">'+e(c.info.race)+'</span><span class="chip">'+e(c.info.className)+'</span></div></div><div class="hero-portrait">'+portraitMedia(c,key,"Referência de "+c.name)+'</div><div class="dossier-foot" aria-hidden="true"><span>O SISTEMA / '+e(c.number)+'</span><span>'+e(v.motif)+' // '+e(key.toUpperCase())+'</span></div></section>'}
 function quickStats(c){
  const v=statFor(c,selectedLevel);
  return '<div class="detail-meta" aria-label="Estatísticas do nível selecionado">'+[
  ["PV",v.pv],["PM",v.pm],["DEFESA",v.defense],["MOVIMENTO",v.move]
  ].map(([k,n])=>'<div class="meta-tile"><small>'+e(k)+' // NÍVEL <span data-stat-level>'+String(selectedLevel).padStart(2,"0")+'</span></small><b data-stat="'+e(k)+'">'+e(n)+'</b></div>').join("")+'</div>';
 }
-function mediaGallery(c){return '<div class="media-grid">'+c.media.map(m=>'<article class="media-card"><div class="media-photo">'+displayedMedia(c,m.image,m.name)+'</div><div class="media-caption"><strong>'+e(m.name)+'</strong><small>'+e(m.credit)+'</small><a href="'+url(m.source)+'" target="_blank" rel="noopener noreferrer">VER ORIGEM DA IMAGEM ↗</a></div></article>').join("")+'</div>'}
+function mediaGallery(c){
+ const key=activeVariant(c.id);
+ return '<div class="media-grid">'+c.media.map(m=>'<article class="media-card"><div class="media-photo">'+
+  (m.image===c.portrait.url?portraitMedia(c,key,m.name):displayedMedia(c,m.image,m.name))+
+  '</div><div class="media-caption"><strong>'+e(m.name)+'</strong><small>'+e(m.credit)+'</small><a href="'+url(m.source)+'" target="_blank" rel="noopener noreferrer">VER ORIGEM DA IMAGEM ↗</a></div></article>').join("")+'</div>';
+}
 function overview(c){const info=[["Raça",c.info.race],["Classe",c.info.className],["Origem",c.info.origin],["Divindade",c.info.devotion],["Função",c.info.role],["Companheiro",c.info.partner]];return shell("Identidade e história","01 / DOSSIÊ",'<div class="section-grid"><article class="panel prose"><div class="panel-title">REGISTRO DE PERSONAGEM</div><h3>'+e(c.name)+'</h3>'+c.history.map(p=>"<p>"+e(p)+"</p>").join("")+'<div class="panel-title" style="margin-top:23px">PROPOSTA DE ADAPTAÇÃO</div><p>'+e(c.summary)+'</p></article><aside class="panel"><div class="panel-title">IDENTIFICAÇÃO DE SISTEMA</div><div class="bio-grid">'+info.map(([k,v])=>'<div class="bio-item"><small>'+e(k.toUpperCase())+'</small><strong>'+e(v)+'</strong></div>').join("")+'</div></aside></div><div class="section-head"><div><div class="kicker">ARQUIVO FOTOGRÁFICO</div><h2>Referências visuais</h2></div></div>'+mediaGallery(c),c.notes.overview)}
 function radar(c){const cx=180,cy=165,maxR=112,keys=c.attrs.map(a=>({...a,value:a.value+attrDelta(c,selectedLevel,a.key)}));const pos=(i,r)=>{const theta=(-90+i*60)*Math.PI/180;return [cx+Math.cos(theta)*r,cy+Math.sin(theta)*r]};const pts=(r)=>keys.map((a,i)=>pos(i,r)).map(p=>p.map(n=>n.toFixed(1)).join(",")).join(" ");const grid=[1,2,3,4,5].map(n=>'<polygon class="radar-grid" points="'+pts(n*maxR/5)+'"/>').join("");const axes=keys.map((a,i)=>{const [x,y]=pos(i,maxR);return '<line class="radar-axis" x1="'+cx+'" y1="'+cy+'" x2="'+x+'" y2="'+y+'"/>'}).join("");const dataPoints=keys.map((a,i)=>pos(i,Math.min(5,Math.max(0,a.value))*maxR/5));const poly=dataPoints.map(p=>p.map(n=>n.toFixed(1)).join(",")).join(" ");const dots=dataPoints.map(p=>'<circle class="radar-node" cx="'+p[0]+'" cy="'+p[1]+'" r="4"/>').join("");const labels=keys.map((a,i)=>{const [x,y]=pos(i,141);return '<text class="radar-label" x="'+x+'" y="'+(y-4)+'" text-anchor="middle">'+e(a.key)+'</text><text class="radar-value" x="'+x+'" y="'+(y+13)+'" text-anchor="middle">+'+a.value+'</text>'}).join("");return '<svg class="radar-svg" viewBox="0 0 360 335" role="img" aria-label="Radar de atributos CON, CAR, SAB, INT, FOR e DEX"><g>'+grid+axes+'<polygon class="radar-data" points="'+poly+'"/>'+dots+labels+'</g></svg>'}
 function attributes(c){const total=c.attrs.reduce((sum,a)=>sum+(a.buy===3?4:a.buy===2?2:a.buy===1?1:a.buy===0?0:0),0);return shell("Atributos iniciais","02 / CONFIGURAÇÃO",'<div class="section-grid"><div class="panel"><div class="panel-title">ANÁLISE HEXAGONAL // '+e(visualFor(c,activeVariant(c.id)).motif)+'</div><div class="radar-zone"><div id="attrRadar">'+radar(c)+'</div><div class="attr-list">'+c.attrs.map(a=>'<div class="attr-row"><strong>'+e(a.key)+'</strong><span>'+e(a.why)+'</span><b data-current-attr="'+e(a.key)+'">+'+(a.value+attrDelta(c,selectedLevel,a.key))+'</b></div>').join("")+'</div></div><p style="font-size:12px;color:var(--faint);margin:4px 0 0">Gráfico ilustrativo de modificadores, escala de 0 a +5; não representa uma nova regra de Tormenta20.</p></div><div class="panel"><div class="panel-title">COMPRA DE ATRIBUTOS // NÍVEL 01</div><table class="attr-breakdown"><thead><tr><th>ATR.</th><th>COMPRA</th><th>RAÇA</th><th>FINAL</th></tr></thead><tbody>'+c.attrs.map(a=>'<tr><td>'+e(a.key)+'</td><td>+'+a.buy+'</td><td>'+(a.race?'+'+a.race:'—')+'</td><td class="highlight">+'+a.value+'</td></tr>').join("")+'</tbody></table><p style="font:12px var(--mono);color:var(--muted);margin:14px 0">Pontos investidos na compra: '+total+'/10. Bônus raciais já incorporados.</p><div class="panel-title" style="margin-top:17px">ATRIBUTOS DERIVADOS // INÍCIO</div><div class="stat-tiles">'+[["PV",c.stats.pv],["PM",c.stats.pm],["DEF",c.stats.defense],["MOV",c.stats.speed]].map(([k,v])=>'<div class="stat-panel"><small>'+k+'</small><b>'+e(v)+'</b></div>').join("")+'</div></div></div>',c.notes.attributes)}
@@ -3433,31 +3615,7 @@ document.addEventListener("change",evt=>{if(evt.target.id==="universe"){universe
  const file=evt.target.files?.[0];if(!file)return;file.text().then(content=>{try{const count=window.T20_REVIEW.importRecords(content);const slot=document.getElementById('reviewRecords');if(slot)slot.innerHTML=reviewItems(getRoute().character||getRoute().planned);toast(count+' registros importados.')}catch{toast('Arquivo JSON inválido. A revisão atual foi preservada.')}evt.target.value=''});
 }});
 document.addEventListener("submit",evt=>{if(evt.target.id!=="reviewForm")return;evt.preventDefault();const form=evt.target,values=Object.fromEntries(new FormData(form));try{window.T20_REVIEW.add(values);form.reset();const current=getRoute().character||getRoute().planned;if(current){document.getElementById('reviewCharacter').value=current.id}updateReviewVariants();const slot=document.getElementById('reviewRecords');if(slot)slot.innerHTML=reviewItems(current);toast('Registro salvo como pendente.')}catch(error){toast(error.message||'Não foi possível salvar.')}});
-document.addEventListener("error",evt=>{
- const im=evt.target;
- if(typeof HTMLImageElement==="undefined"||!(im instanceof HTMLImageElement))return;
- if(im.classList.contains("planned-art")){
-  const frame=im.closest(".planned-card,.planned-hero");
-  frame?.classList.add("art-unavailable");
-  frame?.querySelector(".pending-poster")?.setAttribute("aria-hidden","false");
-  im.remove();return;
- }
- if(im.classList.contains("portrait-underlay")||im.closest(".capri-hud")){im.remove();return}
- const original=im.getAttribute("src")||"";
- rememberFailedImage(original);
- const card=im.closest(".roster-card");
- const id=card?.dataset.open||im.dataset.mediaCharacter;
- const variant=card?catalogModes[id]:im.dataset.mediaVariant;
- const c=id?variantByKey(id,variant||defaultForm(id)):getRoute().character;
- const attempt=imageAttempts.get(im)||{primary:im.dataset.mediaOriginal||original,tried:new Set()};
- attempt.tried.add(original);imageAttempts.set(im,attempt);
- const next=mediaBackup(c,attempt.primary,!!(id||im.closest(".hero-portrait")),attempt.tried,im.dataset.posterFallback);
- if(imageFailures.length<150)imageFailures.push({id:id||c?.id||"",failed:original,backup:next||null});
- if(next){
-  im.dataset.recovered="true";
-  im.dataset.recoveryType=/^https:\/\//.test(next)?"external":"local";
-  im.src=next;return;
- }
+function unavailableImage(im,c){
  const label=im.dataset.mediaAlt||c?.name||im.alt;
  const marker=c?.symbol||c?._mega?.identity?.charAt(0)||"◈";
  const replacement=document.createElement("div");
@@ -3471,16 +3629,106 @@ document.addEventListener("error",evt=>{
  replacement.append(symbol,title,caption);
  if(im.nextElementSibling?.classList.contains("media-reserve"))im.nextElementSibling.remove();
  im.replaceWith(replacement);
+}
+function nextPortrait(im,c,key,attempt){
+ if(!im.isConnected)return;
+ const {src,lookup,art}=portraitChoice(c,key,im.dataset.mediaPreferred,attempt?.tried);
+ if(lookup){
+  if(im.dataset.portraitLookup==="running")return;
+  im.dataset.portraitLookup="running";
+  // O mesmo pedido alimenta cards, galeria e dossiê. Um nó removido jamais recebe seu resultado.
+  window.T20_PORTRAIT_RECOVERY.lookup(c,key).then(()=>{
+   delete im.dataset.portraitLookup;
+   nextPortrait(im,c,key,attempt);
+  });
+  return;
+ }
+ delete im.dataset.portraitLookup;
+ if(!src){unavailableImage(im,c);return;}
+ if(art){im.title=art.credit;im.dataset.mediaSource=art.source;}
+ else{im.removeAttribute("title");delete im.dataset.mediaSource;}
+ if(attempt){
+  im.dataset.recovered="true";
+  im.dataset.recoveryType=isRemoteImage(src)?"external":"local";
+ }
+ im.src=src;
+ return src;
+}
+function loadVisiblePortrait(im){
+ const {mediaCharacter:id,mediaVariant:key}=im.dataset;
+ const record=variants(id).find(form=>form[0]===key)?.[2];
+ if(record)nextPortrait(im,record,key);
+}
+const portraitObserver=typeof IntersectionObserver==="function"?new IntersectionObserver(entries=>{
+ for(const entry of entries)if(entry.isIntersecting){
+  portraitObserver.unobserve(entry.target);
+  loadVisiblePortrait(entry.target);
+ }
+},{rootMargin:"120px"}):null;
+const pendingPortraits='img[data-portrait-lookup="pending"]';
+function watchPortraits(node){
+ if(!node.querySelectorAll)return;
+ const images=node.matches?.(pendingPortraits)?[node]:node.querySelectorAll(pendingPortraits);
+ for(const im of images){
+  if(!im.isConnected)continue;
+  if(portraitObserver)portraitObserver.observe(im);
+  else loadVisiblePortrait(im);
+ }
+}
+if(typeof MutationObserver==="function")new MutationObserver(mutations=>{
+ for(const mutation of mutations){
+  for(const added of mutation.addedNodes)watchPortraits(added);
+  if(portraitObserver)for(const removed of mutation.removedNodes){
+   if(removed.matches?.(pendingPortraits))portraitObserver.unobserve(removed);
+   for(const im of removed.querySelectorAll?.(pendingPortraits)||[])portraitObserver.unobserve(im);
+  }
+ }
+}).observe(root,{childList:true,subtree:true});
+document.addEventListener("error",evt=>{
+ const im=evt.target;
+ if(typeof HTMLImageElement==="undefined"||!(im instanceof HTMLImageElement))return;
+ if(im.classList.contains("planned-art")){
+  const frame=im.closest(".planned-card,.planned-hero");
+  frame?.classList.add("art-unavailable");
+  frame?.querySelector(".pending-poster")?.setAttribute("aria-hidden","false");
+  im.remove();return;
+ }
+ if(im.closest(".capri-hud")){im.remove();return}
+ if(!im.dataset.mediaAlt)return;
+ const original=im.getAttribute("src")||"";
+ rememberFailedImage(original);
+ const {mediaCharacter:id,mediaVariant:key}=im.dataset;
+ const c=id?variants(id).find(form=>form[0]===key)?.[2]:getRoute().character;
+ const attempt=imageAttempts.get(im)||{primary:im.dataset.mediaOriginal||original,tried:new Set()};
+ attempt.tried.add(original);imageAttempts.set(im,attempt);
+ if(id&&c){
+  const next=nextPortrait(im,c,key,attempt);
+  if(imageFailures.length<150)imageFailures.push({id,failed:original,backup:next||null});
+  return;
+ }
+ const next=mediaBackup(c,c&&activeVariant(c.id),attempt.primary,attempt.tried);
+ if(imageFailures.length<150)imageFailures.push({id:c?.id||"",failed:original,backup:next||null});
+ if(next){
+  im.dataset.recovered="true";
+  im.dataset.recoveryType=isRemoteImage(next)?"external":"local";
+  im.src=next;return;
+ }
+ unavailableImage(im,c);
 },true);
 document.addEventListener("load",evt=>{
  const im=evt.target;
- if(typeof HTMLImageElement!=="undefined"&&im instanceof HTMLImageElement&&!im.classList.contains("portrait-underlay")){
+ if(typeof HTMLImageElement!=="undefined"&&im instanceof HTMLImageElement){
   const label=im.nextElementSibling;
   if(label?.classList.contains("media-reserve")){
    const notice=mediaNotice(im.getAttribute("src"),im.dataset.recovered==="true");
    label.textContent=notice;
    label.hidden=!notice;
    im.alt=mediaAlt(notice,im.dataset.mediaAlt);
+  }
+  const caption=im.closest(".media-card")?.querySelector(".media-caption");
+  if(caption&&im.dataset.mediaSource){
+   caption.querySelector("small").textContent=im.title;
+   caption.querySelector("a").href=im.dataset.mediaSource;
   }
   im.closest(".roster-card .photo,.hero-portrait")?.classList.add("portrait-ready");
  }
@@ -3536,151 +3784,5 @@ window.addEventListener("hashchange",render);render();
   document.querySelectorAll?.('.roster-card[data-open="d"]').forEach(reset);
   queued=null;
  });
-})();
-
-
-/* remote-portraits.js */
-/* Recuperação gradual de retratos ainda simbólicos (Fate/JoJo).
-   Somente substitui um pôster quando nome e franquia/classe correspondem.
-   Sem imagens genéricas ou associações por similaridade ambígua. */
-(()=>{"use strict";
-const root=document.getElementById("app"),characters=window.T20_DATA?.characters||[];
-if(!root)return;
-const pending=new Map(),posters=window.T20_MEDIA_POSTERS||(window.T20_MEDIA_POSTERS={});
-const cacheKey="t20-verified-portrait-cache-v1";
-let cache={};
-try{cache=JSON.parse(localStorage.getItem(cacheKey)||"{}")||{}}catch{cache={}}
-const saveArt=(key,art)=>{if(!art)return art;cache[key]={...art,stored:Date.now()};try{localStorage.setItem(cacheKey,JSON.stringify(cache))}catch{}return art};
-// Nunca iniciar dezenas de pedidos de imagem ao mesmo tempo. Evita saturar APIs e navegador.
-const MAX_REMOTE_REQUESTS=2,workQueue=[];let activeRequests=0;
-function drain(){
- while(activeRequests<MAX_REMOTE_REQUESTS&&workQueue.length){
-  const job=workQueue.shift();activeRequests++;
-  Promise.resolve().then(job.task).then(job.resolve,()=>job.resolve(null)).finally(()=>{
-   activeRequests--;drain();
-  });
- }
-}
-function limited(task){return new Promise(resolve=>{workQueue.push({task,resolve});drain()})}
-const normalize=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()
- .replace(/[’']/g,"").replace(/\(fate\)|\(strange fake\)/g,"").replace(/[^a-z0-9]+/g," ").trim();
-const sameTokens=(a,b)=>normalize(a).split(" ").filter(Boolean).sort().join(" ")===normalize(b).split(" ").filter(Boolean).sort().join(" ");
-const aliases={
- "fate-artoria":["Altria Pendragon"],
- "fate-cu-chulainn":["Cu Chulainn"],
- "fate-sasakikojirou":["Sasaki Kojirou","Sasaki Kojiro"],
- "fate-hassan-hundred":["Hassan of the Hundred Faces"],
- "fate-jeanne":["Jeanne d'Arc"],
- "fate-amakusa":["Amakusa Shirou Tokisada"],
- "fate-king-hassan":["King Hassan"],
- "fate-quatz":["Quetzalcoatl"],
- "fate-scathach":["Scathach"],
- "fate-skadi":["Scathach-Skadi"],
- "fate-koyanskaya":["Koyanskaya of Light"],
- "fate-arthur-proto":["Arthur Pendragon (Prototype)"],
- "fate-ivan":["Ivan the Terrible"],
- "fate-holmes":["Sherlock Holmes"],
- "fate-yamato":["Yamato Takeru"]
-};
-function safeImage(v){return typeof v==="string"&&/^https:\/\/[^\s<>"']+\.(?:png|jpe?g|webp)(?:\?.*)?$/i.test(v)?v:null}
-let servantList;
-async function servants(){
- if(!servantList)servantList=fetch("https://api.atlasacademy.io/export/JP/basic_servant_lang_en.json",{mode:"cors"})
-  .then(r=>{if(!r.ok)throw Error("Atlas indisponível");return r.json()})
-  .then(data=>Array.isArray(data)?data:[]).catch(()=>[]);
- return servantList;
-}
-async function fatePortrait(c){
- const all=await servants();
- const names=[c.name,...(aliases[c.id]||[])];
- const possible=all.filter(s=>names.some(name=>sameTokens(s.name,name)));
- if(!possible.length)return null;
- const role=normalize(c._wave7?.fateClass||"");
- const matching=role?possible.filter(s=>!s.className||normalize(s.className)===role):possible;
- if(!matching.length)return null;
- const selected=matching[0];
- if(!Number.isInteger(selected.id)||selected.id<=0)return null;
- const response=await fetch("https://api.atlasacademy.io/nice/JP/servant/"+selected.id,{mode:"cors"});
- if(!response.ok)return null;
- const detail=await response.json();
- const images=detail.extraAssets?.narrowFigure?.ascension||detail.extraAssets?.charaGraph?.ascension||{};
- const image=safeImage(images["0"]||images["1"]||Object.values(images)[0]);
- return image?{url:image,credit:"Fate/Grand Order · TYPE-MOON / Lasengle (via Atlas Academy)",source:image}:null;
-}
-const jojoQuery="query ($search: String) { Page(perPage: 8) { characters(search: $search) { id name { full alternative } image { large } media(perPage: 10) { nodes { title { romaji english } } } } } }";
-async function jojoPortrait(c){
- const response=await fetch("https://graphql.anilist.co",{method:"POST",mode:"cors",
-  headers:{"Content-Type":"application/json","Accept":"application/json"},
-  body:JSON.stringify({query:jojoQuery,variables:{search:c.name}})});
- if(!response.ok)return null;
- const json=await response.json();
- const candidates=json.data?.Page?.characters||[];
- const matched=candidates.find(x=>
-  [x.name?.full,...(x.name?.alternative||[])].some(name=>sameTokens(name,c.name))&&
-  (x.media?.nodes||[]).some(m=>/jojo/i.test(m.title?.romaji||"")||/jojo/i.test(m.title?.english||"")));
- const image=safeImage(matched?.image?.large);
- return image?{url:image,credit:"JoJo's Bizarre Adventure · retrato de referência via AniList",source:"https://anilist.co/character/"+matched.id}:null;
-}
-function getCurrent(card){
- const id=card.dataset.open;
- const base=characters.find(c=>c.id===id);
- if(!base)return null;
- const key=Array.from(card.parentElement?.querySelectorAll("[data-card-switch]")||[])
-  .find(button=>button.dataset.cardSwitch===id&&button.getAttribute("aria-pressed")==="true")?.dataset.cardMode;
- return window.T20_FATE_VARIANTS?.[id]?.find(entry=>entry[0]===key)?.[2]||base;
-}
-function apply(c,art,original,card){
- if(!art||!c?.portrait||!original.startsWith("data:image/svg+xml"))return;
- posters[art.url]=original;
- c.portrait={...c.portrait,url:art.url,credit:art.credit,page:art.source};
- for(const m of c.media||[])if(m.image===original){m.image=art.url;m.credit=art.credit;m.source=art.source}
- for(const g of c.gear||[])if(g.image===original){g.image=art.url;g.credit=art.credit;g.source=art.source}
- // Atualiza só o card em questão; não pesquisa o catálogo completo para cada retrato.
- const targets=[...(card?.querySelectorAll?.(".photo img")||[])];
- // Detalhe individual pode ter sido aberto enquanto o retrato estava carregando.
- if(!root.querySelector("#roster"))targets.push(...root.querySelectorAll(".hero-portrait img,.media-photo img,.gear-thumb img"));
- for(const img of targets){
-  if(img.classList.contains("portrait-underlay")||img.getAttribute("src")!==original)continue;
-  img.dataset.posterFallback=original;
-  img.src=art.url;
- }
-}
-async function enrich(card){
- const c=getCurrent(card);
- if(!c||!String(c.portrait?.url||"").startsWith("data:image/svg+xml"))return;
- const original=c.portrait.url,key=c.id+"|"+normalize(c.name)+"|"+normalize(c._wave7?.fateClass||"");
- if(!pending.has(key)){
-  const hit=cache[key],fresh=hit&&Date.now()-hit.stored<30*24*60*60*1000&&safeImage(hit.url);
-  pending.set(key,fresh?Promise.resolve(hit):
-   limited(()=>c.id.startsWith("fate-")?fatePortrait(c):jojoPortrait(c))
-    .then(art=>saveArt(key,art)).catch(()=>null));
- }
- const art=await pending.get(key);
- if(art&&c.portrait.url===original)apply(c,art,original,card);
-}
-const observer=typeof IntersectionObserver==="function"?new IntersectionObserver(entries=>{
- for(const entry of entries)if(entry.isIntersecting){observer.unobserve(entry.target);enrich(entry.target)}
-},{rootMargin:"120px"}):null;
-let watchedRoster=null;
-const rosterObserver=typeof MutationObserver==="function"?new MutationObserver(scan):null;
-function scan(){
- const roster=root.querySelector("#roster");
- if(roster!==watchedRoster){
-  rosterObserver?.disconnect();
-  watchedRoster=roster;
-  if(roster)rosterObserver?.observe(roster,{childList:true});
- }
- if(!roster)return;
- for(const card of roster.querySelectorAll(".roster-card[data-open]")){
-  const id=card.dataset.open;
-  if(!/^(fate-|jb-)/.test(id)||card.dataset.portraitLookup)continue;
-  card.dataset.portraitLookup="1";
-  if(observer)observer.observe(card);else enrich(card);
- }
-}
-// Observa somente trocas de tela e reconstruções do catálogo;
-// alterações internas dos retratos não acionam revarreduras completas.
-if(typeof MutationObserver==="function")new MutationObserver(scan).observe(root,{childList:true});
-scan();
 })();
 
