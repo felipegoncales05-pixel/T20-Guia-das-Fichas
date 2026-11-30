@@ -1,0 +1,436 @@
+/* Chaldea Saint Graph Archive */
+.atlas-shell.fate-archive-root[data-atlas-directory="chaldea"] {
+  --directory-bg:#081324;
+  --directory-field:#0a182b;
+  --directory-panel:#10243d;
+  --directory-line:#5b7593;
+  --directory-ink:#f8f1e2;
+  --directory-muted:#bfcee0;
+  --directory-accent:#f1d387;
+  --directory-select:#8ce7f7;
+  --directory-label:var(--mono);
+  --directory-title:Georgia,serif;
+  --directory-radius:0px;
+  --fate-border:#95784a;
+  --fate-ivory:#f1ede1;
+  --fate-dark:#152e45;
+  background:radial-gradient(ellipse 980px 420px at 54% 0,#173556 0,transparent 97%),#081324;
+}
+.fate-archive-root .atlas-trail .back-link {color:var(--directory-accent)}
+.atlas-shell.fate-archive-root[data-atlas-directory] .fate-hero {
+  isolation:isolate;
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(240px,30%);
+  grid-template-areas:"band band" "copy scene";
+  align-items:stretch;
+  gap:0;
+  padding:0;
+  overflow:hidden;
+  border:1px solid var(--fate-border);
+  border-radius:0;
+  background:radial-gradient(ellipse at 5% 95%,#142f50 0,transparent 70%),#09172a;
+  box-shadow:inset 0 -3px #8ce7f766;
+  text-align:start;
+}
+.fate-archive-root .fate-hero::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:-175px;
+  right:-40px;
+  width:540px;
+  aspect-ratio:1;
+  border:1px solid #f1d38755;
+  border-radius:50%;
+  box-shadow:0 0 0 34px #8ce7f70b,0 0 0 72px #f1d3870a,0 0 0 108px #8ce7f70a;
+  pointer-events:none;
+}
+.fate-archive-root .fate-hero::after {
+  content:"";
+  position:absolute;
+  inset:auto 0 0;
+  height:3px;
+  background:linear-gradient(90deg,#aa8750,#94e5f4,#f1d387,#94e5f4,#aa8750);
+  pointer-events:none;
+}
+.fate-archive-root .fate-hero-band {
+  grid-area:band;
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:6px 16px;
+  border-bottom:1px solid #95784a8a;
+  padding:9px 15px;
+  color:var(--directory-accent);
+  background:#081423;
+  font:600 .69rem/1.4 var(--mono);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+.fate-archive-root .fate-hero-band span:last-child,.fate-archive-root .fate-eyebrow {color:var(--directory-select)}
+.fate-archive-root .fate-hero-copy {grid-area:copy;padding:clamp(18px,3vw,40px);min-width:0}
+.fate-archive-root .fate-eyebrow {font:600 .73rem/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase}
+.fate-archive-root .fate-hero h1 {
+  font:400 clamp(2.45rem,5.2vw,4.6rem)/.96 var(--directory-title);
+  color:var(--directory-ink);
+  letter-spacing:-.04em;
+  margin:9px 0 10px;
+}
+.fate-archive-root .fate-hero h1 span {
+  display:block;
+  margin-top:.22em;
+  color:var(--directory-accent);
+  font-size:.55em;
+  letter-spacing:.035em;
+  line-height:1.11;
+}
+.fate-archive-root .fate-hero-copy p {margin:0 0 16px;color:var(--directory-muted);max-width:55ch;font-size:.95rem}
+.fate-archive-root .fate-hero-stats {display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.fate-archive-root .fate-hero-stats div {
+  display:flex;
+  flex-direction:column-reverse;
+  gap:3px;
+  padding:9px 11px;
+  border:1px solid #95784ab0;
+  background:#0a1b30;
+}
+.fate-archive-root .fate-hero-stats dt {font:.66rem/1.25 var(--mono);color:var(--directory-muted);text-transform:uppercase}
+.fate-archive-root .fate-hero-stats dd {margin:0;color:var(--directory-accent);font:1.52rem/1 var(--directory-title)}
+.atlas-shell.fate-archive-root[data-atlas-directory] .fate-astrolabe {
+  grid-area:scene;
+  align-self:center;
+  position:relative;
+  inset:auto;
+  display:grid;
+  place-items:center;
+  align-content:center;
+  min-width:0;
+  min-height:180px;
+  height:auto;
+  margin:18px 24px 18px 0;
+  padding:13px;
+  border:1px solid var(--fate-border);
+  background:radial-gradient(circle,#183b5f,#0b1d34 68%);
+  color:var(--directory-accent);
+  opacity:1;
+  text-align:center;
+}
+.fate-archive-root .fate-astrolabe .atlas-scene {position:relative;inset:auto;width:min(100%,225px);height:150px;transform:none;opacity:.9}
+.fate-archive-root .fate-astrolabe span {font:600 .69rem/1.55 var(--mono);letter-spacing:.15em;text-transform:uppercase}
+.fate-archive-root .fate-class-index {margin:20px 0 0}
+.fate-archive-root .fate-class-index h2,
+.fate-archive-root .atlas-directory #atlasDirectoryTitle {
+  margin:0 0 7px;
+  color:var(--directory-accent);
+  font:700 .82rem/1.4 var(--mono);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.fate-archive-root .fate-class-index>div {display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.fate-archive-root .fate-class-index button,
+.fate-archive-root .fate-layouts button {
+  min-height:44px;
+  border:1px solid var(--directory-line);
+  background:linear-gradient(165deg,#172f4d,#0b1b30);
+  color:var(--directory-ink);
+  font:600 .78rem/1.2 var(--mono);
+  cursor:pointer;
+}
+.fate-archive-root .fate-class-index button {
+  display:grid;
+  gap:1px;
+  justify-items:center;
+  padding:5px 2px;
+  overflow-wrap:anywhere;
+}
+.fate-archive-root .fate-class-index button span {color:var(--directory-accent);font:1.25rem/1.12 Georgia,serif}
+.fate-archive-root .fate-class-index button small {color:var(--directory-muted);font-size:.69rem}
+.fate-archive-root .fate-class-index button[aria-pressed=true] {
+  border-color:var(--directory-accent);
+  box-shadow:inset 0 -3px var(--directory-accent);
+  background:#203f60;
+}
+.atlas-shell.fate-archive-root[data-atlas-directory] .atlas-controls {
+  grid-template-columns:minmax(0,1.65fr) repeat(3,minmax(0,1fr));
+  margin:0;
+  padding:10px;
+}
+.atlas-shell.fate-archive-root[data-atlas-directory] .atlas-controls :is(input,select) {min-width:0;max-width:100%}
+.fate-archive-root .fate-toolbar {
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px 14px;
+  padding:8px 0;
+}
+.fate-archive-root .fate-layouts,.fate-archive-root .atlas-directory-views {display:flex;flex-wrap:wrap;gap:5px}
+.fate-archive-root .fate-layouts button {padding:6px 10px;text-align:left}
+.fate-archive-root .fate-layouts button[aria-pressed=true],
+.fate-archive-root .atlas-directory-views button[aria-pressed=true] {border-color:var(--directory-accent);background:var(--directory-accent);color:var(--directory-bg)}
+.fate-archive-root .atlas-records {min-width:0}
+.fate-archive-root .atlas-pager {margin:14px auto 0}
+.atlas-shell.fate-archive-root[data-atlas-directory] .fate-card {
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  min-width:0;
+  gap:0;
+  padding:0;
+  overflow:visible;
+  background:#0d1c31;
+  border:1px solid var(--fate-border);
+  border-radius:0;
+  color:var(--directory-ink);
+}
+.fate-archive-root .fate-card[data-atlas-selected] {outline:2px solid var(--directory-select);outline-offset:1px}
+.fate-archive-root .fate-card-register {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:3px 8px;
+  padding:7px 9px;
+  border-bottom:1px solid var(--fate-border);
+  color:var(--directory-muted);
+  background:#081526;
+  font:.7rem/1.3 var(--mono);
+  overflow-wrap:anywhere;
+}
+.fate-archive-root .fate-card-register span:first-child {color:var(--directory-accent);letter-spacing:.08em;text-transform:uppercase}
+.fate-archive-root .fate-portrait {position:relative;margin:0;min-width:0}
+.fate-archive-root .fate-portrait-stage {
+  isolation:isolate;
+  position:relative;
+  display:grid;
+  place-items:center;
+  min-width:0;
+  aspect-ratio:3/4;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 45%,transparent 45%,#9dc4ea12 45.25%,transparent 45.8%,
+      transparent 52%,#9dc4ea14 52.25%,transparent 52.8%,transparent 59%,#f1d38722 59.3%,transparent 59.8%),
+    radial-gradient(ellipse at 50% 38%,#254b76 0,#112c4e 45%,#081528 79%);
+}
+.fate-archive-root .fate-portrait-stage::before {
+  content:"";
+  position:absolute;
+  z-index:1;
+  inset:5% 7% 4%;
+  border:1px solid #dcb875a0;
+  border-radius:49% 49% 3px 3px / 31% 31% 3px 3px;
+  box-shadow:0 0 0 4px #dcb87518,inset 0 0 0 4px #dcb87530;
+  pointer-events:none;
+}
+.fate-archive-root .fate-reserve {
+  display:grid;
+  justify-items:center;
+  gap:1px;
+  width:100%;
+  min-width:0;
+  color:var(--directory-accent);
+  padding:10px 4px;
+  text-align:center;
+}
+.fate-archive-root .fate-reserve span {font:400 clamp(3.2rem,6vw,6.8rem)/1 Georgia,serif;letter-spacing:-.05em}
+.fate-archive-root .fate-reserve small {font:.68rem/1.3 var(--mono);color:var(--directory-muted);letter-spacing:.08em;text-transform:uppercase}
+.fate-archive-root .fate-portrait-stage img {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:var(--fate-portrait-position,50% 35%);
+  opacity:0;
+  z-index:2;
+  pointer-events:none;
+}
+.fate-archive-root .fate-portrait-stage img.fate-dossier-poster {
+  opacity:1;
+  z-index:2;
+  object-fit:contain;
+  object-position:center;
+}
+.fate-archive-root .fate-portrait-stage img.fate-dossier-poster~.fate-reserve {visibility:hidden}
+.fate-archive-root .fate-dossier-poster-label {
+  position:absolute;
+  z-index:3;
+  bottom:0;
+  left:0;
+  right:0;
+  padding:7px 5px;
+  color:#f3dcaa;
+  background:linear-gradient(transparent,#071324f2 38%);
+  font:600 .59rem/1.35 var(--mono);
+  letter-spacing:.08em;
+  text-align:center;
+  pointer-events:none;
+}
+.fate-archive-root .fate-portrait-stage img[data-fate-portrait=ready] {opacity:1}
+.fate-archive-root .fate-portrait-stage img[data-fate-portrait=ready]~.fate-reserve {visibility:hidden}
+.fate-archive-root .fate-art-credit {
+  display:block;
+  visibility:hidden;
+  padding:5px 7px;
+  color:var(--directory-select);
+  background:#081324;
+  font:600 .68rem/1.35 var(--mono);
+  text-align:center;
+  overflow-wrap:anywhere;
+}
+.fate-archive-root .fate-art-credit a {color:inherit;text-decoration:underline}
+.fate-archive-root .fate-portrait:has(img[data-fate-portrait=ready])>.fate-art-credit {visibility:visible}
+.fate-archive-root .fate-portrait figcaption {
+  position:relative;
+  border-block:1px solid var(--fate-border);
+  padding:5px 8px;
+  color:var(--directory-accent);
+  background:#0b1c32;
+  font:600 .78rem/1.3 var(--mono);
+  letter-spacing:.05em;
+  text-align:center;
+}
+.fate-archive-root .fate-card-name {display:flex;align-items:center;gap:9px;padding:9px 10px;background:#142a46}
+.fate-archive-root .fate-card-name>div {min-width:0;overflow-wrap:anywhere}
+.fate-archive-root .fate-card-name h3 {margin:0;font:700 clamp(1.18rem,1.8vw,1.55rem)/1.1 var(--directory-title)}
+.fate-archive-root .fate-card-name h3 a {color:inherit}
+.fate-archive-root .fate-card-name p,.fate-archive-root .fate-compare-entry p {margin:4px 0 0;color:var(--directory-muted);font:.75rem/1.3 var(--mono)}
+.fate-archive-root .fate-seal {
+  display:grid;
+  place-items:center;
+  flex:0 0 36px;
+  aspect-ratio:1;
+  border:3px double var(--fate-border);
+  border-radius:50%;
+  background:#0e2440;
+  color:var(--directory-accent);
+  font:1.12rem/1 Georgia,serif;
+}
+.fate-archive-root .fate-card-drawer {display:flex;flex:1;flex-direction:column;padding:8px}
+.fate-archive-root .fate-data {display:grid;gap:4px;margin:0;font-size:.81rem;min-width:0}
+.fate-archive-root .fate-data>div {
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:2px 8px;
+  border:1px solid #5b759377;
+  padding:4px 6px;
+  overflow-wrap:anywhere;
+}
+.fate-archive-root .fate-data dt {color:var(--directory-muted);font:.71rem/1.35 var(--mono);text-transform:uppercase}
+.fate-archive-root .fate-data dd {margin:0;color:inherit;font-weight:700}
+.fate-archive-root .fate-card .atlas-variant-options {display:flex;flex-wrap:wrap;gap:4px;padding:0 0 7px;border:0}
+.fate-archive-root .fate-card .atlas-variant-options button {
+  min-height:36px;min-width:37px;padding:4px 6px;border:1px solid var(--directory-line);
+  color:var(--directory-ink);background:#132842;font:600 .7rem/1.2 var(--mono);
+}
+.fate-archive-root .fate-card .atlas-variant-options button:disabled {opacity:.55}
+.fate-archive-root .fate-card .atlas-variant-options button:enabled:hover {border-color:var(--directory-select)}
+.fate-archive-root .fate-card .atlas-variant-options button[aria-pressed=true] {color:#11253b;background:var(--directory-accent);border-color:var(--directory-accent)}
+.atlas-shell.fate-archive-root[data-atlas-directory] .fate-card .atlas-result-actions {padding:8px 0 0;border:0}
+.fate-archive-root .fate-card .atlas-result-actions a {background:linear-gradient(#f7e4ad,#e6bd65)}
+.fate-archive-root .fate-compare-entry {
+  display:grid;
+  grid-template-columns:minmax(56px,27%) minmax(0,1fr);
+  gap:8px;
+}
+.fate-archive-root .fate-compare-entry .fate-reserve span {font-size:clamp(1.35rem,3vw,2.6rem)}
+.fate-archive-root .fate-compare-entry .fate-reserve small {font-size:.59rem}
+.fate-archive-root .fate-compare-entry .fate-data {margin:8px 0}
+.fate-archive-root .fate-compare-entry .fate-portrait figcaption {font-size:.65rem;overflow-wrap:anywhere}
+.fate-archive-root [data-atlas-compact-compare] .atlas-compare-details {max-height:min(65dvh,600px)}
+/* B · Consoles técnicos de Chaldea, em marfim, com dados ao lado do retrato. */
+.atlas-shell.fate-archive-root[data-fate-layout=database] .fate-card {
+  display:grid;
+  grid-template-columns:minmax(90px,42%) minmax(0,1fr);
+  grid-template-areas:"register register" "portrait title" "portrait drawer";
+  grid-template-rows:auto auto 1fr;
+  border:1px solid #5b819a;
+  border-top:3px solid #8ce7f7;
+  background:var(--fate-ivory);
+  color:var(--fate-dark);
+}
+.fate-archive-root[data-fate-layout=database] .fate-card-register {grid-area:register;border:0;background:#173853}
+.fate-archive-root[data-fate-layout=database] .fate-card .fate-portrait {grid-area:portrait;background:#142e4a;border-right:2px solid #6eafc8;display:grid;align-content:center}
+.fate-archive-root[data-fate-layout=database] .fate-card .fate-portrait-stage::before {border:1px solid #8ce7f7a3;border-radius:0;box-shadow:none}
+.fate-archive-root[data-fate-layout=database] .fate-card .fate-reserve span {font-size:clamp(1.9rem,3.9vw,4rem)}
+.fate-archive-root[data-fate-layout=database] .fate-card-name {grid-area:title;display:block;background:#e3edeb;border-bottom:1px solid #8ba5ac;padding:8px}
+.fate-archive-root[data-fate-layout=database] .fate-card-name h3 {font-family:var(--body);font-size:1.13rem}
+.fate-archive-root[data-fate-layout=database] .fate-card-name p,
+.fate-archive-root[data-fate-layout=database] .fate-card .fate-data dt {color:#34536b}
+.fate-archive-root[data-fate-layout=database] .fate-card-name .fate-seal {float:right;width:23px;border:1px solid #50758d;border-radius:0;font-size:.8rem;margin:0 0 3px 3px}
+.fate-archive-root[data-fate-layout=database] .fate-card-drawer {grid-area:drawer;padding:6px}
+.fate-archive-root[data-fate-layout=database] .fate-card .atlas-variant-options button {
+  background:#e3edeb;color:#1e364a;border-color:#657e8d;
+}
+.fate-archive-root[data-fate-layout=database] .fate-card .atlas-variant-options button[aria-pressed=true] {background:#c9edf4;border-color:#286077}
+.fate-archive-root[data-fate-layout=database] .fate-card :is(a,button):focus-visible {outline-color:#145372}
+.fate-archive-root[data-fate-layout=database] .fate-card .fate-portrait a:focus-visible {outline-color:var(--directory-select)}
+.atlas-shell.fate-archive-root[data-fate-layout=database][data-atlas-directory] .fate-card .atlas-result-actions {grid-template-columns:minmax(0,1fr);gap:4px}
+.fate-archive-root[data-fate-layout=database] .fate-card .atlas-result-actions a {background:#215472;color:#fff}
+.fate-archive-root[data-fate-layout=database] .fate-card .atlas-result-actions a:hover {background:#153a51;color:#fff}
+/* C · Registro compacto, com um selo circular e o retrato centralizado. */
+.fate-archive-root[data-fate-layout=spirit] .fate-card .fate-portrait-stage {
+  aspect-ratio:4/3;
+  background:radial-gradient(circle,#1d416a 0,#112b4b 44%,#0b1a30 45%,#102844 48%,#081628 70%);
+}
+.fate-archive-root[data-fate-layout=spirit] .fate-card .fate-portrait-stage::before {
+  inset:7% auto;
+  width:auto;
+  height:86%;
+  aspect-ratio:1;
+  justify-self:center;
+  border:3px double var(--fate-border);
+  border-radius:50%;
+  box-shadow:0 0 0 4px #dcb87522,0 0 0 9px #91d9fb16;
+}
+.fate-archive-root[data-fate-layout=spirit] .fate-card .fate-portrait-stage img {inset:5% 13%;width:74%;height:90%}
+.fate-archive-root[data-fate-layout=spirit] .fate-card-name {border-bottom:1px solid #5b759378}
+.fate-archive-root[data-fate-layout=spirit] .fate-card .fate-reserve span {font-size:clamp(2.5rem,5vw,4.8rem)}
+/* A lista mantém o estilo escolhido em um registro de leitura horizontal. */
+.atlas-shell.fate-archive-root[data-atlas-directory][data-atlas-view=list] .fate-card {
+  display:grid;
+  grid-template-columns:minmax(78px,14%) minmax(0,1fr) minmax(0,42%);
+  grid-template-areas:"register register register" "portrait title drawer";
+  grid-template-rows:auto 1fr;
+  align-items:stretch;
+}
+.fate-archive-root[data-atlas-view=list] .fate-card-register {grid-area:register}
+.fate-archive-root[data-atlas-view=list] .fate-card .fate-portrait {grid-area:portrait;align-self:center}
+.fate-archive-root[data-atlas-view=list] .fate-card .fate-portrait-stage {aspect-ratio:1;min-height:70px}
+.fate-archive-root[data-atlas-view=list] .fate-card .fate-portrait figcaption {font-size:.68rem;overflow-wrap:anywhere}
+.fate-archive-root[data-atlas-view=list] .fate-card .fate-reserve span {font-size:clamp(1.5rem,2.8vw,2.7rem)}
+.fate-archive-root[data-atlas-view=list] .fate-card .fate-reserve small {font-size:.61rem}
+.fate-archive-root[data-atlas-view=list] .fate-card-name {grid-area:title}
+.fate-archive-root[data-atlas-view=list] .fate-card-drawer {grid-area:drawer}
+.atlas-shell.fate-archive-root[data-atlas-view=list][data-atlas-directory] .fate-card .atlas-result-actions {grid-template-columns:repeat(2,minmax(0,1fr));grid-area:auto}
+.fate-archive-root :is(a,button,input,select):focus-visible {outline-offset:2px}
+@media (max-width:850px) {
+  .atlas-shell.fate-archive-root[data-atlas-directory] .fate-hero {grid-template-columns:minmax(0,1fr) minmax(168px,30%)}
+}
+@media (max-width:620px) {
+  .atlas-shell.fate-archive-root[data-atlas-directory] .fate-hero {grid-template-columns:minmax(0,1fr);grid-template-areas:"band" "copy"}
+  .atlas-shell.fate-archive-root[data-atlas-directory] .fate-astrolabe {
+    position:absolute;
+    top:35px;
+    right:-70px;
+    margin:0;
+    width:220px;
+    opacity:.12;
+    z-index:-1;
+    pointer-events:none;
+  }
+  .fate-archive-root .fate-class-index>div {grid-template-columns:repeat(4,minmax(0,1fr))}
+  .atlas-shell.fate-archive-root[data-atlas-directory] .atlas-controls {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .atlas-shell.fate-archive-root[data-atlas-directory] .atlas-controls .atlas-search {grid-column:1/-1}
+  .fate-archive-root .fate-layouts button {flex:1 1 84px;padding-inline:5px;font-size:.71rem}
+  .fate-archive-root .fate-card-name h3 {font-size:1.3rem}
+  .atlas-shell.fate-archive-root[data-atlas-directory][data-atlas-view=list] .fate-card {
+    grid-template-columns:minmax(75px,28%) minmax(0,1fr);
+    grid-template-areas:"register register" "portrait title" "drawer drawer";
+    grid-template-rows:auto auto 1fr;
+  }
+  .fate-archive-root .atlas-compare-details .atlas-compare-grid {grid-template-columns:minmax(0,1fr)}
+}

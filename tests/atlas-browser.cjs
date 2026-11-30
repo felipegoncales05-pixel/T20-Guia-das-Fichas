@@ -339,7 +339,7 @@ async function reviewStoredVariant(browser){
  await card.locator(".atlas-result-actions a").click();
  await page.locator("#character-title").waitFor();
  assert.equal(await page.locator("body").getAttribute("data-variant"),"alter",
-   "O Atlas deve voltar à variante selecionada quando o card não especifica uma versão");
+   "O Atlas de Fate deve voltar à variante selecionada no dossiê");
  await page.close();
 }
 (async()=>{

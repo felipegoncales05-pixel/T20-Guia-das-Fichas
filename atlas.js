@@ -5,14 +5,18 @@ const PAGE_SIZE=24;
 const DIRECTORY_PAGE_SIZE=12;
 const JOJO="jojo-s-bizarre-adventure";
 const ZZZ="zenless-zone-zero";
+const FATE="fate";
 const manhwaWorks=new Set(["the-greatest-estate-developer","swordmaster-s-youngest-son"]);
 const highlights=["jojo-s-bizarre-adventure","cyberpunk","fate","honkai-star-rail","cavaleiros-do-zodiaco","uma-musume"];
 const themes=window.T20_ATLAS_THEMES;
 const art=window.T20_ATLAS_ART;
 const zzz=window.T20_ATLAS_ZZZ;
-const state={continuity:"",search:"",universe:"",classType:"",race:"",sort:"name",page:1,compare:[],faction:"",zzzLayout:"v2"};
+const fate=window.T20_ATLAS_FATE;
+const state={continuity:"",search:"",universe:"",classType:"",race:"",sort:"name",page:1,compare:[],faction:"",zzzLayout:"v2",fateClass:"",fateWork:"",fateLayout:"saint"};
 const directoryViews=new Map();
 const selectedEditions=new Map();
+const filterDefaults={search:"",classType:"",race:"",sort:"name",continuity:""};
+const filterMemory=new Map();
 let tracenView="selection";
 let cacheSource=null,cacheSize=-1,cache=[];
 const {norm,groupFor}=themes;
@@ -43,17 +47,20 @@ function createIndex(characters){
     let editions=Object.entries(c.id==="goku"?(window.T20_GOKU_VARIANTS||{}):{}).map(([key,form])=>
       ({key,theme:themes.forWork(universeSlug,norm(form.universe),key),work:form.universe,
         portrait:form.portrait,label:form.label,...dossierMetadata(form)}));
-    if(universeSlug===JOJO||universeSlug===ZZZ){
+    if(universeSlug===JOJO||universeSlug===ZZZ||universeSlug===FATE){
       const forms=c.id==="diego"?[
         ["normal","Scary Monsters",c],
         ["alternative","THE WORLD",window.T20_ALTERNATES?.diego?.alternative]
-      ]:(window.T20_DOSSIER_VARIANTS?.[c.id]||[]);
+      ]:(window.T20_DOSSIER_VARIANTS?.[c.id]||window.T20_FATE_VARIANTS?.[c.id]||
+        (universeSlug===FATE?[["principal",c._wave7?.fateClass||"Principal",c]]:[]));
       editions=forms.filter(([, ,form])=>form).map(([key,variantLabel,form])=>{
         const info=dossierMetadata(form);
         const editionFaction=faction?zzz.factionFor(form):undefined;
+        const identity=universeSlug===FATE?fate?.profile(form,c.id,key):undefined;
         return {key,variantLabel,name:form.name,theme:themes.forWork(universeSlug,norm(form.universe),key),
-          work:form.universe,portrait:form.portrait,label:form.label,faction:editionFaction,...info,
-          search:searchText(form,universe,info,c.name,variantLabel,form._mega?.identity,editionFaction?.label)};
+          work:form.universe,portrait:form.portrait,label:form.label,faction:editionFaction,...info,...identity,
+          search:searchText(form,universe,info,c.name,variantLabel,key,form._mega?.identity,editionFaction?.label,
+            identity?.fateClass,identity?.fateAlias,identity?.fateIdentity)};
       });
     }
     const metadata=dossierMetadata(c);
@@ -106,6 +113,7 @@ function dossierLink(character,variant){
   const universe=groupFor(character);
   const universeSlug=slug(universe);
   const theme=themes.forWork(universeSlug,norm(character.universe),variant);
+  if(universeSlug===FATE&&variant)selectedEditions.set(character.id,variant);
   return '<a class="atlas-dossier-link"'+themeAttrs(theme)+' href="#/atlas/'+encodeURIComponent(universeSlug)+
     '"><span aria-hidden="true">◇</span><span>Atlas · '+esc(universe)+'</span><span aria-hidden="true">↗</span></a>';
 }
@@ -141,6 +149,9 @@ function comparisonControl(entry){
 }
 function compareCard(item){
   if(!item)return '<article class="atlas-compare-slot"><span>Espaço disponível</span><p>Adicione um dossiê ou versão pelos resultados.</p></article>';
+  if(state.universe===FATE&&item.universeSlug===FATE&&fate){
+    return fate.comparison(item,dossierHref(item),window.T20_CATALOG_VIEW?.portrait(item)||"");
+  }
   const faction=state.universe===ZZZ?item.faction?.label:null;
   return '<article class="atlas-compare-slot"><span>'+esc(item.variantLabel||faction||comparisonLabel(item))+'</span><h3>'+esc(item.name)+'</h3>'+
     '<dl><div><dt>Classe</dt><dd>'+esc(item.className)+'</dd></div><div><dt>Raça</dt><dd>'+esc(item.race)+'</dd></div>'+
@@ -155,14 +166,15 @@ function renderComparison(){
     slot.hidden=!choices.length;
     slot.innerHTML=choices.length?'<div class="atlas-compare-dock">'+
       '<strong>Comparação <span>'+choices.length+'/2</span></strong>'+
-      '<ul>'+choices.map((item,index)=>'<li><span>'+esc(item.name)+(item.key?' · '+esc(comparisonLabel(item)):'')+'</span>'+
+      '<ul>'+choices.map((item,index)=>'<li><span>'+esc(state.universe===FATE&&item.universeSlug===FATE?item.record.name:item.name)+(item.key?' · '+esc(comparisonLabel(item)):'')+'</span>'+
         '<button type="button" data-atlas-remove-compare="'+index+'" aria-label="Remover '+esc(item.name)+' da comparação">×</button></li>').join("")+'</ul>'+
       (choices.length===2?'<button type="button" data-atlas-expand-compare aria-expanded="'+open+
         '" aria-controls="atlasCompareDetails">Comparar fichas</button>':'')+
       '<button type="button" data-atlas-clear-compare>Limpar</button></div>'+
       (choices.length===2?'<div class="atlas-compare-details" id="atlasCompareDetails"'+(open?'':' hidden')+'>'+
         '<div class="atlas-compare-grid">'+choices.map(compareCard).join("")+'</div>'+
-        '<p class="atlas-disclaimer">Comparação editorial de classe, raça e origem.</p></div>':''):"";
+        '<p class="atlas-disclaimer">'+(state.universe===FATE?"Compare as informações registradas em cada dossiê.":
+          "Comparação editorial de classe, raça e origem.")+'</p></div>':''):"";
     return;
   }
   slot.innerHTML='<div class="atlas-section-head"><h2>Comparação rápida</h2>'+
@@ -192,14 +204,18 @@ function matchesWorld(c){
   return matchesUniverse(c.universeSlug)&&
     (!state.continuity||c.theme.id===state.continuity||c.editions.some(e=>e.theme.id===state.continuity));
 }
-function filtered(items){
+function filtered(items,fateClass=state.fateClass){
   const words=norm(state.search).split(/\s+/).filter(Boolean);
   const matches=c=>(!state.classType||c.classType===state.classType)&&(!state.race||c.race===state.race)&&
-    (state.universe!==ZZZ||!state.faction||c.faction?.id===state.faction)&&words.every(word=>c.search.includes(word));
+    (state.universe!==ZZZ||!state.faction||c.faction?.id===state.faction)&&
+    (state.universe!==FATE||((!fateClass||c.fateClasses?.includes(fateClass))&&(!state.fateWork||c.work===state.fateWork)))&&
+    words.every(word=>c.search.includes(word));
   const result=items.filter(matchesWorld).flatMap(item=>{
-    if((state.universe===JOJO||state.universe===ZZZ)&&item.editions.length){
+    if((state.universe===JOJO||state.universe===ZZZ||state.universe===FATE)&&item.editions.length){
       const eligible=item.editions.filter(edition=>matches(edition)&&(!state.continuity||edition.theme.id===state.continuity));
-      const edition=eligible.find(candidate=>candidate.key===selectedEditions.get(item.id))||eligible[0];
+      const persisted=state.universe===FATE?window.T20_CATALOG_VIEW?.selectedVariant(item.id):undefined;
+      const key=selectedEditions.get(item.id)||persisted;
+      const edition=eligible.find(candidate=>candidate.key===key)||eligible[0];
       return edition?[{...item,...edition,eligibleEditions:eligible.map(candidate=>candidate.key)}]:[];
     }
     const entry=displayEntry(item);
@@ -210,6 +226,8 @@ function filtered(items){
     if(state.sort==="universe")return sortBR(a.universe,b.universe)||sortBR(a.name,b.name);
     if(state.sort==="class")return sortBR(a.className,b.className)||sortBR(a.name,b.name);
     if(state.sort==="name-desc")return sortBR(b.name,a.name);
+    if(state.sort==="work")return sortBR(a.work,b.work)||sortBR(a.name,b.name);
+    if(state.sort==="fate-class")return sortBR(a.fateClasses?.[0],b.fateClasses?.[0])||sortBR(a.name,b.name);
     if(state.sort==="faction")return sortBR(a.faction?.label,b.faction?.label)||sortBR(a.name,b.name);
     return sortBR(a.name,b.name)||sortBR(a.universe,b.universe);
   });
@@ -226,16 +244,17 @@ function resultActions(item,href,selected){
 function portraitResult(item,href,selected,directory){
   const theme=item.theme;
   const part=theme.id.includes("/")?theme.label:item.universe;
-  const photo=window.T20_CATALOG_VIEW?.portrait(item)||
-    '<span class="atlas-portrait-placeholder">'+art.emblem(theme)+'Retrato indisponível</span>';
+  const portrait=window.T20_CATALOG_VIEW?.portrait(item)||"";
   const editorial=directory.partIndex;
   const register=editorial?'<div class="atlas-portrait-register"><span>'+
     esc(theme.partNumber?"Parte "+theme.partNumber+" · "+part:part)+'</span>'+
     (item.number?'<span>Dossiê '+esc(item.number)+'</span>':'')+'</div>':
     (["night-city","signalis"].includes(directory.style)&&item.number?'<div class="atlas-portrait-register">Dossiê // '+esc(item.number)+'</div>':'');
-  const variants=item.eligibleEditions?'<div class="atlas-variant-options" role="group" aria-label="Versões do dossiê">'+
+  const variants=item.eligibleEditions&&(directory.style!=="chaldea"||item.editions.length>1)?'<div class="atlas-variant-options" role="group" aria-label="Versões do dossiê">'+
     item.editions.map(edition=>'<button type="button" data-atlas-variant="'+esc(edition.key)+'" aria-pressed="'+
       (item.key===edition.key)+'"'+(item.eligibleEditions.includes(edition.key)?'':' disabled')+'>'+esc(edition.variantLabel)+'</button>').join("")+'</div>':"";
+  if(directory.style==="chaldea"&&fate)return fate.card(item,{href,portrait,variants,actions:resultActions(item,href,selected),selected});
+  const photo=portrait||'<span class="atlas-portrait-placeholder">'+art.emblem(theme)+'Retrato indisponível</span>';
   if(directory.style==="zzz"&&zzz)return zzz.card(item,{href,portrait:photo,variants,actions:resultActions(item,href,selected),selected});
   return '<article class="atlas-result"'+themeAttrs(theme)+' data-atlas-portrait-card data-atlas-record="'+esc(item.id)+'"'+
     (selected?' data-atlas-selected':'')+'>'+register+
@@ -244,6 +263,25 @@ function portraitResult(item,href,selected,directory){
     '<h3><a href="'+href+'">'+esc(item.name)+'</a></h3>'+
     '<p>'+esc(item.race)+' · '+esc(item.className)+'</p></div>'+variants+
     resultActions(item,href,selected)+'</article>';
+}
+function updateFateClassIndex(items){
+  const slot=document.getElementById("atlasFateClasses");
+  if(!slot)return;
+  const focused=document.activeElement?.dataset.atlasFateClass;
+  const fateItems=items.filter(item=>item.universeSlug===FATE);
+  const eligible=filtered(fateItems,"");
+  const counts=new Map();
+  for(const item of fateItems){
+    for(const name of item.editions.flatMap(edition=>edition.fateClasses||[]))counts.set(name,0);
+  }
+  for(const item of eligible){
+    const classes=new Set(item.editions.filter(edition=>item.eligibleEditions?.includes(edition.key))
+      .flatMap(edition=>edition.fateClasses||[]));
+    for(const name of classes)counts.set(name,counts.get(name)+1);
+  }
+  slot.innerHTML=fate.classIndex(counts,eligible.length,state.fateClass);
+  if(focused!==undefined)[...slot.querySelectorAll("[data-atlas-fate-class]")]
+    .find(button=>button.dataset.atlasFateClass===focused)?.focus({preventScroll:true});
 }
 function updateResults(){
   const items=getIndex();
@@ -269,7 +307,9 @@ function updateResults(){
       resultActions(c,href,selected)+'</article>';
   }).join(""):'<p class="atlas-empty">Nenhuma ficha encontrada. Tente outro termo ou limpe os filtros.</p>';
   const count=document.getElementById("atlasResultCount");
-  if(count)count.textContent=result.length+' DE '+items.length+' DOSSIÊS · PÁGINA '+state.page+' / '+pages;
+  const total=state.universe===FATE?items.filter(item=>item.universeSlug===FATE).length:items.length;
+  if(count)count.textContent=result.length+' DE '+total+' DOSSIÊS · PÁGINA '+state.page+' / '+pages;
+  updateFateClassIndex(items);
   const pager=document.getElementById("atlasPager");
   if(pager)pager.innerHTML='<button type="button" data-atlas-page="-1"'+(state.page===1?' disabled':'')+'>← ANTERIOR</button>'+
     '<span>'+state.page+' / '+pages+'</span>'+
@@ -341,7 +381,9 @@ function updateContinuity(){
   const name=previous.dataset.worldName;
   const title=state.continuity?theme.label:theme.directory?.title||name;
   const count=getIndex().filter(matchesWorld).length;
-  if(theme.directory?.style==="zzz"){
+  if(theme.directory?.style==="chaldea"){
+    previous.querySelector(".atlas-world-visual svg").outerHTML=art.scene(theme);
+  }else if(theme.directory?.style==="zzz"){
     previous.querySelector("h1").textContent=title;
   }else if(theme.directory){
     previous.querySelector("h1").textContent=title;
@@ -351,7 +393,7 @@ function updateContinuity(){
       button.setAttribute("aria-pressed",String(button.dataset.atlasPart===state.continuity));
     }
   }else previous.outerHTML=worldHero(name,theme,count);
-  document.title=title+" // O Sistema · T20";
+  document.title=(state.universe===FATE?"Chaldea Saint Graph Archive":title)+" // O Sistema · T20";
   applyChrome(theme,true);
 }
 function selectContinuity(value){
@@ -397,10 +439,19 @@ function setTracenView(view){
 function render(root,requestedSlug){
   const items=getIndex(),groups=groupIndex(items);
   const nextSlug=requestedSlug==="j-pop-cantora-japonesa"?"ado":String(requestedSlug||"");
-  if(state.universe!==nextSlug)state.continuity="";
+  if(state.universe!==nextSlug){
+    const wasFate=state.universe===FATE, nextFate=nextSlug===FATE;
+    if(wasFate!==nextFate){
+      filterMemory.set(wasFate,Object.fromEntries(Object.keys(filterDefaults).map(key=>[key,state[key]])));
+      Object.assign(state,filterMemory.get(nextFate)||filterDefaults);
+    }
+    if(!nextFate)state.continuity="";
+  }
   state.universe=nextSlug==="manhwa"||groups.some(g=>g.slug===nextSlug)?nextSlug:"";
   if(state.universe!==JOJO&&state.sort==="part")state.sort="name";
-  if(state.universe!==ZZZ&&["faction","name-desc"].includes(state.sort))state.sort="name";
+  if((state.universe!==ZZZ&&state.sort==="faction")||
+      (state.universe!==ZZZ&&state.universe!==FATE&&state.sort==="name-desc")||
+      (state.universe!==FATE&&["work","fate-class"].includes(state.sort)))state.sort="name";
   state.page=1;
   document.body.removeAttribute("data-theme");
   document.body.removeAttribute("data-world");
@@ -417,22 +468,25 @@ function render(root,requestedSlug){
   const theme=selected?themes.resolve(selected.slug):null;
   const directory=theme?.directory;
   const isZzz=directory?.style==="zzz"&&zzz;
+  const isFate=directory?.style==="chaldea"&&fate;
   const view=directoryViews.get(state.universe)||"gallery";
   const isManhwa=state.universe==="manhwa";
   const worldItems=items.filter(c=>matchesUniverse(c.universeSlug));
   const factions=isZzz?zzz.factionCounts(worldItems):[];
+  const works=isFate?[...new Set(worldItems.flatMap(item=>item.editions.map(edition=>edition.work)))].sort(sortBR):[];
   const continuities=directory?.partIndex?themes.partsFor(JOJO).map(part=>({...part,
     count:worldItems.filter(item=>item.theme.id===part.id||item.editions.some(edition=>edition.theme.id===part.id)).length
   })):[...new Map((selected?worldItems:[])
     .flatMap(c=>[c.theme,...c.editions.map(e=>e.theme)])
     .filter(theme=>theme.id.includes("/")).map(theme=>[theme.id,theme])).values()].sort((a,b)=>sortBR(a.label,b.label));
-  document.title=(selected?.name||(isManhwa?"Manhwa":"Atlas Multiversal"))+" // O Sistema · T20";
+  document.title=(isFate?"Chaldea Saint Graph Archive":selected?.name||(isManhwa?"Manhwa":"Atlas Multiversal"))+" // O Sistema · T20";
   applyChrome(theme,true);
   const filterItems=directory?worldItems:items;
   const classes=[...new Set([state.classType,...filterItems.flatMap(c=>[c.classType,...c.editions.map(e=>e.classType)])])].filter(Boolean).sort(sortBR);
   const races=[...new Set([state.race,...filterItems.flatMap(c=>[c.race,...c.editions.map(e=>e.race)])])].filter(Boolean).sort(sortBR);
-  const parts=directory?directoryParts(directory,continuities,selected.count):"";
+  const parts=directory&&!isFate?directoryParts(directory,continuities,selected.count):"";
   const hero=isZzz?zzz.hero(selected.name,selected.count,factions.find(faction=>faction.id===state.faction)?.label||"Todas as facções"):
+    isFate?fate.hero(selected.count,worldItems.reduce((sum,item)=>sum+Math.max(0,item.editions.length-1),0),works.length,art.scene(theme)):
     directory?directoryHero(selected.name,theme,selected.count,items.length,directory.partIndex?"":parts,view):
     selected?worldHero(selected.name,theme,selected.count):
     centralHero(worldItems.length,isManhwa?manhwaWorks.size:groups.length,isManhwa);
@@ -441,17 +495,18 @@ function render(root,requestedSlug){
   const training=tracen&&tracenView==="training";
   const jojoRoute=directory?.partIndex?'<div class="atlas-jojo-route" aria-label="Traçado da Steel Ball Run">'+
     '<strong>Steel Ball Run</strong><span>San Diego</span><span>Nova York</span></div>':"";
-  root.innerHTML='<div class="atlas-shell'+(isZzz?' zzz-v2-section':'')+'"'+(theme?themeAttrs(theme):"")+directoryAttrs+
+  root.innerHTML='<div class="atlas-shell'+(isZzz?' zzz-v2-section':isFate?' fate-archive-root':'')+'"'+(theme?themeAttrs(theme):"")+directoryAttrs+
+    (isFate?' data-fate-layout="'+state.fateLayout+'"':"")+
     (isZzz?' data-zzz-layout="'+state.zzzLayout+'" data-zzz-faction="'+esc(state.faction)+'"':'')+'><div class="atlas-container">'+
     '<nav class="atlas-trail" aria-label="Navegação do Atlas"><a href="'+
     (state.universe?'#/atlas':'#/')+'" class="back-link">← '+(state.universe?'Voltar ao Atlas':'Guia das fichas')+'</a>'+
     '<div class="atlas-shortcuts"><a href="#/laboratorio">Laboratório</a><a href="#/arquivo">Fontes e revisões</a></div></nav>'+hero+jojoRoute+
-    (isZzz?zzz.factions(factions,selected.count,state.faction):directory?.partIndex?parts:"")+
+    (isZzz?zzz.factions(factions,selected.count,state.faction):isFate?'<div id="atlasFateClasses"></div>':directory?.partIndex?parts:"")+
     (selected?'':'<section class="atlas-universe-section" aria-labelledby="atlasUniverseTitle">'+
       '<div class="atlas-section-head"><h2 id="atlasUniverseTitle" tabindex="-1">Universos</h2></div>'+
       '<div class="atlas-universe-grid" id="atlasUniverseList"></div></section>')+
     '<section class="atlas-directory" id="atlasDirectory" aria-labelledby="atlasDirectoryTitle"'+(training?' hidden':'')+'><div class="atlas-section-head">'+
-    '<h2 id="atlasDirectoryTitle" tabindex="-1">'+(tracen?'Seleção de corredoras':'Dossiês')+'</h2></div>'+
+    '<h2 id="atlasDirectoryTitle" tabindex="-1">'+(tracen?'Seleção de corredoras':isFate?'Registros de manifestações':'Dossiês')+'</h2></div>'+
     '<div class="atlas-dossier-index"><div class="atlas-controls"><label class="atlas-search">Buscar ficha'+
     '<input type="search" id="atlasSearch" aria-keyshortcuts="/" autocomplete="off" placeholder="Nome, classe ou técnica" value="'+esc(state.search)+'"></label>'+
     '<label>Universo<select id="atlasUniverse">'+option("","Todos os universos",state.universe)+
@@ -460,17 +515,21 @@ function render(root,requestedSlug){
     (continuities.length?'<label>Continuidade<select id="atlasContinuity">'+
       option("",directory?"Todas":"Todas as continuidades",state.continuity)+continuities
         .map(part=>option(part.id,part.label,state.continuity)).join("")+'</select></label>':'')+
+    (isFate?'<label>Obra<select id="atlasFateWork">'+option("","Todas as obras",state.fateWork)+
+      works.map(work=>option(work,work,state.fateWork)).join("")+'</select></label>':'')+
     (isZzz?'<label>Facção<select id="atlasZzzFaction">'+option("","Todas as facções",state.faction)+
       factions.map(faction=>option(faction.id,faction.label,state.faction)).join("")+'</select></label>':'')+
-    '<label>Classe<select id="atlasClass">'+option("",directory?"Todas":"Todas as classes",state.classType)+
+    '<label>'+(isFate?'Classe T20':'Classe')+'<select id="atlasClass">'+option("",directory?"Todas":"Todas as classes",state.classType)+
        classes.map(c=>option(c,c,state.classType)).join("")+'</select></label>'+
-    '<label>Raça<select id="atlasRace">'+option("",directory?"Todas":"Todas as raças",state.race)+
+    '<label>'+(isFate?'Raça T20':'Raça')+'<select id="atlasRace">'+option("",directory?"Todas":"Todas as raças",state.race)+
        races.map(c=>option(c,c,state.race)).join("")+'</select></label>'+
     '<label>Ordenar<select id="atlasSort">'+option("name","Nome A–Z",state.sort)+
       (directory?.partIndex?option("part","Ordem das partes",state.sort):"")+
-      (isZzz?option("name-desc","Nome Z–A",state.sort)+option("faction","Facção",state.sort):option("universe","Universo",state.sort))+
-      option("class","Classe",state.sort)+'</select></label></div>'+
-    (isZzz?zzz.controls(state.zzzLayout,directoryViewControls(view)):"")+
+      (isZzz?option("name-desc","Nome Z–A",state.sort)+option("faction","Facção",state.sort):
+        isFate?option("name-desc","Nome Z–A",state.sort)+option("work","Obra",state.sort)+option("fate-class","Classe Fate",state.sort):
+        option("universe","Universo",state.sort))+
+      option("class",isFate?"Classe T20":"Classe",state.sort)+'</select></label></div>'+
+    (isZzz?zzz.controls(state.zzzLayout,directoryViewControls(view)):isFate?fate.controls(state.fateLayout,directoryViewControls(view)):"")+
     '<div class="atlas-records"><div class="atlas-results-head"><span id="atlasResultCount" role="status" aria-live="polite"></span>'+
     '<button type="button" data-atlas-reset>Limpar filtros</button></div>'+
     '<div class="atlas-results" id="atlasResults"></div><nav class="atlas-pager" id="atlasPager" aria-label="Paginação dos personagens"></nav></div></div></section>'+
@@ -510,12 +569,13 @@ document.addEventListener("change",event=>{
     if(location.hash===target){state.universe=chosen;state.page=1;renderUniverses(getIndex());updateResults()}
     else location.hash=target;
   }
-  if(id==="atlasContinuity"||id==="atlasClass"||id==="atlasRace"||id==="atlasSort"||id==="atlasZzzFaction"){
+  if(id==="atlasContinuity"||id==="atlasClass"||id==="atlasRace"||id==="atlasSort"||id==="atlasZzzFaction"||id==="atlasFateWork"){
     if(id==="atlasContinuity")selectContinuity(event.target.value);
     if(id==="atlasClass")state.classType=event.target.value;
     if(id==="atlasRace")state.race=event.target.value;
     if(id==="atlasSort")state.sort=event.target.value;
     if(id==="atlasZzzFaction")selectFaction(event.target.value);
+    if(id==="atlasFateWork")state.fateWork=event.target.value;
     state.page=1;updateResults();
   }
 });
@@ -523,9 +583,19 @@ document.addEventListener("click",event=>{
   if(!location.hash.startsWith("#/atlas"))return;
   const target=event.target.closest("[data-atlas-compare],[data-atlas-clear-compare],[data-atlas-remove-compare],"+
     "[data-atlas-expand-compare],[data-atlas-page],[data-atlas-reset],[data-atlas-jump],[data-atlas-part],"+
-    "[data-atlas-view-switch],[data-atlas-tracen-view],[data-atlas-variant],[data-atlas-zzz-faction],[data-atlas-zzz-layout]");
+    "[data-atlas-view-switch],[data-atlas-tracen-view],[data-atlas-variant],[data-atlas-zzz-faction],[data-atlas-zzz-layout],"+
+    "[data-atlas-fate-class],[data-atlas-fate-layout]");
   if(!target||target.disabled)return;
-  if(target.hasAttribute("data-atlas-zzz-layout")){
+  if(target.hasAttribute("data-atlas-fate-class")){
+    state.fateClass=target.dataset.atlasFateClass;state.page=1;updateResults();
+  }else if(target.hasAttribute("data-atlas-fate-layout")){
+    const shell=target.closest(".fate-archive-root");
+    state.fateLayout=target.dataset.atlasFateLayout;
+    shell.dataset.fateLayout=state.fateLayout;
+    for(const button of shell.querySelectorAll("[data-atlas-fate-layout]")){
+      button.setAttribute("aria-pressed",String(button===target));
+    }
+  }else if(target.hasAttribute("data-atlas-zzz-layout")){
     const shell=target.closest(".zzz-v2-section");
     state.zzzLayout=target.dataset.atlasZzzLayout;
     shell.dataset.zzzLayout=state.zzzLayout;
@@ -592,7 +662,8 @@ document.addEventListener("click",event=>{
     state.search="";state.classType="";state.race="";state.sort="name";state.page=1;
     selectContinuity("");
     if(state.universe===ZZZ)selectFaction("");
-    ["atlasSearch","atlasContinuity","atlasClass","atlasRace","atlasSort"].forEach(id=>{
+    if(state.universe===FATE){state.fateClass="";state.fateWork="";}
+    ["atlasSearch","atlasContinuity","atlasClass","atlasRace","atlasSort","atlasFateWork"].forEach(id=>{
       const select=document.getElementById(id);if(select)select.value=id==="atlasSort"?"name":"";
     });
     updateResults();

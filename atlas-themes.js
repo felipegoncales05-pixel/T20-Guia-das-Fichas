@@ -93,6 +93,7 @@
       style:"night-city", label:"Terminal de Night City",
       description:"Consulte os registros de Night City por série, classe ou raça."
     },
+    fate: {style:"chaldea", label:"Chaldea Saint Graph Archive"},
     signalis: {
       style:"signalis", label:"Arquivo de unidades",
       description:"Consulte os registros de SIGNALIS e acesse os dossiês de Tormenta20."

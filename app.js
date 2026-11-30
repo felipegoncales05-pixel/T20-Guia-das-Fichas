@@ -13,7 +13,7 @@ let visibleCount=PAGE_SIZE,matchingCards=[],loadObserver=null,searchTimer=null;
 const catalogModes={diego:"normal",goku:"z"};
 const e=(v)=>String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const url=(u)=>/^https:\/\//.test(String(u||""))?e(u):"#";
-const imageUrl=(u)=>String(u||"").startsWith("data:image/svg+xml;charset=utf-8,")||/^\.\/assets\/(?:portraits|art|art-optimized|card-art|character-art|planned-art)\/[a-z0-9-]+\.(?:svg|webp|avif|png|jpg)$/.test(String(u||""))?e(u):url(u);
+const imageUrl=(u)=>String(u||"").startsWith("data:image/svg+xml;charset=utf-8,")||/^\.\/assets\/(?:portraits|art|art-optimized|card-art(?:\/fate)?|character-art|planned-art)\/[a-z0-9-]+\.(?:svg|webp|avif|png|jpg)$/.test(String(u||""))?e(u):url(u);
 const icon=(v)=>e(v||"◈");
 const collator=new Intl.Collator("pt-BR",{sensitivity:"base",numeric:true});
 const universeOptions=[
@@ -110,6 +110,7 @@ function mediaNotice(src,recovered){
 }
 const mediaAlt=(notice,alt)=>notice?notice+" · "+alt:alt;
 function displayedMedia(c,src,alt){
+ if(c.catalogCategory==="fate"&&src===c.portrait?.url)return portraitMedia(c,activeVariant(c.id),alt);
  const shown=failedImageSources.has(src)?mediaBackup(c,activeVariant(c.id),src)||src:src;
  const recovered=shown!==src;
  const notice=mediaNotice(shown,recovered);
@@ -263,9 +264,21 @@ const atlasPortraits={
  "zzz-remielle":"./assets/card-art/zzz-remielle.webp",
  "zzz-miyabi":"./assets/card-art/zzz-miyabi-icon.png"
 };
+const fatePortraitArt=(id,key)=>window.T20_PORTRAIT_SOURCES?.fate?.[id+"--"+key];
+function fatePortraitCredit(id,key){
+ const art=fatePortraitArt(id,key);
+ if(!art)return "";
+ return '<a href="'+url(art.source)+'" target="_blank" rel="noopener noreferrer">Arte · '+e(art.credit)+'</a>'+
+  (art.licenseUrl?' · <a href="'+url(art.licenseUrl)+'" target="_blank" rel="noopener noreferrer">'+e(art.license)+'</a>':"");
+}
 const canTry=(src,tried)=>src&&!failedImageSources.has(src)&&!tried?.has(src);
 function portraitChoice(c,key,preferred,tried){
  const primary=c.portrait?.url;
+ if(c.catalogCategory==="fate"){
+  const art=fatePortraitArt(c.id,key);
+  if(art&&canTry(art.url,tried))return {src:art.url,art};
+  return {src:[primary,c.portrait?.fallback].find(src=>isPoster(src)&&canTry(src,tried))};
+ }
  const service=window.T20_PORTRAIT_RECOVERY;
  const reference=service?.reference(c,key);
  const original=window.T20_PORTRAIT_SOURCES?.local?.[primary];
@@ -285,7 +298,7 @@ function portraitMedia(c,key,alt,{preferred="",attrs="",priority="lazy",atlas=fa
  const {src,lookup,art}=portraitChoice(c,key,preferred);
  if(!src&&!lookup)return '<span class="img-fallback art-recovery" role="img" aria-label="Imagem indisponível para '+e(alt)+'">'+e(c.name)+'</span>';
  const recovered=failedImageSources.has(preferred||c.portrait?.url);
- const [width,height,position]=(art?.width&&art.height?[art.width,art.height]:portraitFrameBySource[src])||
+ const [width,height,position]=(art?.width&&art.height?[art.width,art.height,art.position]:portraitFrameBySource[src])||
   (src&&src===c.portrait?.url&&key===baseVariant(c.id)?window.T20_PORTRAIT_FRAMES?.[c.id]:[])||[];
  const notice=lookup?"":mediaNotice(src,recovered);
  const metadata=' data-media-character="'+e(c.id)+'" data-media-variant="'+e(key)+'" data-media-alt="'+e(alt)+'"'+
@@ -300,11 +313,20 @@ function portraitMedia(c,key,alt,{preferred="",attrs="",priority="lazy",atlas=fa
 function atlasPortrait(entry){
  const key=entry.key||catalogModes[entry.id]||baseVariant(entry.id);
  const record=variants(entry.id).find(form=>form[0]===key)?.[2];
+ if(record?.catalogCategory==="fate"){
+  const {src,art}=portraitChoice(record,key);
+  if(!art)return "";
+  const position=/^\d{1,3}% \d{1,3}%$/.test(art.position)?art.position:"50% 35%";
+  return image(src,"Retrato de "+record.name+" · "+entry.fateClass,"", 'data-fate-portrait="pending"'+
+   ' width="'+art.width+'" height="'+art.height+'" style="--fate-portrait-position:'+position+'"');
+ }
  const preferred=key==="principal"?atlasPortraits[entry.id]:undefined;
  return record?portraitMedia(record,key,"Retrato de "+record.name,{atlas:true,preferred}):"";
 }
 window.T20_CATALOG_VIEW={
  portrait:atlasPortrait,
+ fatePortraitCredit,
+ selectedVariant:activeVariant,
  dossierHref:(id,key)=>linkFor({id},"overview",key||"")
 };
 function shell(title,number,content,comment){const c=getRoute().character,v=visualFor(c,activeVariant(c.id));return '<header class="section-head section-cover"><div><div class="kicker">O SISTEMA // DOSSIÊ ATIVO</div><h2>'+e(title)+'</h2><span class="section-context">'+e(v.series)+' / '+e(v.motif)+'</span></div><span class="number">'+e(number)+'</span></header>'+content+(comment?note(comment):"")}
@@ -409,9 +431,11 @@ function quickStats(c){
 }
 function mediaGallery(c){
  const key=activeVariant(c.id);
+ const art=c.catalogCategory==="fate"?portraitChoice(c,key).art:null;
+ const license=art?.licenseUrl?' · <a href="'+url(art.licenseUrl)+'" target="_blank" rel="noopener noreferrer">'+e(art.license)+'</a>':"";
  return '<div class="media-grid">'+c.media.map(m=>'<article class="media-card"><div class="media-photo">'+
   (m.image===c.portrait.url?portraitMedia(c,key,m.name):displayedMedia(c,m.image,m.name))+
-  '</div><div class="media-caption"><strong>'+e(m.name)+'</strong><small>'+e(m.credit)+'</small><a href="'+url(m.source)+'" target="_blank" rel="noopener noreferrer">VER ORIGEM DA IMAGEM ↗</a></div></article>').join("")+'</div>';
+  '</div><div class="media-caption"><strong>'+e(m.name)+'</strong><small>'+e(m.credit)+'</small><a href="'+url(m.source)+'" target="_blank" rel="noopener noreferrer">VER ORIGEM DA IMAGEM ↗</a>'+(m.image===c.portrait.url?license:"")+'</div></article>').join("")+'</div>';
 }
 function overview(c){const info=[["Raça",c.info.race],["Classe",c.info.className],["Origem",c.info.origin],["Divindade",c.info.devotion],["Função",c.info.role],["Companheiro",c.info.partner]];return shell("Identidade e história","01 / DOSSIÊ",'<div class="section-grid"><article class="panel prose"><div class="panel-title">REGISTRO DE PERSONAGEM</div><h3>'+e(c.name)+'</h3>'+c.history.map(p=>"<p>"+e(p)+"</p>").join("")+'<div class="panel-title" style="margin-top:23px">PROPOSTA DE ADAPTAÇÃO</div><p>'+e(c.summary)+'</p></article><aside class="panel"><div class="panel-title">IDENTIFICAÇÃO DE SISTEMA</div><div class="bio-grid">'+info.map(([k,v])=>'<div class="bio-item"><small>'+e(k.toUpperCase())+'</small><strong>'+e(v)+'</strong></div>').join("")+'</div></aside></div><div class="section-head"><div><div class="kicker">ARQUIVO FOTOGRÁFICO</div><h2>Referências visuais</h2></div></div>'+mediaGallery(c),c.notes.overview)}
 function radar(c){const cx=180,cy=165,maxR=112,keys=c.attrs.map(a=>({...a,value:a.value+attrDelta(c,selectedLevel,a.key)}));const pos=(i,r)=>{const theta=(-90+i*60)*Math.PI/180;return [cx+Math.cos(theta)*r,cy+Math.sin(theta)*r]};const pts=(r)=>keys.map((a,i)=>pos(i,r)).map(p=>p.map(n=>n.toFixed(1)).join(",")).join(" ");const grid=[1,2,3,4,5].map(n=>'<polygon class="radar-grid" points="'+pts(n*maxR/5)+'"/>').join("");const axes=keys.map((a,i)=>{const [x,y]=pos(i,maxR);return '<line class="radar-axis" x1="'+cx+'" y1="'+cy+'" x2="'+x+'" y2="'+y+'"/>'}).join("");const dataPoints=keys.map((a,i)=>pos(i,Math.min(5,Math.max(0,a.value))*maxR/5));const poly=dataPoints.map(p=>p.map(n=>n.toFixed(1)).join(",")).join(" ");const dots=dataPoints.map(p=>'<circle class="radar-node" cx="'+p[0]+'" cy="'+p[1]+'" r="4"/>').join("");const labels=keys.map((a,i)=>{const [x,y]=pos(i,141);return '<text class="radar-label" x="'+x+'" y="'+(y-4)+'" text-anchor="middle">'+e(a.key)+'</text><text class="radar-value" x="'+x+'" y="'+(y+13)+'" text-anchor="middle">+'+a.value+'</text>'}).join("");return '<svg class="radar-svg" viewBox="0 0 360 335" role="img" aria-label="Radar de atributos CON, CAR, SAB, INT, FOR e DEX"><g>'+grid+axes+'<polygon class="radar-data" points="'+poly+'"/>'+dots+labels+'</g></svg>'}
@@ -745,31 +769,86 @@ function loadVisiblePortrait(im){
  const record=variants(id).find(form=>form[0]===key)?.[2];
  if(record)nextPortrait(im,record,key);
 }
+const fatePortraitLoads=new WeakMap();
+const fatePortraitSelector='img[data-fate-portrait]';
+const watchedPortraits='img[data-portrait-lookup="pending"],'+fatePortraitSelector;
+function currentFatePortrait(im){
+ const load=fatePortraitLoads.get(im);
+ return load?.source===im.getAttribute("src")&&root.contains(im)?load:undefined;
+}
+function forgetFatePortrait(im){
+ clearTimeout(fatePortraitLoads.get(im)?.timeout);
+ portraitObserver?.unobserve(im);
+ fatePortraitLoads.delete(im);
+}
+function failFatePortrait(im,load){
+ if(!load||currentFatePortrait(im)!==load||im.dataset.fatePortrait!=="pending")return;
+ forgetFatePortrait(im);
+ rememberFailedImage(load.source);
+ im.remove();
+}
+function waitForFatePortrait(im){
+ const load=currentFatePortrait(im);
+ if(!load||im.dataset.fatePortrait!=="pending"||load.decoding||load.timeout!==undefined)return;
+ portraitObserver?.unobserve(im);
+ load.timeout=setTimeout(()=>failFatePortrait(im,load),12000);
+}
+function decodeFatePortrait(im){
+ const load=currentFatePortrait(im);
+ if(!load||load.decoding||im.currentSrc!==im.src||!im.naturalWidth)return;
+ load.decoding=true;
+ clearTimeout(load.timeout);
+ portraitObserver?.unobserve(im);
+ im.decode().then(()=>{
+  if(currentFatePortrait(im)===load)im.dataset.fatePortrait="ready";
+ },()=>failFatePortrait(im,load));
+}
+function watchFatePortrait(im){
+ forgetFatePortrait(im);
+ if(!root.contains(im))return;
+ im.dataset.fatePortrait="pending";
+ const source=im.getAttribute("src");
+ if(!source)return;
+ fatePortraitLoads.set(im,{source});
+ if(im.complete&&im.currentSrc===im.src&&im.naturalWidth)decodeFatePortrait(im);
+ else if(portraitObserver)portraitObserver.observe(im);
+ else waitForFatePortrait(im);
+}
 const portraitObserver=typeof IntersectionObserver==="function"?new IntersectionObserver(entries=>{
- for(const entry of entries)if(entry.isIntersecting){
-  portraitObserver.unobserve(entry.target);
-  loadVisiblePortrait(entry.target);
+ for(const {target,isIntersecting} of entries)if(isIntersecting){
+  if(target.matches(fatePortraitSelector))waitForFatePortrait(target);
+  else{
+   portraitObserver.unobserve(target);
+   loadVisiblePortrait(target);
+  }
  }
 },{rootMargin:"120px"}):null;
-const pendingPortraits='img[data-portrait-lookup="pending"]';
+function portraitsIn(node){
+ return node.matches?.(watchedPortraits)?[node]:node.querySelectorAll?.(watchedPortraits)||[];
+}
 function watchPortraits(node){
- if(!node.querySelectorAll)return;
- const images=node.matches?.(pendingPortraits)?[node]:node.querySelectorAll(pendingPortraits);
- for(const im of images){
-  if(!im.isConnected)continue;
-  if(portraitObserver)portraitObserver.observe(im);
+ for(const im of portraitsIn(node)){
+  if(!root.contains(im))continue;
+  if(im.matches(fatePortraitSelector)){
+   if(!fatePortraitLoads.has(im))watchFatePortrait(im);
+  }else if(portraitObserver)portraitObserver.observe(im);
   else loadVisiblePortrait(im);
  }
 }
 if(typeof MutationObserver==="function")new MutationObserver(mutations=>{
  for(const mutation of mutations){
+  if(mutation.type==="attributes"){
+   if(mutation.target.matches(fatePortraitSelector))watchFatePortrait(mutation.target);
+   continue;
+  }
   for(const added of mutation.addedNodes)watchPortraits(added);
-  if(portraitObserver)for(const removed of mutation.removedNodes){
-   if(removed.matches?.(pendingPortraits))portraitObserver.unobserve(removed);
-   for(const im of removed.querySelectorAll?.(pendingPortraits)||[])portraitObserver.unobserve(im);
+  for(const removed of mutation.removedNodes)for(const im of portraitsIn(removed)){
+   if(root.contains(im))continue;
+   if(im.matches(fatePortraitSelector))forgetFatePortrait(im);
+   else portraitObserver?.unobserve(im);
   }
  }
-}).observe(root,{childList:true,subtree:true});
+}).observe(root,{childList:true,subtree:true,attributeFilter:["src"]});
 document.addEventListener("error",evt=>{
  const im=evt.target;
  if(typeof HTMLImageElement==="undefined"||!(im instanceof HTMLImageElement))return;
@@ -780,6 +859,9 @@ document.addEventListener("error",evt=>{
   im.remove();return;
  }
  if(im.closest(".capri-hud")){im.remove();return}
+ if(im.matches(fatePortraitSelector)){
+  failFatePortrait(im,currentFatePortrait(im));return;
+ }
  if(!im.dataset.mediaAlt)return;
  const original=im.getAttribute("src")||"";
  rememberFailedImage(original);
@@ -804,6 +886,9 @@ document.addEventListener("error",evt=>{
 document.addEventListener("load",evt=>{
  const im=evt.target;
  if(typeof HTMLImageElement!=="undefined"&&im instanceof HTMLImageElement){
+  if(im.matches(fatePortraitSelector)){
+   decodeFatePortrait(im);return;
+  }
   const label=im.nextElementSibling;
   if(label?.classList.contains("media-reserve")){
    const notice=mediaNotice(im.getAttribute("src"),im.dataset.recovered==="true");
