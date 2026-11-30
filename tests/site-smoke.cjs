@@ -190,7 +190,10 @@ for(const id of userArt){
 assert.equal(project.characters.find(c=>c.id==="d").info.className,"Arcanista — Bruxo","D. perdeu a build");
 assert.match(project.characters.find(c=>c.id==="d").notes.equipment,/sucata local/i,"D. perdeu o traje de sucata");
 const mediaSources=JSON.parse(fs.readFileSync("assets/card-art/sources.json","utf8"));
-assert.equal(mediaSources.length,30,"Total de retratos recuperados");
+assert.equal(mediaSources.filter(entry=>!entry.id.startsWith("zzz-")).length,30,"Acervo histórico de retratos recuperados");
+const miyabiPhoto=mediaSources.find(entry=>entry.id==="zzz-miyabi");
+assert.equal(miyabiPhoto?.asset,"assets/card-art/zzz-miyabi-cosplay.webp");
+assert.equal(miyabiPhoto?.license,"https://creativecommons.org/licenses/by/4.0/");
 for(const entry of mediaSources){const body=fs.readFileSync(entry.asset);assert.ok(body.length>2000,entry.id+" sem arte local");assert.equal(body.toString("ascii",0,4),"RIFF",entry.id+" WebP inválido");assert.ok(entry.source_page.startsWith("https://"),entry.id+" sem fonte da arte");}
 assert.equal(context.window.T20_ALTERNATES.diego.alternative.portrait.url,"./assets/card-art/diego-alternative.webp");
 for(const form of ["gt","daima","super"])assert.equal(context.window.T20_GOKU_VARIANTS[form].portrait.url,"./assets/card-art/goku-"+form+".webp");

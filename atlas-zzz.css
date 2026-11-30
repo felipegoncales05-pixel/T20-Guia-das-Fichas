@@ -1,0 +1,404 @@
+/* New Eridu. Composições do protótipo Gemini, restritas ao diretório de ZZZ. */
+@font-face {
+  font-family:"Atlas Plus Jakarta Sans";
+  src:url("./assets/fonts/zzz-plus-jakarta-sans.woff2") format("woff2");
+  font-weight:400 800;
+  font-display:swap;
+}
+@font-face {
+  font-family:"Atlas Space Mono";
+  src:url("./assets/fonts/zzz-space-mono-400.woff2") format("woff2");
+  font-weight:400;
+  font-display:swap;
+}
+@font-face {
+  font-family:"Atlas Space Mono";
+  src:url("./assets/fonts/zzz-space-mono-700.woff2") format("woff2");
+  font-weight:700;
+  font-display:swap;
+}
+.atlas-shell.zzz-v2-section[data-atlas-directory=zzz] {
+  --zzz-bg:#0d0e12;
+  --zzz-surface:#15171e;
+  --zzz-panel:#1c1f29;
+  --zzz-line:#2d3240;
+  --zzz-ink:#f6f5f0;
+  --zzz-muted:#aeb6c7;
+  --zzz-yellow:#f5d100;
+  --zzz-orange:#ff5e1a;
+  --zzz-cyan:#2dd4bf;
+  --zzz-pink:#f27bb7;
+  --zzz-display:"Atlas Chakra Petch",var(--head),sans-serif;
+  --zzz-body:"Atlas Plus Jakarta Sans",var(--body),system-ui,sans-serif;
+  --zzz-mono:"Atlas Space Mono",var(--mono),monospace;
+  --zzz-faction:var(--zzz-yellow);
+  --directory-bg:var(--zzz-bg);
+  --directory-panel:var(--zzz-panel);
+  --directory-field:var(--zzz-surface);
+  --directory-line:var(--zzz-line);
+  --directory-ink:var(--zzz-ink);
+  --directory-muted:var(--zzz-muted);
+  --directory-accent:var(--zzz-yellow);
+  --directory-select:var(--zzz-cyan);
+  --directory-title:var(--zzz-display);
+  --directory-label:var(--zzz-mono);
+  --directory-radius:0px;
+  font-family:var(--zzz-body);
+  background:
+    radial-gradient(#f5d10014 1px,transparent 1px) 0 0/18px 18px,
+    linear-gradient(125deg,#ff5e1a0a,transparent 46%),var(--zzz-bg);
+}
+.atlas-shell.zzz-v2-section[data-zzz-faction=section-6] {--zzz-faction:var(--zzz-cyan)}
+.atlas-shell.zzz-v2-section[data-zzz-faction=covenant-of-dayat] {--zzz-faction:var(--zzz-pink)}
+.atlas-shell.zzz-v2-section[data-atlas-directory=zzz] .zzz-v2-hero {
+  display:block;
+  min-height:0;
+  margin:0 6px 20px 0;
+  padding:0;
+  background:var(--zzz-surface);
+  border:2px solid var(--zzz-ink);
+  border-radius:0;
+  box-shadow:6px 6px 0 var(--zzz-faction);
+  clip-path:none;
+}
+.zzz-v2-section .zzz-v2-hazard-bar {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:center;
+  gap:5px 14px;
+  padding:7px 14px;
+  background:var(--zzz-yellow);
+  color:var(--zzz-bg);
+  font:700 .69rem/1.4 var(--zzz-mono);
+  letter-spacing:.055em;
+  text-transform:uppercase;
+}
+.zzz-v2-section .zzz-v2-hero-inner {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:13px;
+  padding:clamp(16px,2.3vw,26px);
+  background:linear-gradient(118deg,#ffffff08 0 46%,transparent 46.2%),var(--zzz-surface);
+}
+.zzz-v2-section .zzz-v2-hero .zzz-v2-title {
+  margin:0;
+  color:var(--zzz-ink);
+  font:italic 700 clamp(1.65rem,4.4vw,3.2rem)/1.05 var(--zzz-display);
+  letter-spacing:-.02em;
+  text-transform:uppercase;
+  overflow-wrap:anywhere;
+}
+.zzz-v2-section .zzz-v2-registry {
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:10px;
+  align-items:center;
+  padding:9px 12px;
+  min-height:44px;
+  color:var(--zzz-faction);
+  background:var(--zzz-panel);
+  border:1px solid var(--zzz-line);
+  border-inline-start:4px solid var(--zzz-faction);
+  font:700 .68rem/1.5 var(--zzz-mono);
+  text-transform:uppercase;
+  text-align:start;
+  cursor:pointer;
+}
+.zzz-v2-section .zzz-v2-registry strong {color:var(--zzz-ink)}
+.zzz-v2-section .zzz-v2-panel {
+  padding:12px;
+  margin-bottom:14px;
+  background:var(--zzz-surface);
+  border:2px solid var(--zzz-line);
+}
+.zzz-v2-section .zzz-v2-kicker {
+  margin:0 0 9px;
+  color:var(--zzz-yellow);
+  font:700 .7rem/1.35 var(--zzz-mono);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.zzz-v2-section :is(.zzz-v2-faction-strip,.zzz-v2-toolbar,.zzz-v2-btn-group) {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px;
+}
+.zzz-v2-section .zzz-v2-toolbar {
+  gap:9px;
+  padding:8px 12px;
+  background:var(--zzz-surface);
+  border:1px solid var(--zzz-line);
+  border-top:0;
+}
+.zzz-v2-section .zzz-v2-toolbar .atlas-directory-views {
+  padding:0;
+  border:0;
+  gap:6px;
+}
+.zzz-v2-section :is(.zzz-v2-chip,.atlas-directory-views button) {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-height:44px;
+  padding:5px 10px;
+  background:var(--zzz-panel);
+  border:1px solid var(--zzz-line);
+  color:var(--zzz-ink);
+  font:700 .78rem/1.3 var(--zzz-display);
+  text-transform:uppercase;
+  cursor:pointer;
+}
+.zzz-v2-section :is(.zzz-v2-chip,.atlas-directory-views button):hover {border-color:var(--zzz-faction)}
+.zzz-v2-section :is(.zzz-v2-chip,.atlas-directory-views button)[aria-pressed=true] {
+  background:var(--zzz-faction);
+  border-color:var(--zzz-faction);
+  color:var(--zzz-bg);
+}
+.zzz-v2-section .zzz-v2-chip-count {
+  padding:1px 5px;
+  background:#0003;
+  font:700 .66rem/1.4 var(--zzz-mono);
+}
+.atlas-shell.zzz-v2-section[data-atlas-directory=zzz] .atlas-directory {margin-top:14px}
+.zzz-v2-section .atlas-directory .atlas-section-head h2 {color:var(--zzz-yellow);text-transform:uppercase}
+.atlas-shell.zzz-v2-section[data-atlas-directory=zzz] .atlas-controls {
+  border-color:var(--zzz-line);
+  background:var(--zzz-surface);
+}
+.zzz-v2-section .atlas-controls :is(input,select) {background:var(--zzz-panel)}
+.zzz-v2-section .atlas-controls label {font-family:var(--zzz-mono)}
+.zzz-v2-section .atlas-results-head {margin-top:12px}
+
+.atlas-shell.zzz-v2-section[data-atlas-directory=zzz] .atlas-results {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:16px;
+}
+.atlas-shell.zzz-v2-section[data-atlas-directory=zzz] .zzz-v2-card {
+  --zzz-card-accent:var(--zzz-yellow);
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  padding:0;
+  gap:0;
+  overflow:hidden;
+  border:2px solid var(--zzz-line);
+  border-radius:0;
+  background:var(--zzz-surface);
+  box-shadow:5px 5px 0 #07080a;
+  clip-path:none;
+}
+.atlas-shell.zzz-v2-section .zzz-v2-card[data-zzz-faction=section-6] {--zzz-card-accent:var(--zzz-cyan)}
+.atlas-shell.zzz-v2-section .zzz-v2-card[data-zzz-faction=covenant-of-dayat] {--zzz-card-accent:var(--zzz-pink)}
+.atlas-shell.zzz-v2-section[data-atlas-directory=zzz] .zzz-v2-card:is(:hover,:focus-within) {
+  border-color:var(--zzz-card-accent);
+}
+.atlas-shell.zzz-v2-section[data-atlas-directory=zzz] .zzz-v2-card[data-atlas-selected] {
+  border-color:var(--zzz-orange);
+  box-shadow:5px 5px 0 var(--zzz-orange);
+}
+.zzz-v2-section .zzz-v2-card-topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  padding:6px 10px;
+  background:#101217;
+  border-bottom:1px solid var(--zzz-line);
+  color:var(--zzz-card-accent);
+  font:700 .66rem/1.4 var(--zzz-mono);
+  text-transform:uppercase;
+}
+.zzz-v2-section .zzz-v2-card-slot {
+  padding:2px 6px;
+  border:1px solid var(--zzz-line);
+  background:var(--zzz-panel);
+  color:var(--zzz-muted);
+  white-space:nowrap;
+}
+.zzz-v2-section .zzz-v2-visual-deck {
+  display:grid;
+  place-items:center;
+  position:relative;
+  min-height:176px;
+  padding:16px 12px;
+  background:
+    linear-gradient(128deg,#ffffff08 0 54%,#0005 54.3%),
+    repeating-linear-gradient(-45deg,#ffffff06 0 8px,transparent 8px 16px),#11131a;
+  border-bottom:2px solid var(--zzz-line);
+}
+.zzz-v2-section .zzz-v2-duo-stage {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-width:0;
+}
+.zzz-v2-section .zzz-v2-portrait-circle {
+  display:grid;
+  place-items:center;
+  position:relative;
+  z-index:1;
+  flex:none;
+  width:122px;
+  aspect-ratio:1;
+  overflow:hidden;
+  border:3px solid var(--zzz-card-accent);
+  border-radius:50%;
+  box-shadow:0 0 0 3px #0c0d11,0 8px 18px #0008;
+  background:var(--zzz-panel);
+}
+.zzz-v2-section .zzz-v2-portrait-circle img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:50% 35%;
+}
+.zzz-v2-section [data-atlas-record=zzz-remielle] .zzz-v2-portrait-circle img {object-position:50% 8%}
+.zzz-v2-section .zzz-v2-portrait-circle :is(.media-reserve,.zzz-v2-portrait-status) {
+  position:absolute;
+  inset:auto 8px 14px;
+  padding:3px;
+  background:var(--zzz-bg);
+  color:var(--zzz-ink);
+  border:1px solid var(--zzz-line);
+  text-align:center;
+  font:400 .57rem/1.22 var(--zzz-mono);
+}
+.zzz-v2-section .zzz-v2-portrait-circle .img-fallback {text-align:center;min-height:0;font-size:.56rem}
+.zzz-v2-section .zzz-v2-signal-disc {
+  position:relative;
+  width:98px;
+  aspect-ratio:1;
+  flex:none;
+  border:2px solid #090a0d;
+  border-radius:50%;
+  margin-inline-start:-20px;
+  box-shadow:inset 0 0 0 2px #ffffff1f,0 6px 14px #0008;
+  background:
+    radial-gradient(circle,#0d0e12 0 11px,var(--zzz-card-accent) 11px 14px,#161922 14px 18px,transparent 18px),
+    conic-gradient(from 25deg,#232836 0deg 68deg,var(--zzz-card-accent) 68deg 92deg,#181b24 92deg 195deg,
+      var(--zzz-orange) 195deg 224deg,#252a38 224deg 360deg);
+}
+.zzz-v2-section .zzz-v2-signal-disc::before {
+  position:absolute;
+  inset:14px;
+  border:1px dashed #f6f5f052;
+  border-radius:50%;
+  content:"";
+}
+.zzz-v2-section .zzz-v2-disc-badge {
+  position:absolute;
+  inset:auto 4px 6px auto;
+  padding:2px 4px;
+  color:var(--zzz-card-accent);
+  background:var(--zzz-bg);
+  border:1px solid var(--zzz-card-accent);
+  font:700 .53rem/1.15 var(--zzz-mono);
+  text-transform:uppercase;
+}
+.zzz-v2-section[data-zzz-layout=v1] .zzz-v2-portrait-circle {
+  width:142px;
+  padding:7px;
+  border:0;
+  background:conic-gradient(from 30deg,#262b38 0deg 72deg,var(--zzz-card-accent) 72deg 118deg,
+    #191c24 118deg 248deg,var(--zzz-orange) 248deg 282deg,#262b38 282deg 360deg);
+  box-shadow:0 0 0 2px #08090c;
+}
+.zzz-v2-section[data-zzz-layout=v1] .zzz-v2-portrait-circle img {
+  border:3px solid var(--zzz-bg);
+  border-radius:50%;
+}
+.zzz-v2-section:is([data-zzz-layout=v1],[data-atlas-view=list]) .zzz-v2-signal-disc {display:none}
+.zzz-v2-section .zzz-v2-card-body {
+  display:flex;
+  flex-direction:column;
+  flex:1;
+  min-width:0;
+  gap:9px;
+  padding:12px;
+}
+.zzz-v2-section .zzz-v2-agent-name {
+  margin:0;
+  color:var(--zzz-ink);
+  font:italic 700 1.33rem/1.13 var(--zzz-display);
+  text-transform:uppercase;
+  overflow-wrap:anywhere;
+}
+.zzz-v2-section .zzz-v2-agent-name a {color:inherit;text-decoration:none}
+.zzz-v2-section .zzz-v2-agent-name a:hover {text-decoration:underline;text-decoration-color:var(--zzz-card-accent)}
+.zzz-v2-section .zzz-v2-variant-name {margin:0;color:var(--zzz-card-accent);font:.7rem var(--zzz-mono)}
+.zzz-v2-section .zzz-v2-specs {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:6px;
+  margin:0;
+}
+.zzz-v2-section .zzz-v2-specs div {
+  min-width:0;
+  background:#101217;
+  border:1px solid var(--zzz-line);
+  padding:6px;
+}
+.zzz-v2-section .zzz-v2-specs dt {color:var(--zzz-muted);font:700 .61rem/1.35 var(--zzz-mono);text-transform:uppercase}
+.zzz-v2-section .zzz-v2-specs dd {margin:4px 0 0;font:700 .76rem/1.28 var(--zzz-body);overflow-wrap:anywhere}
+.zzz-v2-section .zzz-v2-credit {
+  margin:0;
+  color:var(--zzz-muted);
+  font-size:.7rem;
+  line-height:1.45;
+}
+.zzz-v2-section .zzz-v2-credit a {color:inherit;text-underline-offset:2px}
+.zzz-v2-section .zzz-v2-card:not(:has(img[src="./assets/card-art/zzz-miyabi-cosplay.webp"])) .zzz-v2-credit {display:none}
+.zzz-v2-section .zzz-v2-card .atlas-result-actions {
+  margin-top:auto;
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+}
+.zzz-v2-section .zzz-v2-card .atlas-result-actions :is(a,button) {
+  min-height:44px;
+  padding:7px 11px;
+  border-radius:0;
+  font:700 .78rem/1.26 var(--zzz-display);
+}
+.zzz-v2-section .zzz-v2-card .atlas-result-actions a {
+  background:var(--zzz-yellow);
+  color:var(--zzz-bg);
+  border:1px solid var(--zzz-yellow);
+}
+.zzz-v2-section .zzz-v2-card .atlas-result-actions button[aria-pressed=true] {
+  background:var(--zzz-orange);
+  color:var(--zzz-bg);
+  border-color:var(--zzz-orange);
+}
+.atlas-shell.zzz-v2-section[data-atlas-directory=zzz][data-atlas-view=list] .atlas-results {
+  grid-template-columns:minmax(0,1fr);
+}
+.atlas-shell.zzz-v2-section[data-atlas-directory=zzz][data-atlas-view=list] .zzz-v2-card {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+}
+.zzz-v2-section[data-atlas-view=list] .zzz-v2-card-topbar {grid-column:1/-1}
+.zzz-v2-section[data-atlas-view=list] .zzz-v2-visual-deck {min-height:0;border:0;padding:12px}
+.zzz-v2-section[data-atlas-view=list] .zzz-v2-portrait-circle {width:74px}
+.zzz-v2-section[data-atlas-view=list] .zzz-v2-portrait-circle .media-reserve {inset:auto 4px 7px;font-size:.47rem}
+.zzz-v2-section[data-atlas-view=list] .zzz-v2-portrait-circle .zzz-v2-portrait-status {font-size:.47rem;inset:auto 4px 7px}
+.zzz-v2-section[data-atlas-view=list] .zzz-v2-card-body {padding-block:12px}
+
+@media (min-width:640px) {
+  .atlas-shell.zzz-v2-section[data-atlas-directory=zzz] .atlas-results {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:1060px) {
+  .atlas-shell.zzz-v2-section[data-atlas-directory=zzz] .atlas-results {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:430px) {
+  .zzz-v2-section .zzz-v2-portrait-circle {width:108px}
+  .zzz-v2-section .zzz-v2-signal-disc {width:86px;margin-inline-start:-16px}
+  .zzz-v2-section[data-atlas-view=list] .zzz-v2-specs {grid-template-columns:minmax(0,1fr)}
+  .zzz-v2-section[data-atlas-view=list] .zzz-v2-visual-deck {align-items:start}
+}

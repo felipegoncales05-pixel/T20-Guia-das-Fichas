@@ -255,7 +255,13 @@ function linkFor(c,tab="overview",key=activeVariant(c.id)){
 const portraitFrameBySource={
  "./assets/card-art/elster.webp":[600,600],
  "./assets/card-art/diego.webp":[600,759],
- "./assets/card-art/diego-alternative.webp":[600,810]
+ "./assets/card-art/diego-alternative.webp":[600,810],
+ "./assets/card-art/zzz-remielle.webp":[383,680],
+ "./assets/card-art/zzz-miyabi-cosplay.webp":[480,480]
+};
+const atlasPortraits={
+ "zzz-remielle":"./assets/card-art/zzz-remielle.webp",
+ "zzz-miyabi":"./assets/card-art/zzz-miyabi-cosplay.webp"
 };
 const canTry=(src,tried)=>src&&!failedImageSources.has(src)&&!tried?.has(src);
 function portraitChoice(c,key,preferred,tried){
@@ -294,7 +300,8 @@ function portraitMedia(c,key,alt,{preferred="",attrs="",priority="lazy",atlas=fa
 function atlasPortrait(entry){
  const key=entry.key||catalogModes[entry.id]||baseVariant(entry.id);
  const record=variants(entry.id).find(form=>form[0]===key)?.[2];
- return record?portraitMedia(record,key,"Retrato de "+record.name,{atlas:true}):"";
+ const preferred=key==="principal"?atlasPortraits[entry.id]:undefined;
+ return record?portraitMedia(record,key,"Retrato de "+record.name,{atlas:true,preferred}):"";
 }
 window.T20_CATALOG_VIEW={
  portrait:atlasPortrait,
@@ -312,7 +319,7 @@ function cardEffect(id){
  if(id==="david")return '<div class="psycho-hud" aria-hidden="true"><span class="psycho-echo"></span><span class="psycho-status">NEURAL LINK // INSTÁVEL</span><span class="psycho-error">ERRO DE SINAL</span></div>';
  return "";
 }
-const cardPortraits={"zzz-remielle":"./assets/card-art/zzz-remielle.webp"};
+const cardPortraits={"zzz-remielle":atlasPortraits["zzz-remielle"]};
 function card(c,priority="lazy"){
  const forms=dossierForms(c.id);
  const nForms=forms.length;

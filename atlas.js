@@ -4,11 +4,13 @@
 const PAGE_SIZE=24;
 const DIRECTORY_PAGE_SIZE=12;
 const JOJO="jojo-s-bizarre-adventure";
+const ZZZ="zenless-zone-zero";
 const manhwaWorks=new Set(["the-greatest-estate-developer","swordmaster-s-youngest-son"]);
 const highlights=["jojo-s-bizarre-adventure","cyberpunk","fate","honkai-star-rail","cavaleiros-do-zodiaco","uma-musume"];
 const themes=window.T20_ATLAS_THEMES;
 const art=window.T20_ATLAS_ART;
-const state={continuity:"",search:"",universe:"",classType:"",race:"",sort:"name",page:1,compare:[]};
+const zzz=window.T20_ATLAS_ZZZ;
+const state={continuity:"",search:"",universe:"",classType:"",race:"",sort:"name",page:1,compare:[],faction:"",zzzLayout:"v2"};
 const directoryViews=new Map();
 const selectedEditions=new Map();
 let tracenView="selection";
@@ -37,26 +39,28 @@ function createIndex(characters){
     const universe=groupFor(c);
     const universeSlug=slug(universe);
     const theme=themes.forWork(universeSlug,norm(c.universe));
+    const faction=universeSlug===ZZZ?zzz?.factionFor(c):undefined;
     let editions=Object.entries(c.id==="goku"?(window.T20_GOKU_VARIANTS||{}):{}).map(([key,form])=>
       ({key,theme:themes.forWork(universeSlug,norm(form.universe),key),work:form.universe,
         portrait:form.portrait,label:form.label,...dossierMetadata(form)}));
-    if(universeSlug===JOJO){
+    if(universeSlug===JOJO||universeSlug===ZZZ){
       const forms=c.id==="diego"?[
         ["normal","Scary Monsters",c],
         ["alternative","THE WORLD",window.T20_ALTERNATES?.diego?.alternative]
       ]:(window.T20_DOSSIER_VARIANTS?.[c.id]||[]);
       editions=forms.filter(([, ,form])=>form).map(([key,variantLabel,form])=>{
         const info=dossierMetadata(form);
+        const editionFaction=faction?zzz.factionFor(form):undefined;
         return {key,variantLabel,name:form.name,theme:themes.forWork(universeSlug,norm(form.universe),key),
-          work:form.universe,portrait:form.portrait,label:form.label,...info,
-          search:searchText(form,universe,info,c.name,variantLabel,form._mega?.identity)};
+          work:form.universe,portrait:form.portrait,label:form.label,faction:editionFaction,...info,
+          search:searchText(form,universe,info,c.name,variantLabel,form._mega?.identity,editionFaction?.label)};
       });
     }
     const metadata=dossierMetadata(c);
     return {id:String(c.id),name:String(c.name||c.id),universe,universeSlug,theme,editions,
-      record:c,work:String(c.universe||universe),portrait:c.portrait,label:c.label,number:c.number,...metadata,
+      record:c,work:String(c.universe||universe),portrait:c.portrait,label:c.label,number:c.number,faction,...metadata,
       isPending:c.status==="pendente",search:searchText(c,universe,metadata,
-        universeSlug===JOJO?c._mega?.identity:null,...editions.map(edition=>edition.work))};
+        universeSlug===JOJO?c._mega?.identity:null,faction?.label,...editions.map(edition=>edition.work))};
   });
 }
 function getIndex(){
@@ -137,7 +141,8 @@ function comparisonControl(entry){
 }
 function compareCard(item){
   if(!item)return '<article class="atlas-compare-slot"><span>Espaço disponível</span><p>Adicione um dossiê ou versão pelos resultados.</p></article>';
-  return '<article class="atlas-compare-slot"><span>'+esc(comparisonLabel(item))+'</span><h3>'+esc(item.name)+'</h3>'+
+  const faction=state.universe===ZZZ?item.faction?.label:null;
+  return '<article class="atlas-compare-slot"><span>'+esc(item.variantLabel||faction||comparisonLabel(item))+'</span><h3>'+esc(item.name)+'</h3>'+
     '<dl><div><dt>Classe</dt><dd>'+esc(item.className)+'</dd></div><div><dt>Raça</dt><dd>'+esc(item.race)+'</dd></div>'+
     '<div><dt>Origem</dt><dd>'+esc(item.origin)+'</dd></div></dl>'+
     '<a href="'+dossierHref(item)+'">ABRIR DOSSIÊ ↗</a></article>';
@@ -190,9 +195,9 @@ function matchesWorld(c){
 function filtered(items){
   const words=norm(state.search).split(/\s+/).filter(Boolean);
   const matches=c=>(!state.classType||c.classType===state.classType)&&(!state.race||c.race===state.race)&&
-    words.every(word=>c.search.includes(word));
+    (state.universe!==ZZZ||!state.faction||c.faction?.id===state.faction)&&words.every(word=>c.search.includes(word));
   const result=items.filter(matchesWorld).flatMap(item=>{
-    if(state.universe===JOJO&&item.editions.length){
+    if((state.universe===JOJO||state.universe===ZZZ)&&item.editions.length){
       const eligible=item.editions.filter(edition=>matches(edition)&&(!state.continuity||edition.theme.id===state.continuity));
       const edition=eligible.find(candidate=>candidate.key===selectedEditions.get(item.id))||eligible[0];
       return edition?[{...item,...edition,eligibleEditions:eligible.map(candidate=>candidate.key)}]:[];
@@ -204,6 +209,8 @@ function filtered(items){
     if(state.sort==="part")return (a.theme.partNumber||Infinity)-(b.theme.partNumber||Infinity)||sortBR(a.name,b.name);
     if(state.sort==="universe")return sortBR(a.universe,b.universe)||sortBR(a.name,b.name);
     if(state.sort==="class")return sortBR(a.className,b.className)||sortBR(a.name,b.name);
+    if(state.sort==="name-desc")return sortBR(b.name,a.name);
+    if(state.sort==="faction")return sortBR(a.faction?.label,b.faction?.label)||sortBR(a.name,b.name);
     return sortBR(a.name,b.name)||sortBR(a.universe,b.universe);
   });
   return result;
@@ -229,6 +236,7 @@ function portraitResult(item,href,selected,directory){
   const variants=item.eligibleEditions?'<div class="atlas-variant-options" role="group" aria-label="Versões do dossiê">'+
     item.editions.map(edition=>'<button type="button" data-atlas-variant="'+esc(edition.key)+'" aria-pressed="'+
       (item.key===edition.key)+'"'+(item.eligibleEditions.includes(edition.key)?'':' disabled')+'>'+esc(edition.variantLabel)+'</button>').join("")+'</div>':"";
+  if(directory.style==="zzz"&&zzz)return zzz.card(item,{href,portrait:photo,variants,actions:resultActions(item,href,selected),selected});
   return '<article class="atlas-result"'+themeAttrs(theme)+' data-atlas-portrait-card data-atlas-record="'+esc(item.id)+'"'+
     (selected?' data-atlas-selected':'')+'>'+register+
     '<div class="atlas-result-portrait">'+photo+'<span class="atlas-portrait-part">'+esc(part)+'</span></div>'+
@@ -304,10 +312,12 @@ function directoryHero(name,theme,count,total,parts,view){
     '<h1 tabindex="-1">'+esc(directory.title||name)+'</h1><p>'+esc(directory.description)+'</p>'+parts+'</div>'+
     '<div class="atlas-directory-tools"><button type="button" class="atlas-directory-count" data-atlas-jump="atlasDirectoryTitle">'+
     '<span data-atlas-world-count>'+count+' '+(count===1?'dossiê':'dossiês')+'</span><span>Acervo · '+total+' fichas</span></button>'+modes+
-    '<div class="atlas-directory-views" role="group" aria-label="Modo de exibição"'+(tracen&&tracenView==="training"?' hidden':'')+'>'+
+    directoryViewControls(view,tracen&&tracenView==="training")+'</div></header>';
+}
+function directoryViewControls(view,hidden=false){
+  return '<div class="atlas-directory-views" role="group" aria-label="Modo de exibição"'+(hidden?' hidden':'')+'>'+
     '<button type="button" data-atlas-view-switch="gallery" aria-controls="atlasResults" aria-pressed="'+(view==="gallery")+'"><span aria-hidden="true">▦</span> Galeria</button>'+
-    '<button type="button" data-atlas-view-switch="list" aria-controls="atlasResults" aria-pressed="'+(view==="list")+'"><span aria-hidden="true">≡</span> Lista</button>'+
-    '</div></div></header>';
+    '<button type="button" data-atlas-view-switch="list" aria-controls="atlasResults" aria-pressed="'+(view==="list")+'"><span aria-hidden="true">≡</span> Lista</button></div>';
 }
 function centralHero(count,universes,isManhwa){
   return '<header class="atlas-hero atlas-central-hero">'+
@@ -331,7 +341,9 @@ function updateContinuity(){
   const name=previous.dataset.worldName;
   const title=state.continuity?theme.label:theme.directory?.title||name;
   const count=getIndex().filter(matchesWorld).length;
-  if(theme.directory){
+  if(theme.directory?.style==="zzz"){
+    previous.querySelector("h1").textContent=title;
+  }else if(theme.directory){
     previous.querySelector("h1").textContent=title;
     previous.querySelector(".atlas-world-visual").innerHTML=art.scene(theme);
     previous.querySelector("[data-atlas-world-count]").textContent=count+" "+(count===1?"dossiê":"dossiês");
@@ -347,6 +359,18 @@ function selectContinuity(value){
   const select=document.getElementById("atlasContinuity");
   if(select)select.value=value;
   updateContinuity();
+}
+function selectFaction(value){
+  state.faction=value;
+  const shell=document.querySelector(".zzz-v2-section");
+  if(!shell)return;
+  const select=shell.querySelector("#atlasZzzFaction");
+  select.value=value;
+  shell.dataset.zzzFaction=value;
+  shell.querySelector("[data-zzz-faction-label]").textContent=select.selectedOptions[0].textContent;
+  for(const button of shell.querySelectorAll("[data-atlas-zzz-faction]")){
+    button.setAttribute("aria-pressed",String(button.dataset.atlasZzzFaction===value));
+  }
 }
 function renderTraining(){
   const slot=document.querySelector(".atlas-tracen-training:not([hidden])");
@@ -376,6 +400,7 @@ function render(root,requestedSlug){
   if(state.universe!==nextSlug)state.continuity="";
   state.universe=nextSlug==="manhwa"||groups.some(g=>g.slug===nextSlug)?nextSlug:"";
   if(state.universe!==JOJO&&state.sort==="part")state.sort="name";
+  if(state.universe!==ZZZ&&["faction","name-desc"].includes(state.sort))state.sort="name";
   state.page=1;
   document.body.removeAttribute("data-theme");
   document.body.removeAttribute("data-world");
@@ -391,9 +416,11 @@ function render(root,requestedSlug){
   const selected=groups.find(g=>g.slug===state.universe);
   const theme=selected?themes.resolve(selected.slug):null;
   const directory=theme?.directory;
+  const isZzz=directory?.style==="zzz"&&zzz;
   const view=directoryViews.get(state.universe)||"gallery";
   const isManhwa=state.universe==="manhwa";
   const worldItems=items.filter(c=>matchesUniverse(c.universeSlug));
+  const factions=isZzz?zzz.factionCounts(worldItems):[];
   const continuities=directory?.partIndex?themes.partsFor(JOJO).map(part=>({...part,
     count:worldItems.filter(item=>item.theme.id===part.id||item.editions.some(edition=>edition.theme.id===part.id)).length
   })):[...new Map((selected?worldItems:[])
@@ -405,7 +432,8 @@ function render(root,requestedSlug){
   const classes=[...new Set([state.classType,...filterItems.flatMap(c=>[c.classType,...c.editions.map(e=>e.classType)])])].filter(Boolean).sort(sortBR);
   const races=[...new Set([state.race,...filterItems.flatMap(c=>[c.race,...c.editions.map(e=>e.race)])])].filter(Boolean).sort(sortBR);
   const parts=directory?directoryParts(directory,continuities,selected.count):"";
-  const hero=directory?directoryHero(selected.name,theme,selected.count,items.length,directory.partIndex?"":parts,view):
+  const hero=isZzz?zzz.hero(selected.name,selected.count,factions.find(faction=>faction.id===state.faction)?.label||"Todas as facções"):
+    directory?directoryHero(selected.name,theme,selected.count,items.length,directory.partIndex?"":parts,view):
     selected?worldHero(selected.name,theme,selected.count):
     centralHero(worldItems.length,isManhwa?manhwaWorks.size:groups.length,isManhwa);
   const directoryAttrs=directory?' data-atlas-directory="'+directory.style+'" data-atlas-view="'+view+'"':"";
@@ -413,11 +441,12 @@ function render(root,requestedSlug){
   const training=tracen&&tracenView==="training";
   const jojoRoute=directory?.partIndex?'<div class="atlas-jojo-route" aria-label="Traçado da Steel Ball Run">'+
     '<strong>Steel Ball Run</strong><span>San Diego</span><span>Nova York</span></div>':"";
-  root.innerHTML='<div class="atlas-shell"'+(theme?themeAttrs(theme):"")+directoryAttrs+'><div class="atlas-container">'+
+  root.innerHTML='<div class="atlas-shell'+(isZzz?' zzz-v2-section':'')+'"'+(theme?themeAttrs(theme):"")+directoryAttrs+
+    (isZzz?' data-zzz-layout="'+state.zzzLayout+'" data-zzz-faction="'+esc(state.faction)+'"':'')+'><div class="atlas-container">'+
     '<nav class="atlas-trail" aria-label="Navegação do Atlas"><a href="'+
     (state.universe?'#/atlas':'#/')+'" class="back-link">← '+(state.universe?'Voltar ao Atlas':'Guia das fichas')+'</a>'+
     '<div class="atlas-shortcuts"><a href="#/laboratorio">Laboratório</a><a href="#/arquivo">Fontes e revisões</a></div></nav>'+hero+jojoRoute+
-    (directory?.partIndex?parts:"")+
+    (isZzz?zzz.factions(factions,selected.count,state.faction):directory?.partIndex?parts:"")+
     (selected?'':'<section class="atlas-universe-section" aria-labelledby="atlasUniverseTitle">'+
       '<div class="atlas-section-head"><h2 id="atlasUniverseTitle" tabindex="-1">Universos</h2></div>'+
       '<div class="atlas-universe-grid" id="atlasUniverseList"></div></section>')+
@@ -431,13 +460,17 @@ function render(root,requestedSlug){
     (continuities.length?'<label>Continuidade<select id="atlasContinuity">'+
       option("",directory?"Todas":"Todas as continuidades",state.continuity)+continuities
         .map(part=>option(part.id,part.label,state.continuity)).join("")+'</select></label>':'')+
+    (isZzz?'<label>Facção<select id="atlasZzzFaction">'+option("","Todas as facções",state.faction)+
+      factions.map(faction=>option(faction.id,faction.label,state.faction)).join("")+'</select></label>':'')+
     '<label>Classe<select id="atlasClass">'+option("",directory?"Todas":"Todas as classes",state.classType)+
        classes.map(c=>option(c,c,state.classType)).join("")+'</select></label>'+
     '<label>Raça<select id="atlasRace">'+option("",directory?"Todas":"Todas as raças",state.race)+
        races.map(c=>option(c,c,state.race)).join("")+'</select></label>'+
     '<label>Ordenar<select id="atlasSort">'+option("name","Nome A–Z",state.sort)+
       (directory?.partIndex?option("part","Ordem das partes",state.sort):"")+
-      option("universe","Universo",state.sort)+option("class","Classe",state.sort)+'</select></label></div>'+
+      (isZzz?option("name-desc","Nome Z–A",state.sort)+option("faction","Facção",state.sort):option("universe","Universo",state.sort))+
+      option("class","Classe",state.sort)+'</select></label></div>'+
+    (isZzz?zzz.controls(state.zzzLayout,directoryViewControls(view)):"")+
     '<div class="atlas-records"><div class="atlas-results-head"><span id="atlasResultCount" role="status" aria-live="polite"></span>'+
     '<button type="button" data-atlas-reset>Limpar filtros</button></div>'+
     '<div class="atlas-results" id="atlasResults"></div><nav class="atlas-pager" id="atlasPager" aria-label="Paginação dos personagens"></nav></div></div></section>'+
@@ -477,11 +510,12 @@ document.addEventListener("change",event=>{
     if(location.hash===target){state.universe=chosen;state.page=1;renderUniverses(getIndex());updateResults()}
     else location.hash=target;
   }
-  if(id==="atlasContinuity"||id==="atlasClass"||id==="atlasRace"||id==="atlasSort"){
+  if(id==="atlasContinuity"||id==="atlasClass"||id==="atlasRace"||id==="atlasSort"||id==="atlasZzzFaction"){
     if(id==="atlasContinuity")selectContinuity(event.target.value);
     if(id==="atlasClass")state.classType=event.target.value;
     if(id==="atlasRace")state.race=event.target.value;
     if(id==="atlasSort")state.sort=event.target.value;
+    if(id==="atlasZzzFaction")selectFaction(event.target.value);
     state.page=1;updateResults();
   }
 });
@@ -489,9 +523,19 @@ document.addEventListener("click",event=>{
   if(!location.hash.startsWith("#/atlas"))return;
   const target=event.target.closest("[data-atlas-compare],[data-atlas-clear-compare],[data-atlas-remove-compare],"+
     "[data-atlas-expand-compare],[data-atlas-page],[data-atlas-reset],[data-atlas-jump],[data-atlas-part],"+
-    "[data-atlas-view-switch],[data-atlas-tracen-view],[data-atlas-variant]");
+    "[data-atlas-view-switch],[data-atlas-tracen-view],[data-atlas-variant],[data-atlas-zzz-faction],[data-atlas-zzz-layout]");
   if(!target||target.disabled)return;
-  if(target.hasAttribute("data-atlas-tracen-view")){
+  if(target.hasAttribute("data-atlas-zzz-layout")){
+    const shell=target.closest(".zzz-v2-section");
+    state.zzzLayout=target.dataset.atlasZzzLayout;
+    shell.dataset.zzzLayout=state.zzzLayout;
+    for(const button of shell.querySelectorAll("[data-atlas-zzz-layout]")){
+      button.setAttribute("aria-pressed",String(button===target));
+    }
+  }else if(target.hasAttribute("data-atlas-zzz-faction")){
+    selectFaction(target.dataset.atlasZzzFaction);
+    state.page=1;updateResults();
+  }else if(target.hasAttribute("data-atlas-tracen-view")){
     setTracenView(target.dataset.atlasTracenView);
   }else if(target.hasAttribute("data-atlas-view-switch")){
     const shell=target.closest(".atlas-shell[data-atlas-directory]");
@@ -547,6 +591,7 @@ document.addEventListener("click",event=>{
   }else if(target.hasAttribute("data-atlas-reset")){
     state.search="";state.classType="";state.race="";state.sort="name";state.page=1;
     selectContinuity("");
+    if(state.universe===ZZZ)selectFaction("");
     ["atlasSearch","atlasContinuity","atlasClass","atlasRace","atlasSort"].forEach(id=>{
       const select=document.getElementById(id);if(select)select.value=id==="atlasSort"?"name":"";
     });
