@@ -11,7 +11,7 @@ for(const file of js.slice(0,js.indexOf("build-lab.js"))){
   vm.runInNewContext(fs.readFileSync(path.join(root,file),"utf8"),ctx,{filename:file});
 }
 const before=ctx.window.T20_DATA.characters.map(c=>[c.id,c.name,c.info?.className]);
-for(const file of ["atlas-themes.js","atlas-art.js","atlas.js"]){
+for(const file of ["atlas-themes.js","atlas-art.js","atlas-zzz.js","atlas.js"]){
   vm.runInNewContext(fs.readFileSync(path.join(root,file),"utf8"),ctx,{filename:file});
 }
 const api=ctx.window.T20_ATLAS;
@@ -56,7 +56,11 @@ for(const group of groups){
 assert.equal(new Set(groups.map(group=>art.scene(themes.resolve(group.slug)))).size,42);
 const directoryGroups=groups.filter(group=>themes.resolve(group.slug).directory);
 assert.deepEqual(Array.from(directoryGroups,group=>[themes.resolve(group.slug).directory.style,group.count]),
-  [["jojo",65],["tracen",57],["astral",36],["night-city",7],["signalis",1]]);
+  [["jojo",65],["tracen",57],["astral",36],["night-city",7],["zzz",2],["signalis",1]]);
+const zenless=items.filter(item=>item.universeSlug==="zenless-zone-zero");
+assert.deepEqual(Array.from(zenless,item=>[item.id,item.faction.id,item.editions.length]).sort(),
+  [["zzz-miyabi","section-6",0],["zzz-remielle","covenant-of-dayat",0]]);
+assert.ok(index.indexOf("atlas-zzz.js")<index.indexOf("atlas.js"));
 const directoryItems=items.filter(item=>directoryGroups.some(group=>group.slug===item.universeSlug));
 assert.ok(directoryItems.every(item=>item.portrait===ctx.window.T20_DATA.characters.find(c=>c.id===item.id).portrait),
   "A galeria deve reutilizar o retrato cadastrado no dossiê");

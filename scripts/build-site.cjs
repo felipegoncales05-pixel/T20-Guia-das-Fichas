@@ -12,7 +12,7 @@ function portraitSources(){
  const readList=file=>JSON.parse(read(file));
  const entries=[...readList("assets/card-art/sources.json"),...readList("assets/character-art/sources.json")];
  const local=Object.fromEntries(entries.filter(entry=>entry.source_image||entry.source_url).map(entry=>[
-  "./"+entry.asset,{url:entry.source_image||entry.source_url,source:entry.source_page,credit:entry.credit}
+  "./"+entry.asset,{url:entry.source_image||entry.source_url,source:entry.source_page,credit:entry.credit,license:entry.license}
  ]));
  const jojo=Object.fromEntries(readList("assets/card-art/jojo-portrait-sources.json").map(({id,...reference})=>[id,reference]));
  return "/* Fontes de retratos dos manifestos de mídia */\nwindow.T20_PORTRAIT_SOURCES="+JSON.stringify({local,jojo})+";\n";

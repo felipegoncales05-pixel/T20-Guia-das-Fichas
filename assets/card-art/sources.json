@@ -238,5 +238,20 @@
     "source_page": "https://jujutsu-kaisen.fandom.com/wiki/Yuta_Okkotsu",
     "credit": "Crunchyroll / arte promocional de JJK 0",
     "note": "Referência visual já presente na ficha; arquivo local otimizado para evitar bloqueio de imagem externa."
+  },
+  {
+    "id": "zzz-miyabi",
+    "asset": "assets/card-art/zzz-miyabi-icon.png",
+    "source_image": "https://raw.githubusercontent.com/m4urlclo0/ZZZ-Assets/main/Assets/UI/IconRoleCircle13.png",
+    "source_page": "https://github.com/m4urlclo0/ZZZ-Assets/blob/main/Assets/UI/IconRoleCircle13.png",
+    "credit": "Arte do jogo Zenless Zone Zero © HoYoverse; arquivo extraído de ZZZ-Assets, acervo sem licença de redistribuição declarada.",
+    "note": "Ícone circular da personagem Hoshimi Miyabi (142 × 142 PNG), confirmado visualmente; substitui a fotografia de cosplay. Uso não oficial sujeito aos direitos dos titulares."
+  },
+  {
+    "id": "zzz-remielle",
+    "asset": "assets/card-art/zzz-remielle.webp",
+    "source_page": "https://github.com/felipegoncales05-pixel/T20-Guia-das-Fichas/commit/fcf0303",
+    "credit": "Arte de Remielle Dan já adotada pelo catálogo. Autoria original não identificada no repositório.",
+    "note": "O Atlas reutiliza o mesmo WebP existente, sem copiar uma nova arte externa."
   }
 ]

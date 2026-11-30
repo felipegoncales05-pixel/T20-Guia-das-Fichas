@@ -106,6 +106,10 @@ jobs:
           T20_ATLAS_SCREENSHOTS: tests/screenshots/atlas-phase2
       - name: Validar retratos compartilhados e recuperação
         run: node tests/portraits-browser.cjs
+      - name: Validar o diretório New Eridu
+        run: node tests/atlas-zzz-browser.cjs
+        env:
+          T20_ZZZ_SCREENSHOTS: tests/screenshots/zzz
       - name: Verificar onze tamanhos de tela
         run: node tests/responsive-browser.cjs
       - name: Anexar capturas para revisão

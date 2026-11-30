@@ -38,7 +38,11 @@ async function reviewThemes(browser,width,height){
    assert.equal(await shell.getAttribute("data-atlas-layout"),cover.layout);
    assert.ok(await shell.locator(".atlas-result").count());
    assert.equal(await page.locator("body[data-atlas-theme],body[data-world],body[data-family]").count(),0);
-   assert.ok(await shell.locator(".atlas-world-visual svg path").count()>=2,"Ilustração "+cover.id);
+   if(cover.id==="zenless-zone-zero"){
+    assert.ok(await shell.locator(".zzz-v2-visual-deck .zzz-v2-signal-disc:visible").count(),"Discos de New Eridu");
+   }else{
+    assert.ok(await shell.locator(".atlas-world-visual svg path").count()>=2,"Ilustração "+cover.id);
+   }
    assert.equal(await shell.getAttribute("data-atlas-composition"),await page.locator("#siteHeader").getAttribute("data-atlas-chrome"));
    assert.equal(await page.locator("html[data-atlas-motion]").count(),0,"Preferência de movimento reduzido");
    compositions.add(await shell.locator(".atlas-world-hero").evaluate(hero=>getComputedStyle(hero).gridTemplateAreas));

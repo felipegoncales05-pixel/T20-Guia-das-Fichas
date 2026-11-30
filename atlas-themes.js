@@ -101,6 +101,7 @@
       style:"tracen", label:"Tracen Academy", title:"Uma Musume: Pretty Derby",
       description:"Selecione uma corredora ou consulte seu painel de treinamento."
     },
+    "zenless-zone-zero": {style:"zzz", label:"Arquivo de New Eridu"},
     "jojo-s-bizarre-adventure": {
       style:"jojo", label:"Arquivo editorial",
       description:"Explore as Partes, os personagens e suas versões no Atlas.",
