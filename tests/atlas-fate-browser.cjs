@@ -79,7 +79,7 @@ async function verifyViewport(browser, width) {
   assert.equal(await posterCards.count(), 12 - expectedPortraits, "As formas sem retrato reutilizam o pôster do próprio dossiê");
   if (await posterCards.count()) {
     const sample = posterCards.first();
-    assert.match(await sample.getAttribute("src"), /^data:image\\/svg\\+xml;charset=utf-8,/);
+    assert.match(await sample.getAttribute("src"), /^data:image\/svg\+xml;charset=utf-8,/);
     assert.match(await sample.getAttribute("alt"), /Pôster editorial do dossiê/);
     assert.deepEqual(await sample.evaluate(async img => {
       await img.scrollIntoView({ block: "nearest" });
