@@ -35,6 +35,12 @@ As seis capturas mostram Jeanne d’Arc na forma **Ruler**, com a ilustração d
 | B · Chaldea Database | [Ver](capturas/revisao/390-database.webp) | [Ver](capturas/revisao/1440-database.webp) |
 | C · Spirit Origin | [Ver](capturas/revisao/390-spirit.webp) | [Ver](capturas/revisao/1440-spirit.webp) |
 
+## Reaproveitamento visual dos dossiês
+
+O Atlas também reaproveita, como **reserva visual explícita**, os pôsteres SVG editoriais gerados pelas próprias fichas em `wave7-runtime.js`. Cada forma tem seu pôster específico, obtido de `item.portrait.fallback`, sem download adicional nem vinculação a outra manifestação. Quando houver um retrato real aprovado no manifesto, ele continua tendo prioridade.
+
+**Importante:** esses pôsteres são imagens simbólicas de identificação (iniciais, nome e ornamentos), **não ilustrações oficiais dos Servos**. A inscrição “PÔSTER EDITORIAL DO DOSSIÊ” deixa isso visível. O número de retratos reais é mantido em **1**; os outros **147** continuam pendentes de arte, embora agora tenham apresentação visual consistente com o dossiê. Os testes Chromium verificam decodificação do SVG original (600 × 840), variante correta, ausência de chamadas remotas e prioridade da arte real.
+
 ## Auditoria dos retratos
 
 O [inventário por manifestação](media-audit.json) cobre os 148 registros de Fate e inclui as URLs originais, as obras, as classes, as dimensões das artes acessíveis e a situação de uso. Foram inspecionados os registros-base, as versões no runtime, as mídias do equipamento e das referências visuais, os manifestos e os ativos versionados.
