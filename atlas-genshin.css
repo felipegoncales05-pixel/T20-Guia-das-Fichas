@@ -404,3 +404,23 @@ body:has(#app > .gs-scene) > :is(#siteHeader,.global-footer,.ambient-grid) {disp
 @media (prefers-reduced-motion:reduce) {
   .gs-scene,.gs-scene *,.gs-scene *::before,.gs-scene *::after {transition:none;animation:none}
 }
+
+/* Artes enviadas pelo usuário: rosto nos avatares e proporções originais no palco. */
+.gs-scene .gs-avatar img[data-ready]:not([data-poster]) {
+  object-position:50% 0%;
+  transform:scale(1.85);
+  transform-origin:50% 17%;
+}
+.gs-scene .gs-character-art[data-ready]:not([data-poster]) {
+  max-height:560px;
+  height:min(70dvh,560px);
+  width:auto;
+  object-fit:contain;
+  object-position:center bottom;
+}
+@media(max-width:770px){
+  .gs-scene .gs-character-art[data-ready]:not([data-poster]) {
+    max-height:100%;
+    height:96%;
+  }
+}

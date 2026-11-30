@@ -75,8 +75,19 @@ async function verifyPublishedArt(page, id) {
   if(art){
     assert.deepEqual(properties,{src:art.url,size:[art.width,art.height],fit:"contain"});
     const label=page.locator(".gs-stage-label");
-    assert.match(await label.textContent(),new RegExp(art.credit));
-    assert.equal(await label.getByRole("link",{name:art.license}).getAttribute("href"),art.licenseUrl);
+    assert.ok((await label.textContent()).includes(art.credit));
+    assert.ok((await label.textContent()).includes(art.license));
+    if(art.licenseUrl){
+      assert.equal(await label.getByRole("link",{name:art.license}).getAttribute("href"),art.licenseUrl);
+    }else{
+      assert.equal(await label.getByRole("link",{name:art.license}).count(),0,
+        "Licença não verificada não deve ser exibida como link autorizado");
+    }
+    const avatarArt=manifest.find(item=>item.id===id&&item.key==="principal")?.avatar;
+    const avatar=page.locator('[data-genshin-character="'+id+'"] .gs-avatar img[data-ready]');
+    await avatar.waitFor();
+    assert.equal(await avatar.getAttribute("src"),avatarArt.url);
+    assert.deepEqual(await avatar.evaluate(async element=>{await element.decode();return [element.naturalWidth,element.naturalHeight]}),[avatarArt.width,avatarArt.height]);
   }else{
     assert.deepEqual(properties.size,[500,700]);
     assert.match(properties.src,/^data:image\/svg\+xml/);

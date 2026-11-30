@@ -3,11 +3,14 @@
   "contagens": {
     "personagens": 2,
     "formasAdicionais": 0,
-    "artesReaisCarregadasNoAtlas": 0,
+    "artesReaisCarregadasNoAtlas": 2,
     "artesComPermissãoVerificada": 0,
-    "pôsteresEditoriaisPorFicha": 2,
-    "posiçõesComReserva": 4,
-    "manifestaçõesPendentes": 2
+    "pôsteresEditoriaisPorFicha": 0,
+    "posiçõesComReserva": 0,
+    "manifestaçõesPendentes": 0,
+    "artesFornecidasPeloUsuario": 2,
+    "comReservaDisponível": 2,
+    "manifestaçõesComLicençaPendente": 2
   },
   "revisãoExterna": {
     "páginasDeAutoresConferidas": 94,
@@ -80,12 +83,23 @@
         "diagnóstico": "Espelho de arquivo do jogo. Licença para incorporação ou publicação do arquivo oficial não comprovada."
       },
       "publicação": {
-        "avatar": "pôster editorial com inicial",
-        "palco": "pôster editorial com nome",
-        "dossiê": "mesmo pôster editorial do catálogo",
-        "sha256Pôster": "f661a140f4453e505f1c86726769a6362a3d4914225cd3ddf2b12aa4c693406a"
+        "avatar": "./assets/card-art/genshin/cx-raiden-shogun.webp",
+        "palco": "./assets/card-art/genshin/cx-raiden-shogun.webp",
+        "dossiê": "./assets/card-art/genshin/cx-raiden-shogun.webp",
+        "fallback": "pôster editorial da ficha em caso de falha",
+        "proveniência": "arquivo enviado pelo usuário",
+        "licença": "não verificada"
       },
-      "outrasReferências": []
+      "outrasReferências": [],
+      "imagemLocal": {
+        "url": "./assets/card-art/genshin/cx-raiden-shogun.webp",
+        "dimensões": [
+          252,
+          396
+        ],
+        "sha256": "f068cdfbbea47aa5af14cd7a194ebfaddecad903309923fa6806e762732422be",
+        "transparência": true
+      }
     },
     {
       "id": "cx-xiao",
@@ -147,10 +161,12 @@
         "diagnóstico": "Promoção oficial disponível por HTTPS sem autorização específica para republicar ou incorporar."
       },
       "publicação": {
-        "avatar": "pôster editorial com inicial",
-        "palco": "pôster editorial com nome",
-        "dossiê": "mesmo pôster editorial do catálogo",
-        "sha256Pôster": "f661a140f4453e505f1c86726769a6362a3d4914225cd3ddf2b12aa4c693406a"
+        "avatar": "./assets/card-art/genshin/cx-xiao.webp",
+        "palco": "./assets/card-art/genshin/cx-xiao.webp",
+        "dossiê": "./assets/card-art/genshin/cx-xiao.webp",
+        "fallback": "pôster editorial da ficha em caso de falha",
+        "proveniência": "arquivo enviado pelo usuário",
+        "licença": "não verificada"
       },
       "outrasReferências": [
         {
@@ -170,7 +186,16 @@
           "enquadramento": "Splash recortável de Xiao com efeitos Anemo.",
           "estado": "Espelho de arquivo do jogo, sem prova de autorização."
         }
-      ]
+      ],
+      "imagemLocal": {
+        "url": "./assets/card-art/genshin/cx-xiao.webp",
+        "dimensões": [
+          262,
+          380
+        ],
+        "sha256": "9ea45dfb8aff9b9bca411326d1bce247d4cd54469399f1c24613452dbf04fb76",
+        "transparência": true
+      }
     }
   ]
 }

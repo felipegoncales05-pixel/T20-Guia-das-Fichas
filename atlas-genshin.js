@@ -156,7 +156,7 @@ function showMedia(slot,record,key,kind,signal,label){
       if(listeners.signal.aborted||signal.aborted||!image.isConnected)return;
       image.dataset.ready="";
       slot.dataset.mediaKind=piece.poster?"poster":"art";
-      if(!piece.poster)labelFor("Ilustração de "+piece.credit, " · "+safeLink(piece.source,"Fonte")+" · "+safeLink(piece.licenseUrl,piece.license));
+      if(!piece.poster)labelFor("Ilustração de "+piece.credit, " · "+safeLink(piece.source,piece.permissionStatus==="provided-by-user"?"Arquivo":"Fonte")+(piece.license?" · "+safeLink(piece.licenseUrl,piece.license):""));
       end();
     },options);
     slot.append(image);

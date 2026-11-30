@@ -40,15 +40,17 @@ O hash interno guarda o personagem, a chave da forma, a aba e o nível. Voltar e
 
 | Resultado | Total |
 | --- | ---: |
-| Ilustrações reais exibidas no Atlas | **0** |
+| Ilustrações reais exibidas no Atlas | **2** |
 | Ilustrações com permissão de uso verificada | **0** |
-| Fichas que exibem o próprio pôster editorial | **2** |
-| Posições de mídia em reserva, avatar e palco | **4** |
-| Personagens com pendência de arte autorizada | **2** |
+| Imagens fornecidas pelo usuário | **2** |
+| Pôsteres editoriais de reserva ainda disponíveis | **2** |
+| Personagens com licença de redistribuição pendente | **2** |
 
-As artes cadastradas de Raiden e Xiao retornaram HTTP 200 e passaram por `img.decode()` no Chromium. A primeira é um splash PNG de 1604 × 1494 px hospedado em um espelho. A segunda é uma promoção oficial quadrada JPEG de 2250 × 2250 px. Nenhum dos dois endereços forneceu licença de republicação ou incorporação. As diretrizes permitem criações de fãs em determinados contextos e distinguem esse uso da redistribuição direta dos arquivos. A revisão de 94 páginas de obras encontrou nove declarações de Creative Commons, incluindo recortes de mídia oficial, imagens geradas por IA e uma prévia de arte comercial com o logotipo do jogo. Nenhum desses candidatos foi aceito para o menu. [Auditoria por ficha, dados HTTP, créditos e dimensões](media-audit.json) · [FAQ jurídico](https://www.hoyolab.com/article/142895) · [Termos da HoYoverse](https://genshin.hoyoverse.com/en-us/company/terms)
+Os dois WebPs entregues pelo usuário foram integrados localmente: Raiden (252 × 396) e Xiao (262 × 380). Eles são usados pelo mesmo manifesto no palco, no avatar e na capa principal dos dossiês. Os arquivos são transparentes, conservam as dimensões originais e têm fallback editorial nos casos de falha real.
 
-O avatar e o palco são resolvidos separadamente por identidade de ficha e forma. O manifesto `assets/card-art/genshin-portrait-sources.json` exige fonte, permissão, crédito, licença e dimensões. O Atlas e o dossiê exibem o mesmo SVG editorial já registrado. O menu mostra o nome ou inicial sobre a reserva desde o início e identifica o pôster na legenda. A arte central tem carregamento prioritário e a fila de avatares usa carregamento preguiçoso. Os testes de mídia com figuras geométricas simulam sucesso, lentidão, troca rápida, 404 e rede indisponível. As figuras de teste não entram no acervo nem nas contagens da tabela.
+As imagens antigas continuam documentadas na auditoria externa, mas já não são requisitadas para esses retratos. **Receber um arquivo do usuário não comprova licença de redistribuição do titular da obra.** Por isso, os créditos distinguem procedência do arquivo, direitos dos personagens e a pendência de licença, sem atribuir Creative Commons ou autorização oficial. [Auditoria atualizada](media-audit.json).
+
+As capturas versionadas neste diretório foram geradas antes das duas artes serem incorporadas. As novas capturas de palco, avatar e dossiê são disponibilizadas como artefatos do workflow Chromium da atualização do PR.
 
 ## Validação
 
