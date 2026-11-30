@@ -253,7 +253,7 @@ function linkFor(c,tab="overview",key=activeVariant(c.id)){
 }
 function atlasPortrait(entry){
  const record=variantByKey(entry.id,entry.key||defaultForm(entry.id));
- const primary=entry.portrait?.url||record?.portrait?.url;
+ const primary=record?.portrait?.url||entry.portrait?.url;
  const sources=[primary,...(window.T20_MEDIA_BACKUPS?.[primary]||[])];
  const src=sources.find(isLocalArt)||sources.find(isRemoteImage)||primary||portraitBackup(record);
  if(!src)return "";

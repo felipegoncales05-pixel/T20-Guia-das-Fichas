@@ -55,10 +55,10 @@ for(const group of groups){
 }
 assert.equal(new Set(groups.map(group=>art.scene(themes.resolve(group.slug)))).size,42);
 const directoryGroups=groups.filter(group=>themes.resolve(group.slug).directory);
-assert.deepEqual(Array.from(directoryGroups,group=>group.slug),["honkai-star-rail","cyberpunk"]);
-const pilotItems=items.filter(item=>directoryGroups.some(group=>group.slug===item.universeSlug));
-assert.equal(pilotItems.length,43);
-assert.ok(pilotItems.every(item=>item.portrait===ctx.window.T20_DATA.characters.find(c=>c.id===item.id).portrait),
+assert.deepEqual(Array.from(directoryGroups,group=>[themes.resolve(group.slug).directory.style,group.count]),
+  [["jojo",65],["tracen",57],["astral",36],["night-city",7],["signalis",1]]);
+const directoryItems=items.filter(item=>directoryGroups.some(group=>group.slug===item.universeSlug));
+assert.ok(directoryItems.every(item=>item.portrait===ctx.window.T20_DATA.characters.find(c=>c.id===item.id).portrait),
   "A galeria deve reutilizar o retrato cadastrado no dossiê");
 assert.equal(themes.resolve("honkai-star-rail/chrysos").directory.style,"astral");
 assert.equal(themes.resolve("cyberpunk/edgerunners-2").directory.style,"night-city");
@@ -69,6 +69,19 @@ assert.equal(api.createIndex([{id:"x",name:"Nova ficha",universe:"Obra não iden
 assert.equal(api.createIndex([{id:"novo-lloyd",catalogCategory:"manhwa",universe:"The Greatest Estate Developer"}])[0].theme.id,
   "the-greatest-estate-developer");
 assert.equal(api.createIndex([{id:"novo-jojo",universe:"JoJo · Parte 7"}])[0].theme.layout,"western");
+const jojoParts=themes.partsFor("jojo-s-bizarre-adventure");
+assert.deepEqual(Array.from(jojoParts,part=>part.partNumber),[1,2,3,4,5,6,7,8,9]);
+assert.deepEqual(Array.from(jojoParts,part=>items.filter(item=>item.theme.id===part.id).length),[7,7,7,12,8,7,9,8,0]);
+assert.equal(api.createIndex([{id:"parte-nove",universe:"JoJo · The JOJOLands"}])[0].theme.id,jojoParts[8].id);
+const diego=items.find(item=>item.id==="diego");
+assert.deepEqual(Array.from(diego.editions,form=>[form.key,form.className,form.portrait.url]),[
+  ["normal","Druida","./assets/card-art/diego.webp"],
+  ["alternative","Guerreiro","./assets/card-art/diego-alternative.webp"]
+]);
+assert.ok(diego.editions[1].search.includes("the world"));
+assert.ok(!diego.editions[0].search.includes("the world"));
+assert.equal(new Set(items.filter(item=>item.universeSlug==="uma-musume").map(item=>item.theme.id)).size,11);
+assert.ok(index.indexOf("atlas-tracen.js")<index.indexOf("atlas.js"));
 assert.equal(items.find(c=>c.id==="goku").editions.length,4);
 assert.equal(items.find(c=>c.id==="goku").editions.find(e=>e.key==="gt").theme.id,"dragon-ball/gt");
 const boys=items.filter(c=>c.universeSlug==="the-boys");

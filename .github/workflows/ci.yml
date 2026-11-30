@@ -55,7 +55,9 @@ jobs:
           node --check build-lab.js
           node --check app.js
           node --check atlas.js
+          node --check atlas-tracen.js
           node --check tests/atlas.cjs
+          node --check tests/atlas-phase2-browser.cjs
           node --check card-worlds.js
           node --check visual-direction.js
           node --check tests/site-smoke.cjs
@@ -98,6 +100,10 @@ jobs:
           npx playwright install chromium
       - name: Validar Atlas, 42 temas e capturas comparativas
         run: node tests/atlas-browser.cjs
+      - name: Validar a Fase 2 do Atlas em cinco larguras
+        run: node tests/atlas-phase2-browser.cjs
+        env:
+          T20_ATLAS_SCREENSHOTS: tests/screenshots/atlas-phase2
       - name: Verificar onze tamanhos de tela
         run: node tests/responsive-browser.cjs
       - name: Anexar capturas para revisão

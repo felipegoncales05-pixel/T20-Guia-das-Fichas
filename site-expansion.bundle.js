@@ -3030,7 +3030,7 @@ function linkFor(c,tab="overview",key=activeVariant(c.id)){
 }
 function atlasPortrait(entry){
  const record=variantByKey(entry.id,entry.key||defaultForm(entry.id));
- const primary=entry.portrait?.url||record?.portrait?.url;
+ const primary=record?.portrait?.url||entry.portrait?.url;
  const sources=[primary,...(window.T20_MEDIA_BACKUPS?.[primary]||[])];
  const src=sources.find(isLocalArt)||sources.find(isRemoteImage)||primary||portraitBackup(record);
  if(!src)return "";
@@ -3621,34 +3621,45 @@ async function jojoPortrait(c){
  const image=safeImage(matched?.image?.large);
  return image?{url:image,credit:"JoJo's Bizarre Adventure · retrato de referência via AniList",source:"https://anilist.co/character/"+matched.id}:null;
 }
-function getCurrent(card){
- const id=card.dataset.open;
+function getCurrent(target){
+ const {mediaCharacter,mediaVariant,open}=target.dataset;
+ const id=mediaCharacter||open;
  const base=characters.find(c=>c.id===id);
  if(!base)return null;
- const key=Array.from(card.parentElement?.querySelectorAll("[data-card-switch]")||[])
+ if(mediaCharacter)return window.T20_DOSSIER_VARIANTS?.[id]?.find(entry=>entry[0]===mediaVariant)?.[2]||base;
+ const key=Array.from(target.parentElement?.querySelectorAll("[data-card-switch]")||[])
   .find(button=>button.dataset.cardSwitch===id&&button.getAttribute("aria-pressed")==="true")?.dataset.cardMode;
  return window.T20_FATE_VARIANTS?.[id]?.find(entry=>entry[0]===key)?.[2]||base;
 }
-function apply(c,art,original,card){
- if(!art||!c?.portrait||!original.startsWith("data:image/svg+xml"))return;
- posters[art.url]=original;
- c.portrait={...c.portrait,url:art.url,credit:art.credit,page:art.source};
- for(const m of c.media||[])if(m.image===original){m.image=art.url;m.credit=art.credit;m.source=art.source}
- for(const g of c.gear||[])if(g.image===original){g.image=art.url;g.credit=art.credit;g.source=art.source}
- // Atualiza só o card em questão; não pesquisa o catálogo completo para cada retrato.
- const targets=[...(card?.querySelectorAll?.(".photo img")||[])];
- // Detalhe individual pode ter sido aberto enquanto o retrato estava carregando.
- if(!root.querySelector("#roster"))targets.push(...root.querySelectorAll(".hero-portrait img,.media-photo img,.gear-thumb img"));
- for(const img of targets){
-  if(img.classList.contains("portrait-underlay")||img.getAttribute("src")!==original)continue;
-  img.dataset.posterFallback=original;
-  img.src=art.url;
- }
+function showPortrait(img,url,original){
+ if(!img.isConnected||img.classList.contains("portrait-underlay")||
+    img.dataset.recovered==="true"||img.getAttribute("src")!==original)return;
+ img.dataset.posterFallback=original;
+ img.src=url;
 }
-async function enrich(card){
- const c=getCurrent(card);
- if(!c||!String(c.portrait?.url||"").startsWith("data:image/svg+xml"))return;
- const original=c.portrait.url,key=c.id+"|"+normalize(c.name)+"|"+normalize(c._wave7?.fateClass||"");
+function apply(c,art,original,target){
+ if(c.portrait.url===original){
+  posters[art.url]=original;
+  c.portrait={...c.portrait,url:art.url,credit:art.credit,page:art.source};
+  for(const m of c.media||[])if(m.image===original){m.image=art.url;m.credit=art.credit;m.source=art.source}
+  for(const g of c.gear||[])if(g.image===original){g.image=art.url;g.credit=art.credit;g.source=art.source}
+ }else if(c.portrait.url!==art.url)return;
+ // Atualiza só o card em questão; não pesquisa o catálogo completo para cada retrato.
+ const images=target.dataset.mediaCharacter?[target]:[...target.querySelectorAll(".photo img")];
+ // Detalhe individual pode ter sido aberto enquanto o retrato estava carregando.
+ if(!root.querySelector("#roster"))images.push(...root.querySelectorAll(".hero-portrait img,.media-photo img,.gear-thumb img"));
+ for(const img of images)showPortrait(img,art.url,original);
+}
+async function enrich(target){
+ const c=getCurrent(target);
+ const current=c?.portrait?.url;
+ const original=target.dataset.mediaCharacter?target.getAttribute("src"):current;
+ if(!current||!original?.startsWith("data:image/svg+xml"))return;
+ if(current!==original){
+  if(posters[current]===original)showPortrait(target,current,original);
+  return;
+ }
+ const key=c.id+"|"+normalize(c.name)+"|"+normalize(c._wave7?.fateClass||"");
  if(!pending.has(key)){
   const hit=cache[key],fresh=hit&&Date.now()-hit.stored<30*24*60*60*1000&&safeImage(hit.url);
   pending.set(key,fresh?Promise.resolve(hit):
@@ -3656,26 +3667,45 @@ async function enrich(card){
     .then(art=>saveArt(key,art)).catch(()=>null));
  }
  const art=await pending.get(key);
- if(art&&c.portrait.url===original)apply(c,art,original,card);
+ if(art)apply(c,art,original,target);
 }
+const observed=new Set();
 const observer=typeof IntersectionObserver==="function"?new IntersectionObserver(entries=>{
- for(const entry of entries)if(entry.isIntersecting){observer.unobserve(entry.target);enrich(entry.target)}
-},{rootMargin:"120px"}):null;
-let watchedRoster=null;
-const rosterObserver=typeof MutationObserver==="function"?new MutationObserver(scan):null;
-function scan(){
- const roster=root.querySelector("#roster");
- if(roster!==watchedRoster){
-  rosterObserver?.disconnect();
-  watchedRoster=roster;
-  if(roster)rosterObserver?.observe(roster,{childList:true});
+ for(const entry of entries)if(entry.isIntersecting){
+  observer.unobserve(entry.target);
+  observed.delete(entry.target);
+  if(entry.target.isConnected)enrich(entry.target);
  }
- if(!roster)return;
- for(const card of roster.querySelectorAll(".roster-card[data-open]")){
-  const id=card.dataset.open;
-  if(!/^(fate-|jb-)/.test(id)||card.dataset.portraitLookup)continue;
-  card.dataset.portraitLookup="1";
-  if(observer)observer.observe(card);else enrich(card);
+},{rootMargin:"120px"}):null;
+let watchedRoster=null,watchedAtlasResults=null;
+const resultsObserver=typeof MutationObserver==="function"?new MutationObserver(scan):null;
+function watch(target){
+ if(target.dataset.portraitLookup)return;
+ target.dataset.portraitLookup="1";
+ if(observer){
+  observed.add(target);
+  observer.observe(target);
+ }else enrich(target);
+}
+function scan(){
+ for(const target of observed)if(!target.isConnected){
+  observer.unobserve(target);
+  observed.delete(target);
+ }
+ const roster=root.querySelector("#roster");
+ const atlasResults=root.querySelector("#atlasResults");
+ if(roster!==watchedRoster||atlasResults!==watchedAtlasResults){
+  resultsObserver?.disconnect();
+  watchedRoster=roster;
+  watchedAtlasResults=atlasResults;
+  if(roster)resultsObserver?.observe(roster,{childList:true});
+  if(atlasResults)resultsObserver?.observe(atlasResults,{childList:true});
+ }
+ for(const card of roster?.querySelectorAll(".roster-card[data-open]")||[]){
+  if(/^(fate-|jb-)/.test(card.dataset.open))watch(card);
+ }
+ for(const img of atlasResults?.querySelectorAll('img[data-media-character^="jb-"]')||[]){
+  if(!img.dataset.recovered&&img.getAttribute("src")?.startsWith("data:image/svg+xml"))watch(img);
  }
 }
 // Observa somente trocas de tela e reconstruções do catálogo;
