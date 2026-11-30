@@ -195,7 +195,7 @@ const miyabiPhoto=mediaSources.find(entry=>entry.id==="zzz-miyabi");
 assert.equal(miyabiPhoto?.asset,"assets/card-art/zzz-miyabi-icon.png");
 assert.match(miyabiPhoto?.source_page||"",/IconRoleCircle13\.png$/);
 assert.equal(miyabiPhoto?.license,undefined);
-for(const entry of mediaSources){const body=fs.readFileSync(entry.asset);assert.ok(body.length>2000,entry.id+" sem arte local");assert.equal(body.toString("ascii",0,4),"RIFF",entry.id+" WebP inválido");assert.ok(entry.source_page.startsWith("https://"),entry.id+" sem fonte da arte");}
+for(const entry of mediaSources){const body=fs.readFileSync(entry.asset);assert.ok(body.length>2000,entry.id+" sem arte local");assert.ok(entry.asset.endsWith(".png") ? body.subarray(0,8).equals(Buffer.from("89504e470d0a1a0a","hex")) : body.toString("ascii",0,4)==="RIFF",entry.id+" imagem local inválida");assert.ok(entry.source_page.startsWith("https://"),entry.id+" sem fonte da arte");}
 assert.equal(context.window.T20_ALTERNATES.diego.alternative.portrait.url,"./assets/card-art/diego-alternative.webp");
 for(const form of ["gt","daima","super"])assert.equal(context.window.T20_GOKU_VARIANTS[form].portrait.url,"./assets/card-art/goku-"+form+".webp");
 const characterArt=JSON.parse(fs.readFileSync("assets/character-art/sources.json","utf8"));
