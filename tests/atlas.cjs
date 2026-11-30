@@ -57,7 +57,16 @@ for(const group of groups){
 assert.equal(new Set(groups.map(group=>art.scene(themes.resolve(group.slug)))).size,42);
 const directoryGroups=groups.filter(group=>themes.resolve(group.slug).directory);
 assert.deepEqual(Array.from(directoryGroups,group=>[themes.resolve(group.slug).directory.style,group.count]),
-  [["chaldea",98],["jojo",65],["tracen",57],["astral",36],["night-city",7],["zzz",2],["signalis",1]]);
+  [["chaldea",98],["jojo",65],["tracen",57],["astral",36],["night-city",7],["genshin-menu",2],["zzz",2],["signalis",1]]);
+const genshin=items.filter(item=>item.universeSlug==="genshin-impact");
+const genshinAudit=JSON.parse(fs.readFileSync(path.join(root,"docs/atlas-genshin/media-audit.json"),"utf8"));
+const genshinKeys=genshin.flatMap(item=>(ctx.window.T20_DOSSIER_VARIANTS[item.id]||[["principal"]])
+  .map(([key])=>item.id+"--"+key)).sort();
+assert.deepEqual(Array.from(genshinKeys),genshinAudit.registros.map(row=>row.id+"--"+row.key).sort());
+assert.equal(genshinAudit.contagens.personagens,genshin.length);
+const genshinMedia=JSON.parse(fs.readFileSync(path.join(root,"assets/card-art/genshin-portrait-sources.json"),"utf8"));
+assert.ok(genshinMedia.every(source=>genshinKeys.includes(source.id+"--"+source.key)));
+assert.ok(index.indexOf("atlas-genshin.js")<index.indexOf("atlas.js"));
 const fate=items.filter(item=>item.universeSlug==="fate");
 const fateForms=fate.flatMap(item=>item.editions.map(edition=>[item.id,edition.key,edition.fateClass]));
 const mediaAudit=JSON.parse(fs.readFileSync(path.join(root,"docs/atlas-fate/media-audit.json"),"utf8")).registros;

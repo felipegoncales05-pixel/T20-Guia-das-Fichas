@@ -1,0 +1,201 @@
+{
+  "base": "d79eaebbe563997e51ec42675c1b25fb6c290321",
+  "contagens": {
+    "personagens": 2,
+    "formasAdicionais": 0,
+    "artesReaisCarregadasNoAtlas": 2,
+    "artesComPermissãoVerificada": 0,
+    "pôsteresEditoriaisPorFicha": 0,
+    "posiçõesComReserva": 0,
+    "manifestaçõesPendentes": 0,
+    "artesFornecidasPeloUsuario": 2,
+    "comReservaDisponível": 2,
+    "manifestaçõesComLicençaPendente": 2
+  },
+  "revisãoExterna": {
+    "páginasDeAutoresConferidas": 94,
+    "licençasDeclaradasEmPágina": 9,
+    "observação": "Renderizações de material oficial, previews comerciais com logotipo e ilustrações geradas por IA não forneceram uma arte apropriada com cadeia de permissão confirmada.",
+    "diretrizes": [
+      "https://www.hoyolab.com/article/142895",
+      "https://genshin.hoyoverse.com/en-us/company/terms",
+      "https://support.hoyoverse.com/hc/en-us/articles/51005649400729-What-are-the-guidelines-for-creating-and-selling-fan-made-content"
+    ]
+  },
+  "registros": [
+    {
+      "id": "cx-raiden-shogun",
+      "key": "principal",
+      "nome": "Raiden Shogun",
+      "manifestação": "Principal",
+      "elemento": "Electro",
+      "nação": "Inazuma",
+      "fonteDaFranquia": "https://genshin.hoyoverse.com/en/news/detail/104016",
+      "tiposNecessários": [
+        "avatar circular",
+        "arte central de corpo inteiro"
+      ],
+      "portrait": {
+        "url": "https://raw.githubusercontent.com/lambdv/genshin-scraper/refs/heads/main/genshindata/public/assets/characters/raiden-shogun/splash.png",
+        "fallback": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'500'%20height%3D'700'%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'%23112031'%2F%3E%3C%2Fsvg%3E",
+        "credit": "HoYoverse — splash da Raiden via espelho de assets",
+        "page": "https://genshin.hoyoverse.com/en/home"
+      },
+      "media": [
+        {
+          "name": "Raiden Shogun — retrato da franquia",
+          "image": "https://raw.githubusercontent.com/lambdv/genshin-scraper/refs/heads/main/genshindata/public/assets/characters/raiden-shogun/splash.png",
+          "source": "https://genshin.hoyoverse.com/en/home",
+          "credit": "HoYoverse — splash da Raiden via espelho de assets"
+        }
+      ],
+      "gearImages": [
+        {
+          "name": "Espada longa",
+          "image": "https://raw.githubusercontent.com/lambdv/genshin-scraper/refs/heads/main/genshindata/public/assets/characters/raiden-shogun/splash.png",
+          "source": "https://genshin.hoyoverse.com/en/home",
+          "credit": "HoYoverse — splash da Raiden via espelho de assets"
+        }
+      ],
+      "imagemCadastrada": {
+        "url": "https://raw.githubusercontent.com/lambdv/genshin-scraper/refs/heads/main/genshindata/public/assets/characters/raiden-shogun/splash.png",
+        "status": 200,
+        "contentType": "image/png",
+        "cors": "*",
+        "cache": "max-age=300",
+        "bytes": 2612071,
+        "formato": "PNG",
+        "transparência": true,
+        "dimensõesNaturais": [
+          1604,
+          1494
+        ],
+        "decodeChromium": true,
+        "enquadramento": "Splash de Raiden com efeitos de raio, corpo inteiro dentro de uma composição larga."
+      },
+      "titular": "HoYoverse / miHoYo",
+      "correspondência": "A mídia auditada corresponde ao personagem da ficha principal; nenhuma variante adicional no runtime.",
+      "permissão": {
+        "incorporar": false,
+        "copiar": false,
+        "evidência": null,
+        "estado": "não comprovada",
+        "diagnóstico": "Espelho de arquivo do jogo. Licença para incorporação ou publicação do arquivo oficial não comprovada."
+      },
+      "publicação": {
+        "avatar": "./assets/card-art/genshin/cx-raiden-shogun.webp",
+        "palco": "./assets/card-art/genshin/cx-raiden-shogun.webp",
+        "dossiê": "./assets/card-art/genshin/cx-raiden-shogun.webp",
+        "fallback": "pôster editorial da ficha em caso de falha",
+        "proveniência": "arquivo enviado pelo usuário",
+        "licença": "não verificada"
+      },
+      "outrasReferências": [],
+      "imagemLocal": {
+        "url": "./assets/card-art/genshin/cx-raiden-shogun.webp",
+        "dimensões": [
+          252,
+          396
+        ],
+        "sha256": "f068cdfbbea47aa5af14cd7a194ebfaddecad903309923fa6806e762732422be",
+        "transparência": true
+      }
+    },
+    {
+      "id": "cx-xiao",
+      "key": "principal",
+      "nome": "Xiao",
+      "manifestação": "Principal",
+      "elemento": "Anemo",
+      "nação": "Liyue",
+      "fonteDaFranquia": "https://genshin.hoyoverse.com/en/news/detail/8642",
+      "tiposNecessários": [
+        "avatar circular",
+        "arte central de corpo inteiro"
+      ],
+      "portrait": {
+        "url": "https://webstatic.hoyoverse.com/upload/uploadstatic/contentweb/20210211/2021021115524978539.jpg",
+        "fallback": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'500'%20height%3D'700'%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'%23112031'%2F%3E%3C%2Fsvg%3E",
+        "credit": "HoYoverse — arte promocional oficial de Xiao",
+        "page": "https://genshin.hoyoverse.com/id/news/detail/103849"
+      },
+      "media": [
+        {
+          "name": "Xiao — retrato da franquia",
+          "image": "https://webstatic.hoyoverse.com/upload/uploadstatic/contentweb/20210211/2021021115524978539.jpg",
+          "source": "https://genshin.hoyoverse.com/id/news/detail/103849",
+          "credit": "HoYoverse — arte promocional oficial de Xiao"
+        }
+      ],
+      "gearImages": [
+        {
+          "name": "Lança",
+          "image": "https://webstatic.hoyoverse.com/upload/uploadstatic/contentweb/20210211/2021021115524978539.jpg",
+          "source": "https://genshin.hoyoverse.com/id/news/detail/103849",
+          "credit": "HoYoverse — arte promocional oficial de Xiao"
+        }
+      ],
+      "imagemCadastrada": {
+        "url": "https://webstatic.hoyoverse.com/upload/uploadstatic/contentweb/20210211/2021021115524978539.jpg",
+        "status": 200,
+        "contentType": "image/jpeg",
+        "cors": null,
+        "cache": null,
+        "bytes": 2522924,
+        "formato": "JPEG",
+        "transparência": false,
+        "dimensõesNaturais": [
+          2250,
+          2250
+        ],
+        "decodeChromium": true,
+        "enquadramento": "Arte promocional quadrada com moldura, tipografia e pose de Xiao; não é um recorte transparente para o palco."
+      },
+      "titular": "HoYoverse / miHoYo",
+      "correspondência": "A mídia auditada corresponde ao personagem da ficha principal; nenhuma variante adicional no runtime.",
+      "permissão": {
+        "incorporar": false,
+        "copiar": false,
+        "evidência": null,
+        "estado": "não comprovada",
+        "diagnóstico": "Promoção oficial disponível por HTTPS sem autorização específica para republicar ou incorporar."
+      },
+      "publicação": {
+        "avatar": "./assets/card-art/genshin/cx-xiao.webp",
+        "palco": "./assets/card-art/genshin/cx-xiao.webp",
+        "dossiê": "./assets/card-art/genshin/cx-xiao.webp",
+        "fallback": "pôster editorial da ficha em caso de falha",
+        "proveniência": "arquivo enviado pelo usuário",
+        "licença": "não verificada"
+      },
+      "outrasReferências": [
+        {
+          "url": "https://raw.githubusercontent.com/lambdv/genshin-scraper/refs/heads/main/genshindata/public/assets/characters/xiao/splash.png",
+          "status": 200,
+          "contentType": "image/png",
+          "cors": "*",
+          "cache": "max-age=300",
+          "bytes": 1906367,
+          "formato": "PNG",
+          "transparência": true,
+          "dimensõesNaturais": [
+            1680,
+            1680
+          ],
+          "decodeChromium": true,
+          "enquadramento": "Splash recortável de Xiao com efeitos Anemo.",
+          "estado": "Espelho de arquivo do jogo, sem prova de autorização."
+        }
+      ],
+      "imagemLocal": {
+        "url": "./assets/card-art/genshin/cx-xiao.webp",
+        "dimensões": [
+          262,
+          380
+        ],
+        "sha256": "9ea45dfb8aff9b9bca411326d1bce247d4cd54469399f1c24613452dbf04fb76",
+        "transparência": true
+      }
+    }
+  ]
+}

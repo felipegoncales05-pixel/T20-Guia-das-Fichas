@@ -14,7 +14,7 @@ async function checkWidth(page,width,label){
 async function visitWorld(page,href){
  await page.evaluate(hash=>{location.hash=hash},href);
  const shell=page.locator('.atlas-shell[data-atlas-theme="'+href.split("/").at(-1)+'"]');
- await shell.locator(".atlas-world-hero h1").waitFor();
+ await shell.locator(href.endsWith("/genshin-impact")?".gs-char-name":".atlas-world-hero h1").waitFor();
  return shell;
 }
 async function reviewThemes(browser,width,height){
@@ -36,16 +36,18 @@ async function reviewThemes(browser,width,height){
  for(const cover of covers){
    const shell=await visitWorld(page,cover.href);
    assert.equal(await shell.getAttribute("data-atlas-layout"),cover.layout);
-   assert.ok(await shell.locator(".atlas-result").count());
+   assert.ok(await shell.locator(cover.id==="genshin-impact"?".gs-rosterbtn":".atlas-result").count());
    assert.equal(await page.locator("body[data-atlas-theme],body[data-world],body[data-family]").count(),0);
    if(cover.id==="zenless-zone-zero"){
     assert.ok(await shell.locator(".zzz-v2-visual-deck .zzz-v2-signal-disc:visible").count(),"Discos de New Eridu");
+   }else if(cover.id==="genshin-impact"){
+    assert.equal(await shell.locator(".gs-sigil svg path").count(),1);
    }else{
     assert.ok(await shell.locator(".atlas-world-visual svg path").count()>=2,"Ilustração "+cover.id);
    }
    assert.equal(await shell.getAttribute("data-atlas-composition"),await page.locator("#siteHeader").getAttribute("data-atlas-chrome"));
    assert.equal(await page.locator("html[data-atlas-motion]").count(),0,"Preferência de movimento reduzido");
-   compositions.add(await shell.locator(".atlas-world-hero").evaluate(hero=>getComputedStyle(hero).gridTemplateAreas));
+   compositions.add(await shell.locator(cover.id==="genshin-impact"?".gs-viewport":".atlas-world-hero").evaluate(hero=>getComputedStyle(hero).gridTemplateAreas));
    await checkWidth(page,width,cover.id);
    await capture(cover.id);
  }

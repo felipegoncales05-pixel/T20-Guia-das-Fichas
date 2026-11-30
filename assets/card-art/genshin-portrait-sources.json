@@ -1,0 +1,52 @@
+[
+  {
+    "id": "cx-raiden-shogun",
+    "key": "principal",
+    "stage": {
+      "url": "./assets/card-art/genshin/cx-raiden-shogun.webp",
+      "source": "https://github.com/felipegoncales05-pixel/T20-Guia-das-Fichas/blob/main/assets/card-art/genshin/cx-raiden-shogun.webp",
+      "credit": "Arquivo enviado pelo usuário · Personagem © HoYoverse",
+      "license": "Licença de redistribuição não verificada",
+      "permissionStatus": "provided-by-user",
+      "sha256": "f068cdfbbea47aa5af14cd7a194ebfaddecad903309923fa6806e762732422be",
+      "width": 252,
+      "height": 396
+    },
+    "avatar": {
+      "url": "./assets/card-art/genshin/cx-raiden-shogun.webp",
+      "source": "https://github.com/felipegoncales05-pixel/T20-Guia-das-Fichas/blob/main/assets/card-art/genshin/cx-raiden-shogun.webp",
+      "credit": "Arquivo enviado pelo usuário · Personagem © HoYoverse",
+      "license": "Licença de redistribuição não verificada",
+      "permissionStatus": "provided-by-user",
+      "sha256": "f068cdfbbea47aa5af14cd7a194ebfaddecad903309923fa6806e762732422be",
+      "width": 252,
+      "height": 396,
+      "position": "50% 20%"
+    }
+  },
+  {
+    "id": "cx-xiao",
+    "key": "principal",
+    "stage": {
+      "url": "./assets/card-art/genshin/cx-xiao.webp",
+      "source": "https://github.com/felipegoncales05-pixel/T20-Guia-das-Fichas/blob/main/assets/card-art/genshin/cx-xiao.webp",
+      "credit": "Arquivo enviado pelo usuário · Personagem © HoYoverse",
+      "license": "Licença de redistribuição não verificada",
+      "permissionStatus": "provided-by-user",
+      "sha256": "9ea45dfb8aff9b9bca411326d1bce247d4cd54469399f1c24613452dbf04fb76",
+      "width": 262,
+      "height": 380
+    },
+    "avatar": {
+      "url": "./assets/card-art/genshin/cx-xiao.webp",
+      "source": "https://github.com/felipegoncales05-pixel/T20-Guia-das-Fichas/blob/main/assets/card-art/genshin/cx-xiao.webp",
+      "credit": "Arquivo enviado pelo usuário · Personagem © HoYoverse",
+      "license": "Licença de redistribuição não verificada",
+      "permissionStatus": "provided-by-user",
+      "sha256": "9ea45dfb8aff9b9bca411326d1bce247d4cd54469399f1c24613452dbf04fb76",
+      "width": 262,
+      "height": 380,
+      "position": "50% 18%"
+    }
+  }
+]

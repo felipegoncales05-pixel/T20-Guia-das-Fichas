@@ -13,7 +13,7 @@ let visibleCount=PAGE_SIZE,matchingCards=[],loadObserver=null,searchTimer=null;
 const catalogModes={diego:"normal",goku:"z"};
 const e=(v)=>String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const url=(u)=>/^https:\/\//.test(String(u||""))?e(u):"#";
-const imageUrl=(u)=>String(u||"").startsWith("data:image/svg+xml;charset=utf-8,")||/^\.\/assets\/(?:portraits|art|art-optimized|card-art(?:\/fate)?|character-art|planned-art)\/[a-z0-9-]+\.(?:svg|webp|avif|png|jpg)$/.test(String(u||""))?e(u):url(u);
+const imageUrl=(u)=>String(u||"").startsWith("data:image/svg+xml;charset=utf-8,")||/^\.\/assets\/(?:portraits|art|art-optimized|card-art(?:\/(?:fate|genshin))?|character-art|planned-art)\/[a-z0-9-]+\.(?:svg|webp|avif|png|jpg)$/.test(String(u||""))?e(u):url(u);
 const icon=(v)=>e(v||"◈");
 const collator=new Intl.Collator("pt-BR",{sensitivity:"base",numeric:true});
 const universeOptions=[
@@ -110,7 +110,7 @@ function mediaNotice(src,recovered){
 }
 const mediaAlt=(notice,alt)=>notice?notice+" · "+alt:alt;
 function displayedMedia(c,src,alt){
- if(c.catalogCategory==="fate"&&src===c.portrait?.url)return portraitMedia(c,activeVariant(c.id),alt);
+ if((c.catalogCategory==="fate"||c.catalogCategory==="genshin")&&src===c.portrait?.url)return portraitMedia(c,activeVariant(c.id),alt);
  const shown=failedImageSources.has(src)?mediaBackup(c,activeVariant(c.id),src)||src:src;
  const recovered=shown!==src;
  const notice=mediaNotice(shown,recovered);
@@ -230,7 +230,7 @@ function getRoute(){
  const [id,version]=parts;
  if(id==="laboratorio")return{character:null,board:false,lab:true,seedId:version||"",tab:"overview"};
  if(id==="arquivo")return{character:null,board:true,tab:"review"};
- if(id==="atlas")return{atlas:true,atlasSlug:version||"",character:null,board:false,tab:"overview"};
+ if(id==="atlas")return{atlas:true,atlasSlug:version||"",atlasParts:parts.slice(2),character:null,board:false,tab:"overview"};
  const pending=plannedById(id);
  if(pending)return{character:null,planned:pending,board:false,tab:tabs.some(t=>t[0]===version)?version:"overview"};
  if(!data.characters.some(c=>c.id===id))return{character:null,board:false,tab:"overview"};
@@ -272,12 +272,19 @@ function fatePortraitCredit(id,key){
   (art.licenseUrl?' · <a href="'+url(art.licenseUrl)+'" target="_blank" rel="noopener noreferrer">'+e(art.license)+'</a>':"");
 }
 const canTry=(src,tried)=>src&&!failedImageSources.has(src)&&!tried?.has(src);
+const editorialPoster=c=>[c.portrait?.url,c.portrait?.fallback].find(isPoster);
 function portraitChoice(c,key,preferred,tried){
  const primary=c.portrait?.url;
  if(c.catalogCategory==="fate"){
   const art=fatePortraitArt(c.id,key);
   if(art&&canTry(art.url,tried))return {src:art.url,art};
   return {src:[primary,c.portrait?.fallback].find(src=>isPoster(src)&&canTry(src,tried))};
+ }
+ if(c.catalogCategory==="genshin"){
+  const art=window.T20_ATLAS_GENSHIN?.mediaFor(c.id,key)?.stage;
+  if(art&&canTry(art.url,tried))return {src:art.url,art};
+  const poster=editorialPoster(c);
+  return {src:canTry(poster,tried)?poster:undefined};
  }
  const service=window.T20_PORTRAIT_RECOVERY;
  const reference=service?.reference(c,key);
@@ -327,7 +334,12 @@ window.T20_CATALOG_VIEW={
  portrait:atlasPortrait,
  fatePortraitCredit,
  selectedVariant:activeVariant,
- dossierHref:(id,key)=>linkFor({id},"overview",key||"")
+ forms:variants,
+ statsAt:(c,level)=>({...statFor(c,level),
+  attributes:Object.fromEntries(c.attrs.map(a=>[a.key,a.value+attrDelta(c,level,a.key)]))}),
+ image,
+ editorialPoster,
+ dossierHref:(id,key,tab="overview")=>linkFor({id},tab,key||"")
 };
 function shell(title,number,content,comment){const c=getRoute().character,v=visualFor(c,activeVariant(c.id));return '<header class="section-head section-cover"><div><div class="kicker">O SISTEMA // DOSSIÊ ATIVO</div><h2>'+e(title)+'</h2><span class="section-context">'+e(v.series)+' / '+e(v.motif)+'</span></div><span class="number">'+e(number)+'</span></header>'+content+(comment?note(comment):"")}
 function sourceLink(entry,category){return '<a class="source-link" href="'+url(entry.url)+'" target="_blank" rel="noopener noreferrer"><span><b>'+e(entry.name)+'</b><small>'+e(category||entry.detail||"Referência externa")+'</small></span><i aria-hidden="true">↗</i></a>'}
@@ -431,11 +443,15 @@ function quickStats(c){
 }
 function mediaGallery(c){
  const key=activeVariant(c.id);
- const art=c.catalogCategory==="fate"?portraitChoice(c,key).art:null;
- const license=art?.licenseUrl?' · <a href="'+url(art.licenseUrl)+'" target="_blank" rel="noopener noreferrer">'+e(art.license)+'</a>':"";
+ const art=(c.catalogCategory==="fate"||c.catalogCategory==="genshin")?portraitChoice(c,key).art:null;
+ const license=art?.licenseUrl?' · <a href="'+url(art.licenseUrl)+'" target="_blank" rel="noopener noreferrer">'+e(art.license)+'</a>':
+  art?.permissionStatus==="provided-by-user"?' · <span>'+e(art.license)+'</span>':"";
  return '<div class="media-grid">'+c.media.map(m=>'<article class="media-card"><div class="media-photo">'+
   (m.image===c.portrait.url?portraitMedia(c,key,m.name):displayedMedia(c,m.image,m.name))+
-  '</div><div class="media-caption"><strong>'+e(m.name)+'</strong><small>'+e(m.credit)+'</small><a href="'+url(m.source)+'" target="_blank" rel="noopener noreferrer">VER ORIGEM DA IMAGEM ↗</a>'+(m.image===c.portrait.url?license:"")+'</div></article>').join("")+'</div>';
+  '</div><div class="media-caption"><strong>'+e(m.name)+'</strong><small>'+e(m.image===c.portrait.url&&art?.credit?art.credit:m.credit)+
+  '</small><a href="'+url(m.image===c.portrait.url&&art?.source?art.source:m.source)+'" target="_blank" rel="noopener noreferrer">'+
+  (m.image===c.portrait.url&&art?.permissionStatus==="provided-by-user"?"VER ARQUIVO ENVIADO ↗":"VER ORIGEM DA IMAGEM ↗")+
+  '</a>'+(m.image===c.portrait.url?license:"")+'</div></article>').join("")+'</div>';
 }
 function overview(c){const info=[["Raça",c.info.race],["Classe",c.info.className],["Origem",c.info.origin],["Divindade",c.info.devotion],["Função",c.info.role],["Companheiro",c.info.partner]];return shell("Identidade e história","01 / DOSSIÊ",'<div class="section-grid"><article class="panel prose"><div class="panel-title">REGISTRO DE PERSONAGEM</div><h3>'+e(c.name)+'</h3>'+c.history.map(p=>"<p>"+e(p)+"</p>").join("")+'<div class="panel-title" style="margin-top:23px">PROPOSTA DE ADAPTAÇÃO</div><p>'+e(c.summary)+'</p></article><aside class="panel"><div class="panel-title">IDENTIFICAÇÃO DE SISTEMA</div><div class="bio-grid">'+info.map(([k,v])=>'<div class="bio-item"><small>'+e(k.toUpperCase())+'</small><strong>'+e(v)+'</strong></div>').join("")+'</div></aside></div><div class="section-head"><div><div class="kicker">ARQUIVO FOTOGRÁFICO</div><h2>Referências visuais</h2></div></div>'+mediaGallery(c),c.notes.overview)}
 function radar(c){const cx=180,cy=165,maxR=112,keys=c.attrs.map(a=>({...a,value:a.value+attrDelta(c,selectedLevel,a.key)}));const pos=(i,r)=>{const theta=(-90+i*60)*Math.PI/180;return [cx+Math.cos(theta)*r,cy+Math.sin(theta)*r]};const pts=(r)=>keys.map((a,i)=>pos(i,r)).map(p=>p.map(n=>n.toFixed(1)).join(",")).join(" ");const grid=[1,2,3,4,5].map(n=>'<polygon class="radar-grid" points="'+pts(n*maxR/5)+'"/>').join("");const axes=keys.map((a,i)=>{const [x,y]=pos(i,maxR);return '<line class="radar-axis" x1="'+cx+'" y1="'+cy+'" x2="'+x+'" y2="'+y+'"/>'}).join("");const dataPoints=keys.map((a,i)=>pos(i,Math.min(5,Math.max(0,a.value))*maxR/5));const poly=dataPoints.map(p=>p.map(n=>n.toFixed(1)).join(",")).join(" ");const dots=dataPoints.map(p=>'<circle class="radar-node" cx="'+p[0]+'" cy="'+p[1]+'" r="4"/>').join("");const labels=keys.map((a,i)=>{const [x,y]=pos(i,141);return '<text class="radar-label" x="'+x+'" y="'+(y-4)+'" text-anchor="middle">'+e(a.key)+'</text><text class="radar-value" x="'+x+'" y="'+(y+13)+'" text-anchor="middle">+'+a.value+'</text>'}).join("");return '<svg class="radar-svg" viewBox="0 0 360 335" role="img" aria-label="Radar de atributos CON, CAR, SAB, INT, FOR e DEX"><g>'+grid+axes+'<polygon class="radar-data" points="'+poly+'"/>'+dots+labels+'</g></svg>'}
@@ -658,13 +674,17 @@ function render(){
  const key=route.atlas?"atlas/"+route.atlasSlug:route.lab?"lab/"+route.seedId:route.board?"board":
    selected?selected.id+"/"+activeVariant(selected.id)+"/"+route.tab:"library";
  const previous=lastRoute;
+ if(route.atlasSlug==="genshin-impact"&&key===previous){
+  window.T20_ATLAS.render(root,route.atlasSlug,route.atlasParts);
+  return;
+ }
  const commit=()=>{
   if(key===lastRoute)return;
   if(!route.planned)document.body.removeAttribute("data-pending");
   if(!route.lab)document.body.removeAttribute("data-lab");
   if(!route.atlas&&previous.startsWith("atlas/"))window.T20_ATLAS.leave();
   if(route.lab){window.T20_LAB?.render(root,route.seedId);lastRoute=key}
-  else if(route.atlas){window.T20_ATLAS.render(root,route.atlasSlug);lastRoute=key}
+  else if(route.atlas){window.T20_ATLAS.render(root,route.atlasSlug,route.atlasParts);lastRoute=key}
   else if(route.board)reviewBoard();
   else if(route.planned)plannedDetail(route.planned,route.tab);
   else if(route.character)detail(route.character,route.tab);
