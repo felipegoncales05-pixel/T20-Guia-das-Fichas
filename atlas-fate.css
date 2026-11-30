@@ -246,6 +246,27 @@
   z-index:2;
   pointer-events:none;
 }
+.fate-archive-root .fate-portrait-stage img.fate-dossier-poster {
+  opacity:1;
+  z-index:2;
+  object-fit:contain;
+  object-position:center;
+}
+.fate-archive-root .fate-portrait-stage img.fate-dossier-poster~.fate-reserve {visibility:hidden}
+.fate-archive-root .fate-dossier-poster-label {
+  position:absolute;
+  z-index:3;
+  bottom:0;
+  left:0;
+  right:0;
+  padding:7px 5px;
+  color:#f3dcaa;
+  background:linear-gradient(transparent,#071324f2 38%);
+  font:600 .59rem/1.35 var(--mono);
+  letter-spacing:.08em;
+  text-align:center;
+  pointer-events:none;
+}
 .fate-archive-root .fate-portrait-stage img[data-fate-portrait=ready] {opacity:1}
 .fate-archive-root .fate-portrait-stage img[data-fate-portrait=ready]~.fate-reserve {visibility:hidden}
 .fate-archive-root .fate-art-credit {
