@@ -60,7 +60,7 @@ function createIndex(characters){
         return {key,variantLabel,name:form.name,theme:themes.forWork(universeSlug,norm(form.universe),key),
           work:form.universe,portrait:form.portrait,label:form.label,faction:editionFaction,...info,...identity,
           search:searchText(form,universe,info,c.name,variantLabel,key,form._mega?.identity,editionFaction?.label,
-            identity?.fateClass,identity?.fateIdentity)};
+            identity?.fateClass,identity?.fateAlias,identity?.fateIdentity)};
       });
     }
     const metadata=dossierMetadata(c);

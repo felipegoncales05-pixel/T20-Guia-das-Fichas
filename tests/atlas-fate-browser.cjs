@@ -157,6 +157,10 @@ async function verifyViewport(browser, width) {
   const gilgamesh = card(page, "gilgamesh");
   await variant(gilgamesh, "caster").click();
   await verifyForm(gilgamesh, "gilgamesh", "caster", "Caster de Uruk");
+  await search(page, "kid gilgamesh");
+  await verifyForm(gilgamesh, "gilgamesh", "kid", "Archer");
+  await search(page, "maou nobunaga");
+  await verifyForm(card(page, "nobunaga"), "nobunaga", "avenger", "Avenger");
   await search(page, "jeanne");
   const jeanne = card(page, "jeanne");
   await variant(jeanne, "alter").click();

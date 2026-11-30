@@ -18,12 +18,14 @@ function profile(form,id,key){
     specs=new Map((specsSource||[]).map(spec=>[spec.parentId+"--"+spec.key,spec]));
   }
   const spec=specs.get(id+"--"+key);
-  const fateClass=spec?.servantClass||form._wave7?.fateClass||"";
-  const classMatches=classes.filter(([name])=>new RegExp("\\b"+norm(name)+"\\b").test(norm(fateClass))).map(([name])=>name);
+  const registeredClass=spec?.servantClass||form._wave7?.fateClass||"";
+  const classMatches=classes.filter(([name])=>new RegExp("\\b"+norm(name)+"\\b").test(norm(registeredClass))).map(([name])=>name);
   const classesForForm=classMatches.length?classMatches:
     classes.find(([name])=>norm(name)===key)?.slice(0,1)||
     (icons.has(form._wave7?.fateClass)?[form._wave7.fateClass]:[]);
-  return {fateClass,fateClasses:classesForForm,fateIdentity:spec?.identity||form.label?.split(" // ").at(-1)};
+  const fateClass=classMatches.length?registeredClass:classesForForm[0]||registeredClass;
+  return {fateClass,fateClasses:classesForForm,fateAlias:fateClass===registeredClass?"":registeredClass,
+    fateIdentity:spec?.identity||form.label?.split(" // ").at(-1)};
 }
 function classIndex(counts,total,selected){
   return '<section class="fate-class-index" aria-labelledby="fateClassTitle">'+
