@@ -54,13 +54,22 @@ function controls(layout,viewControls){
 function medallion(item){
   return '<span class="fate-seal" aria-hidden="true">'+(icons.get(item.fateClasses?.[0])||"✦")+'</span>';
 }
+function dossierPoster(item){
+  const poster=item.portrait?.fallback;
+  if(typeof poster!=="string"||!poster.startsWith("data:image/svg+xml;charset=utf-8,"))return "";
+  return '<img class="fate-dossier-poster" src="'+escape(poster)+'"'+
+    ' alt="Pôster editorial do dossiê de '+escape(item.name)+' · '+escape(item.variantLabel||item.fateClass)+
+    ' (arte simbólica, não é retrato do Servo)" width="600" height="840" loading="lazy" decoding="async">';
+}
 function media(item,portrait){
-  const initials=item.name.split(/[\s—]+/).slice(0,2).map(word=>Array.from(word)[0]).join("");
+  const initials=item.name.split(/[\\s—]+/).slice(0,2).map(word=>Array.from(word)[0]).join("");
   const credit=portrait&&window.T20_CATALOG_VIEW?.fatePortraitCredit?.(item.id,item.key);
-  return '<figure class="fate-portrait"><div class="fate-portrait-stage">'+portrait+
+  const poster=portrait?"":dossierPoster(item);
+  return '<figure class="fate-portrait"><div class="fate-portrait-stage">'+portrait+poster+
     '<div class="fate-reserve" role="img" aria-label="Retrato pendente de '+escape(item.name)+' · '+escape(item.fateClass)+
-    '"><span aria-hidden="true">'+escape(initials)+'</span><small aria-hidden="true">Retrato pendente</small></div></div>'+
-    '<figcaption>'+escape(item.fateClass||"Classe Fate não cadastrada")+'</figcaption>'+
+    '"><span aria-hidden="true">'+escape(initials)+'</span><small aria-hidden="true">Retrato pendente</small></div>'+
+    (poster?'<span class="fate-dossier-poster-label" aria-hidden="true">PÔSTER EDITORIAL DO DOSSIÊ</span>':"")+
+    '</div><figcaption>'+escape(item.fateClass||"Classe Fate não cadastrada")+'</figcaption>'+
     (credit?'<span class="fate-art-credit">'+credit+'</span>':"")+'</figure>';
 }
 function details(item,compare=false){
