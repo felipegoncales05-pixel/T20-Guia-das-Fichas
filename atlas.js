@@ -6,12 +6,14 @@ const DIRECTORY_PAGE_SIZE=12;
 const JOJO="jojo-s-bizarre-adventure";
 const ZZZ="zenless-zone-zero";
 const FATE="fate";
+const GENSHIN="genshin-impact";
 const manhwaWorks=new Set(["the-greatest-estate-developer","swordmaster-s-youngest-son"]);
 const highlights=["jojo-s-bizarre-adventure","cyberpunk","fate","honkai-star-rail","cavaleiros-do-zodiaco","uma-musume"];
 const themes=window.T20_ATLAS_THEMES;
 const art=window.T20_ATLAS_ART;
 const zzz=window.T20_ATLAS_ZZZ;
 const fate=window.T20_ATLAS_FATE;
+const genshin=window.T20_ATLAS_GENSHIN;
 const state={continuity:"",search:"",universe:"",classType:"",race:"",sort:"name",page:1,compare:[],faction:"",zzzLayout:"v2",fateClass:"",fateWork:"",fateLayout:"saint"};
 const directoryViews=new Map();
 const selectedEditions=new Map();
@@ -114,7 +116,8 @@ function dossierLink(character,variant){
   const universeSlug=slug(universe);
   const theme=themes.forWork(universeSlug,norm(character.universe),variant);
   if(universeSlug===FATE&&variant)selectedEditions.set(character.id,variant);
-  return '<a class="atlas-dossier-link"'+themeAttrs(theme)+' href="#/atlas/'+encodeURIComponent(universeSlug)+
+  const href=universeSlug===GENSHIN&&genshin?genshin.dossierReturn(character.id,variant):"#/atlas/"+encodeURIComponent(universeSlug);
+  return '<a class="atlas-dossier-link"'+themeAttrs(theme)+' href="'+esc(href)+
     '"><span aria-hidden="true">◇</span><span>Atlas · '+esc(universe)+'</span><span aria-hidden="true">↗</span></a>';
 }
 function option(value,label,selected){
@@ -436,7 +439,7 @@ function setTracenView(view){
   }
   renderTraining();
 }
-function render(root,requestedSlug){
+function render(root,requestedSlug,routeParts=[]){
   const items=getIndex(),groups=groupIndex(items);
   const nextSlug=requestedSlug==="j-pop-cantora-japonesa"?"ado":String(requestedSlug||"");
   if(state.universe!==nextSlug){
@@ -467,6 +470,12 @@ function render(root,requestedSlug){
   const selected=groups.find(g=>g.slug===state.universe);
   const theme=selected?themes.resolve(selected.slug):null;
   const directory=theme?.directory;
+  if(directory?.style==="genshin-menu"&&genshin){
+    applyChrome(theme,true);
+    genshin.render(root,items.filter(item=>item.universeSlug===GENSHIN),routeParts,themeAttrs(theme));
+    return;
+  }
+  genshin?.leave();
   const isZzz=directory?.style==="zzz"&&zzz;
   const isFate=directory?.style==="chaldea"&&fate;
   const view=directoryViews.get(state.universe)||"gallery";
@@ -669,5 +678,5 @@ document.addEventListener("click",event=>{
     updateResults();
   }
 });
-window.T20_ATLAS={render,createIndex,groupFor,groupIndex,dossierLink,leave:()=>applyChrome(null,false)};
+window.T20_ATLAS={render,createIndex,groupFor,groupIndex,dossierLink,leave:()=>{genshin?.leave();applyChrome(null,false)}};
 })();

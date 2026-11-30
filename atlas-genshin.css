@@ -1,0 +1,406 @@
+/* Composição do protótipo V1, com classes exclusivas da rota Genshin. */
+@font-face {
+  font-family:"Atlas Genshin Sans";
+  src:url("./assets/fonts/genshin-noto-sans.woff2") format("woff2");
+  font-weight:400 700; font-display:swap;
+}
+@font-face {
+  font-family:"Atlas Genshin Serif";
+  src:url("./assets/fonts/genshin-noto-serif.woff2") format("woff2");
+  font-weight:400 700; font-display:swap;
+}
+.gs-scene {
+  color-scheme:dark; --ivory:#f5f0e4; --muted:#d4d4d6;
+  --gold:#e8d3a1; --soft:#faf7ef; --shadow:rgba(0,0,0,.25);
+  --aqua:#83c7e8; --panel-veil:#10203843;
+}
+.gs-scene {
+  --base1:#143c68; --base2:#275d91; --base3:#55a3c8;
+  --glow:rgba(147,219,250,.42); --twinkle:rgba(219,244,255,.85); min-height:100vh;
+  min-height:100dvh; color:var(--ivory); position:relative;
+  overflow:hidden; background:radial-gradient(ellipse 49% 73% at 50% 56%,var(--glow) 0%,transparent 78%),linear-gradient(115deg,var(--base1),var(--base2) 56%,var(--base3)); transition:background .4s ease;
+}
+.gs-scene[data-element="Electro"] { --base1:#32284e; --base2:#5f4581; --base3:#9075b5; --glow:rgba(202,155,248,.34); --twinkle:#ead5fc }
+.gs-scene[data-element="Dendro"] { --base1:#193d38; --base2:#356d64; --base3:#6b9d81; --glow:rgba(148,229,172,.34); --twinkle:#e2f7d2 }
+.gs-scene[data-element="Anemo"] { --base1:#1c4b55; --base2:#388a91; --base3:#75b8b8; --glow:rgba(121,238,213,.35); --twinkle:#d5fdf6; --panel-veil:#08192585 }
+.gs-scene:before {
+  content:""; position:absolute; inset:0;
+  background-image:radial-gradient(1px 1px at 7% 21%,var(--twinkle) 98%,transparent),radial-gradient(2px 2px at 22% 38%,var(--twinkle) 98%,transparent),radial-gradient(1px 1px at 37% 13%,var(--twinkle) 98%,transparent),radial-gradient(1px 1px at 46% 55%,var(--twinkle) 98%,transparent),radial-gradient(2px 2px at 62% 21%,var(--twinkle) 98%,transparent),radial-gradient(1px 1px at 73% 42%,var(--twinkle) 98%,transparent),radial-gradient(1px 1px at 88% 17%,var(--twinkle) 98%,transparent),radial-gradient(2px 2px at 92% 66%,var(--twinkle) 98%,transparent),radial-gradient(1px 1px at 16% 74%,var(--twinkle) 98%,transparent),radial-gradient(1px 1px at 68% 84%,var(--twinkle) 98%,transparent); background-size:calc(100% / 2) calc(100% / 2); opacity:.7;
+  pointer-events:none;
+}
+.gs-scene:after {
+  content:""; position:absolute; left:33%;
+  top:-18%; width:36%; height:130%;
+  background:linear-gradient(90deg,transparent,rgba(245,250,255,.085) 48%,transparent); clip-path:polygon(40% 0,60% 0,100% 100%,0 100%); pointer-events:none;
+  mix-blend-mode:screen;
+}
+.gs-scene .gs-glyph { display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; flex:none }
+.gs-scene .gs-glyph svg {
+  width:100%; height:100%; stroke:currentColor;
+  fill:none; stroke-width:1.7; stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.gs-scene .gs-top {
+  position:relative; z-index:7; height:116px;
+  display:flex; align-items:flex-start; padding:20px 32px;
+  gap:28px;
+}
+.gs-scene .gs-brand { display:flex; align-items:center; gap:12px; min-width:210px }
+.gs-scene .gs-back { background:transparent; color:var(--ivory); border:0; padding:8px; font-size:24px; opacity:.8 }
+.gs-scene .gs-brandlabel { font-size:11px; letter-spacing:.19em; line-height:1.7; text-transform:uppercase; color:#f0e5d0 }
+.gs-scene .gs-brandlabel strong { font:500 18px 'Atlas Genshin Serif',serif; text-transform:none; display:block; letter-spacing:.015em }
+.gs-scene .gs-roster {
+  display:flex; align-items:flex-start; gap:12px;
+  overflow-x:auto; max-width:calc(100% - 342px); padding:0 0 14px;
+  scrollbar-width:thin; scrollbar-color:#ffffff56 transparent;
+}
+.gs-scene .gs-rosterbtn {
+  position:relative; display:flex; flex-direction:column;
+  align-items:center; flex:none; width:73px;
+  gap:7px; background:none; border:0;
+  color:var(--ivory); padding:0;
+}
+.gs-scene .gs-avatar {
+  display:flex; align-items:center; justify-content:center;
+  width:60px; height:60px; border-radius:50%;
+  overflow:hidden; background:linear-gradient(140deg,#ddd8bf88,#272b4a99); border:2px solid #e5e5dba8;
+  box-shadow:0 4px 9px #0b18354f;
+}
+.gs-scene .gs-avatar img { width:100%; height:100%; object-fit:cover; object-position:center 28%; transform:scale(1.9) }
+.gs-scene .gs-avatar .gs-fallback { display:none; font:700 21px 'Atlas Genshin Serif',serif }
+.gs-scene .gs-rosterbtn[aria-pressed="true"] .gs-avatar { border:3px solid #fff4cc; box-shadow:0 0 0 3px #a5d9ffe0,0 0 19px #fff3a16b }
+.gs-scene .gs-rosterbtn[aria-pressed="true"]:after {
+  content:""; position:absolute; bottom:-6px;
+  width:64px; height:3px; background:var(--gold);
+  border-radius:2px; box-shadow:0 0 8px white;
+}
+.gs-scene .gs-avatar-name { font-size:10px; white-space:nowrap; text-shadow:0 2px 4px #0006; opacity:.88 }
+.gs-scene .gs-top-actions { margin-left:auto; display:flex; gap:12px; align-items:center }
+.gs-scene .gs-round-icon {
+  background:#0b213c36; border:1px solid #eee7d260; color:var(--ivory);
+  border-radius:50%; width:40px; height:40px;
+  display:grid; place-items:center;
+}
+.gs-scene .gs-round-icon:hover { background:#fff3 }
+.gs-scene .gs-round-icon.gs-close { background:#f5f0e4; color:#4b4c4b; border:0; font:700 24px 'Atlas Genshin Sans',sans-serif }
+.gs-scene .gs-viewport {
+  display:grid; grid-template-columns:minmax(150px,24%) minmax(310px,43%) minmax(310px,33%); position:relative;
+  z-index:2; min-height:calc(100dvh - 116px); width:100%;
+  max-width:1900px; margin:auto;
+}
+.gs-scene .gs-tabs {
+  padding:80px 0 28px 32px; display:flex; flex-direction:column;
+  align-items:flex-start; gap:7px; position:relative;
+  z-index:4;
+}
+.gs-scene .gs-tab {
+  width:220px; min-height:47px; display:flex;
+  align-items:center; gap:14px; border:0;
+  background:transparent; color:#efeae3c7; font:500 18px 'Atlas Genshin Serif',serif;
+  text-align:left; padding:7px 16px; position:relative;
+  transition:color .17s;
+}
+.gs-scene .gs-tab:hover { color:#fff }
+.gs-scene .gs-tab[aria-selected="true"] {
+  color:#5c5446; background:var(--soft); box-shadow:0 2px 12px #112a3142;
+  border-radius:2px; font-weight:700;
+}
+.gs-scene .gs-tab[aria-selected="true"]:before { content:""; position:absolute; left:-10px; width:5px; height:28px; background:#f3d7a1; border-radius:3px }
+.gs-scene .gs-tab .gs-glyph { opacity:.85 }
+.gs-scene .gs-tab:focus-visible { outline-offset:1px }
+.gs-scene .gs-stage {
+  position:relative; min-height:610px; display:flex;
+  align-items:end; justify-content:center; pointer-events:none;
+}
+.gs-scene .gs-stage:before {
+  content:""; position:absolute; inset:13% 4% 0;
+  background:radial-gradient(ellipse 44% 58% at 50% 49%,#f9feff20 0%,transparent 76%); pointer-events:none;
+}
+.gs-scene .gs-stage:after {
+  content:""; position:absolute; bottom:7%;
+  left:13%; width:74%; height:6%;
+  border-radius:50%; background:radial-gradient(ellipse at center,#f1ffff50,transparent 73%); pointer-events:none;
+}
+.gs-scene .gs-sigil {
+  position:absolute; inset:0; display:flex;
+  align-items:center; justify-content:center; opacity:.13;
+  pointer-events:none;
+}
+.gs-scene .gs-sigil svg { width:min(72%,470px); height:auto; stroke:#e9fcff; fill:none; stroke-width:1.1 }
+.gs-scene .gs-character-art {
+  position:absolute; z-index:2; bottom:0;
+  height:min(79vh,810px); height:min(79dvh,810px); max-width:125%;
+  width:auto; object-fit:contain; object-position:bottom center;
+  filter:drop-shadow(0 18px 18px #041e3b50); transition:opacity .18s ease; pointer-events:none;
+}
+.gs-scene .gs-character-fallback {
+  display:none; position:absolute; bottom:31%;
+  font:700 clamp(44px,5vw,94px) 'Atlas Genshin Serif',serif; opacity:.26; text-align:center;
+  white-space:normal; width:90%;
+}
+.gs-scene .gs-stage-label {
+  position:absolute; z-index:4; bottom:20px;
+  left:0; right:0; text-align:center;
+  color:#f6f5f1c0; font-size:11px; letter-spacing:.17em;
+  text-shadow:0 1px 9px #0c203b; pointer-events:none;
+}
+.gs-scene .gs-side { padding:48px clamp(24px,4.2vw,86px) 52px 10px; position:relative; z-index:4 }
+.gs-scene .gs-side-inner { max-width:480px; margin-left:auto; min-height:490px }
+.gs-scene .gs-char-name {
+  margin:0 0 9px; font:600 clamp(30px,2.5vw,44px) 'Atlas Genshin Serif',serif; line-height:1.22;
+  text-shadow:0 2px 10px #09274640;
+}
+.gs-scene .gs-stars { font-size:18px; color:#f9e3a7; letter-spacing:3px; line-height:1.2 }
+.gs-scene .gs-rankline {
+  display:flex; justify-content:space-between; align-items:center;
+  margin:10px 0 8px; gap:10px; font-size:15px;
+}
+.gs-scene .gs-rankline strong { font-weight:600 }
+.gs-scene .gs-rankline small { opacity:.72; font-size:13px }
+.gs-scene .gs-progress { height:4px; background:#fff5; border-radius:2px; margin:8px 0 17px; overflow:hidden }
+.gs-scene .gs-progress span { display:block; width:62%; height:100%; background:#c9e9f6 }
+.gs-scene .gs-section-title { font:500 19px 'Atlas Genshin Serif',serif; margin:0 0 16px }
+.gs-scene .gs-subheading { font-size:12px; text-transform:uppercase; letter-spacing:.09em; opacity:.78; margin:18px 0 10px }
+.gs-scene .gs-stat-row {
+  min-height:37px; border-bottom:1px solid #ffffff2b; display:flex;
+  justify-content:space-between; align-items:center; gap:10px;
+  font-size:15px;
+}
+.gs-scene .gs-stat-row span:last-child { font-weight:600; white-space:nowrap }
+.gs-scene .gs-stat-row small { font-size:12px; opacity:.68 }
+.gs-scene .gs-info-desc { font:400 13.5px/1.75 'Atlas Genshin Sans',sans-serif; opacity:.9; margin:17px 0; max-width:42ch }
+.gs-scene .gs-info-note {
+  margin:13px 0 22px; padding:8px 11px; border-left:2px solid #f1e4c4a6;
+  background:#14203e17; font-size:12px; line-height:1.55;
+  color:#f1e7d8;
+}
+.gs-scene .gs-cta {
+  width:100%; display:flex; justify-content:center;
+  align-items:center; gap:12px; padding:12px 18px;
+  border:0; border-radius:26px; background:#f4f1e9;
+  color:#645b4d; font:600 15px 'Atlas Genshin Serif',serif; box-shadow:0 4px 14px #0002;
+  transition:filter .15s;
+}
+.gs-scene .gs-cta:hover { filter:brightness(1.08) }
+.gs-scene .gs-cta.gs-secondary { background:#f5f0e52b; color:white; border:1px solid #fff6; margin-top:10px; box-shadow:none }
+.gs-scene .gs-tag {
+  padding:3px 9px; background:#ffffff19; border:1px solid #fff4;
+  border-radius:12px; font-size:11px; white-space:nowrap;
+}
+.gs-scene .gs-pills { display:flex; gap:7px; flex-wrap:wrap; margin:10px 0 16px }
+.gs-scene .gs-row-control { display:flex; gap:8px; align-items:center }
+.gs-scene .gs-detail-btn {
+  display:block; margin:16px 0 6px; width:100%;
+  height:30px; background:#ffffff23; color:#fff;
+  border:0; border-radius:15px;
+}
+.gs-scene .gs-helper { opacity:.74; font-size:11px; line-height:1.6 }
+.gs-scene .gs-constellation { height:185px; position:relative; margin:14px auto 8px; max-width:260px }
+.gs-scene .gs-constellation svg { width:100%; height:100%; filter:drop-shadow(0 0 4px #fff7) }
+.gs-scene .gs-constellations-list { display:grid; gap:7px }
+.gs-scene .gs-const-row {
+  display:flex; align-items:center; gap:11px;
+  padding:5px 8px; background:#ffffff12; border:1px solid #fff2;
+  font-size:13px;
+}
+.gs-scene .gs-const-dot {
+  display:grid; place-items:center; border-radius:50%;
+  width:27px; height:27px; background:#0d315e88;
+  border:1px solid #b4daffb8; font-size:11px;
+}
+.gs-scene .gs-gear-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:9px; margin:16px 0 }
+.gs-scene .gs-gear-slot {
+  aspect-ratio:1; border-radius:50%; border:1.5px solid #efdec1aa;
+  background:radial-gradient(circle,#f6dbb54f,#182b4e55); display:grid; place-items:center;
+  font:600 15px 'Atlas Genshin Serif',serif;
+}
+.gs-scene .gs-talentlist { display:grid; gap:10px; margin:14px 0 }
+.gs-scene .gs-talent {
+  padding:12px 13px; display:flex; align-items:center;
+  gap:13px; background:#ffffff1a; border-radius:3px;
+  border-left:2px solid #e7d7b8;
+}
+.gs-scene .gs-talent-symbol {
+  width:39px; height:39px; border:1px solid #fff5;
+  border-radius:50%; display:grid; place-items:center;
+  font-size:20px; background:#fff2;
+}
+.gs-scene .gs-talent strong { font-weight:600; font-size:13px; display:block }
+.gs-scene .gs-talent small { font-size:11px; opacity:.75 }
+.gs-scene .gs-bottom-mark {
+  position:absolute; left:30px; bottom:24px;
+  z-index:5; font-size:11px; color:#f5f0e3a3;
+  letter-spacing:.11em;
+}
+.gs-scene .gs-bottom-mark strong { font-family:'Atlas Genshin Serif',serif; letter-spacing:0; font-size:14px }
+.gs-scene .gs-footer-right { position:absolute; right:32px; bottom:23px; z-index:5; color:#f5f0e3a4; font-size:11px }
+.gs-scene .gs-dialog {
+  width:min(500px,94vw); border:1px solid #fff8; border-radius:5px;
+  padding:26px; background:linear-gradient(145deg,#2d4d6f,#12314f); color:white;
+  box-shadow:0 30px 80px #0009;
+}
+.gs-scene .gs-dialog h2 { font:600 24px 'Atlas Genshin Serif',serif; margin:0 0 8px }
+.gs-scene .gs-dialog p { font-size:14px; line-height:1.65 }
+.gs-scene .gs-dialog input {
+  background:#fff; color:#283343; padding:13px;
+  border:1px solid #cad5d9; border-radius:4px; width:100%;
+  margin-bottom:16px;
+}
+.gs-scene .gs-results { max-height:250px; overflow:auto }
+.gs-scene .gs-result {
+  width:100%; text-align:left; background:#fff2;
+  border:1px solid #fff2; padding:12px; color:white;
+  margin:4px 0;
+}
+.gs-scene .gs-result:hover { background:#fff3 }
+.gs-scene .gs-dialog-close {
+  margin-top:14px; width:100%; border:1px solid #fff8;
+  background:#fff; color:#3f4850; padding:10px;
+  border-radius:24px;
+}
+@media(min-width:1500px) {
+  .gs-scene .gs-top { padding:22px 56px }
+  .gs-scene .gs-tabs { padding-left:60px }
+  .gs-scene .gs-tab { width:236px }
+  .gs-scene .gs-side { padding-top:70px }
+}
+@media(max-width:1100px) {
+  .gs-scene .gs-top { height:99px; padding:14px 22px; gap:12px }
+  .gs-scene .gs-brand { min-width:164px }
+  .gs-scene .gs-brandlabel strong { font-size:15px }
+  .gs-scene .gs-roster { max-width:calc(100% - 260px) }
+  .gs-scene .gs-viewport { grid-template-columns:170px minmax(210px,1fr) minmax(270px,36%); min-height:calc(100dvh - 99px) }
+  .gs-scene .gs-tabs { padding:55px 0 0 14px }
+  .gs-scene .gs-tab { width:160px; gap:8px; font-size:15px; padding-left:11px }
+  .gs-scene .gs-side { padding:30px 20px 48px 3px }
+  .gs-scene .gs-character-art { height:min(72vh,680px) }
+  .gs-scene .gs-stage { min-height:565px }
+}
+@media(max-width:770px) {
+  .gs-scene { overflow-x:hidden }
+  .gs-scene .gs-top {
+    height:auto; min-height:138px; display:grid;
+    grid-template-columns:1fr auto; gap:8px 12px; padding:14px 15px 4px;
+  }
+  .gs-scene .gs-brand { min-width:0 }
+  .gs-scene .gs-brandlabel { font-size:9px }
+  .gs-scene .gs-brandlabel strong { font-size:15px }
+  .gs-scene .gs-roster { grid-column:1/-1; grid-row:2; max-width:none; width:100%; gap:10px; padding-bottom:11px }
+  .gs-scene .gs-rosterbtn { width:55px; gap:3px }
+  .gs-scene .gs-avatar { width:46px; height:46px }
+  .gs-scene .gs-avatar-name { font-size:9px }
+  .gs-scene .gs-top-actions { grid-row:1; grid-column:2 }
+  .gs-scene .gs-round-icon { width:34px; height:34px }
+  .gs-scene .gs-viewport { grid-template-columns:1fr; min-height:auto }
+  .gs-scene .gs-tabs {
+    grid-row:1; padding:10px 14px; display:flex;
+    flex-direction:row; overflow:auto; gap:6px;
+    scrollbar-width:none; background:#102e4725; position:relative;
+  }
+  .gs-scene .gs-tab { width:auto; min-width:max-content; min-height:36px; font-size:13px; padding:6px 12px; gap:6px }
+  .gs-scene .gs-tab .gs-glyph { width:17px; height:17px }
+  .gs-scene .gs-tab[aria-selected="true"]:before { left:0; height:60%; width:3px }
+  .gs-scene .gs-stage { grid-row:2; min-height:440px; height:52vh; height:52dvh }
+  .gs-scene .gs-character-art { height:96%; max-width:110% }
+  .gs-scene .gs-stage-label { bottom:6px; font-size:9px }
+  .gs-scene .gs-side { grid-row:3; padding:18px 26px 60px }
+  .gs-scene .gs-side-inner { max-width:660px; margin:auto; min-height:0 }
+  .gs-scene .gs-char-name { font-size:30px }
+  .gs-scene .gs-bottom-mark, .gs-scene .gs-footer-right { display:none }
+}
+@media(max-width:390px) {
+  .gs-scene .gs-stage { height:46dvh; min-height:340px }
+  .gs-scene .gs-side { padding:12px 19px 52px }
+  .gs-scene .gs-avatar { width:40px; height:40px }
+  .gs-scene .gs-rosterbtn { width:49px }
+  .gs-scene .gs-char-name { font-size:27px }
+}
+
+/* Integração do Atlas e comportamento de mídias e controles. */
+body:has(#app > .gs-scene) > :is(#siteHeader,.global-footer,.ambient-grid) {display:none}
+.atlas-shell.gs-scene {padding:0;color-scheme:dark;font:400 15px/1.5 "Atlas Genshin Sans",sans-serif;color:var(--ivory)}
+.gs-scene[data-element=Pyro] {--base1:#522825;--base2:#894342;--base3:#b86c53;--glow:#ffbf9d51;--twinkle:#ffe3ba}
+.gs-scene[data-element=Cryo] {--base1:#234362;--base2:#447383;--base3:#80afc5;--glow:#b8ecff55;--twinkle:#ebfdff}
+.gs-scene[data-element=Geo] {--base1:#493923;--base2:#735531;--base3:#a48355;--glow:#eac58455;--twinkle:#fff1cc}
+.gs-scene .gs-top {justify-content:flex-start}
+.gs-scene .gs-brand {flex:0 0 auto}
+.gs-scene .gs-top-actions {flex:0 0 auto}
+.gs-scene :is(a.gs-cta,a.gs-back,a.gs-round-icon) {text-decoration:none}
+.gs-scene .gs-back {display:inline-grid;place-items:center;min-width:40px;min-height:40px;line-height:1}
+.gs-scene .gs-round-icon {flex-shrink:0}
+.gs-scene .gs-avatar {position:relative}
+.gs-scene .gs-avatar .gs-fallback {display:block;position:relative;z-index:1}
+.gs-scene .gs-avatar:has(img[data-ready]:not([data-poster])) .gs-fallback {visibility:hidden}
+.gs-scene .gs-avatar img {position:absolute;inset:0;opacity:0}
+.gs-scene .gs-avatar img[data-ready] {opacity:1}
+.gs-scene .gs-avatar img[data-poster] {object-fit:cover;object-position:center;transform:none}
+.gs-scene .gs-avatar-name {font-weight:600;text-shadow:0 1px 4px #071723,0 0 4px #071723}
+.gs-scene .gs-tabs .gs-tab {color:var(--ivory);text-shadow:0 1px 4px #15273e}
+.gs-scene .gs-tabs .gs-tab[aria-selected=true] {color:#493e2c;text-shadow:none}
+.gs-scene .gs-stage {isolation:isolate;pointer-events:auto;min-width:0}
+.gs-scene .gs-art-slot {position:absolute;inset:0;pointer-events:none}
+.gs-scene .gs-art-slot img {opacity:0}
+.gs-scene .gs-art-slot img[data-ready] {opacity:1}
+.gs-scene .gs-art-slot img[data-poster] {
+  left:50%;bottom:13%;transform:translateX(-50%);height:auto;width:min(53%,310px);
+  max-height:65%;object-fit:contain;object-position:center;filter:none;opacity:.42;
+  border:1px solid #f5edda70;border-radius:48% 48% 6% 6% / 30% 30% 6% 6%;
+}
+.gs-scene .gs-character-art:not([data-poster]) {left:50%;transform:translateX(-50%);max-width:114%}
+.gs-scene .gs-character-fallback {display:block;left:5%;z-index:3;line-height:1.13;opacity:.65;text-transform:uppercase;overflow-wrap:anywhere}
+.gs-scene .gs-art-slot:has(img[data-ready]:not([data-poster])) .gs-character-fallback {visibility:hidden}
+.gs-scene .gs-stage-label {z-index:3;padding-inline:10px;color:#fff7e7;text-shadow:0 1px 4px #111c32,0 0 5px #111c32}
+.gs-scene .gs-stage-label a {pointer-events:auto;text-underline-offset:2px}
+.gs-scene .gs-side {min-width:0}
+.gs-scene .gs-side::before {
+  content:"";position:absolute;inset:0 0 0 -48px;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--panel-veil) 48px);
+}
+.gs-scene .gs-side-inner {min-width:0}
+.gs-scene .gs-rankline {flex-wrap:wrap}
+.gs-scene .gs-rankline small {opacity:1}
+.gs-scene .gs-stat-list {margin:0}
+.gs-scene .gs-stat-row {margin:0}
+.gs-scene .gs-stat-row dd {margin:0;text-align:right;font-weight:650;max-width:69%;overflow-wrap:anywhere}
+.gs-scene .gs-stat-row dt {min-width:0}
+.gs-scene .gs-level-select {
+  min-height:38px;border:1px solid #f0e7d79c;border-radius:4px;padding:4px 10px;
+  color:var(--ivory);background:#26263b;font:600 14px "Atlas Genshin Sans",sans-serif;
+}
+.gs-scene .gs-progress span {width:var(--level-progress)}
+.gs-scene .gs-info-note {background:#1523374d;color:#fff2de}
+.gs-scene .gs-side-inner :is(p,dd,.gs-subheading,.gs-rankline) {text-shadow:0 1px 3px #152539}
+.gs-scene .gs-subheading {opacity:1}
+.gs-scene .gs-detail-btn {height:auto;padding:7px 12px;text-align:center}
+.gs-scene .gs-gear-slot {min-width:0;text-align:center;font-size:1.3rem}
+.gs-scene .gs-weapon-emblem {font-size:2.1rem;grid-column:1/-1;height:90px;aspect-ratio:auto}
+.gs-scene .gs-talent summary {cursor:pointer;overflow-wrap:anywhere}
+.gs-scene .gs-talent {display:block}
+.gs-scene .gs-talent small {display:block;opacity:1}
+.gs-scene .gs-links {padding-left:1.1rem;overflow-wrap:anywhere}
+.gs-scene .gs-links a {text-underline-offset:3px}
+.gs-scene .gs-dialog {max-height:calc(100dvh - 24px);color-scheme:light;margin:auto}
+.gs-scene .gs-dialog::backdrop {background:#081426bd}
+.gs-scene :is(a,button,input,select,summary,[role=tabpanel]):focus-visible {outline:2px solid #fff4b8;outline-offset:3px}
+.gs-scene .gs-dialog input:focus-visible {outline-color:#243b66;outline-offset:-3px}
+.gs-scene .gs-sr {
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip-path:inset(50%);white-space:nowrap;border:0;
+}
+@media (min-width:771px) {
+  .gs-scene .gs-side-inner {max-height:max(565px,calc(100dvh - 220px));overflow:auto;scrollbar-width:thin;padding:4px 5px 5px}
+}
+@media (max-width:770px) {
+  .gs-scene .gs-rosterbtn {width:70px}
+  .gs-scene .gs-tabs .gs-tab {min-height:44px}
+  .gs-scene .gs-stage {min-width:0}
+  .gs-scene .gs-art-slot img[data-poster] {bottom:14%;width:min(50%,230px)}
+  .gs-scene .gs-side-inner {padding:0}
+  .gs-scene .gs-side::before {
+    inset:-30px 0 0;background:linear-gradient(180deg,transparent,var(--panel-veil) 30px);
+  }
+  .gs-scene .gs-art-slot .gs-character-fallback {font-size:clamp(32px,9vw,58px)}
+}
+@media (prefers-reduced-motion:reduce) {
+  .gs-scene,.gs-scene *,.gs-scene *::before,.gs-scene *::after {transition:none;animation:none}
+}

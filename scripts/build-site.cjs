@@ -28,7 +28,23 @@ function portraitSources(){
   }
   fate[identity]=entry;
  }
- return "/* Fontes de retratos dos manifestos de mídia */\nwindow.T20_PORTRAIT_SOURCES="+JSON.stringify({local,jojo,fate})+";\n";
+ const genshin={};
+ for(const {id,key,stage,avatar} of readList("assets/card-art/genshin-portrait-sources.json")){
+  const identity=id+"--"+key;
+  if(!/^[a-z0-9-]+$/.test(id)||!/^[a-z0-9-]+$/.test(key)||Object.hasOwn(genshin,identity)||!(stage||avatar)){
+   throw Error("Identidade de retrato Genshin inválida: "+identity);
+  }
+  for(const entry of [stage,avatar].filter(Boolean)){
+   const localArt=/^\.\/assets\/card-art\/genshin\/[a-z0-9-]+\.(?:webp|png|jpg)$/.test(entry.url);
+   if((localArt?!fs.existsSync(path.join(root,entry.url)):!/^https:\/\//.test(entry.url))||
+    !entry.credit||!entry.license||![entry.source,entry.licenseUrl,entry.permission].every(url=>/^https:\/\//.test(url))||
+    ![entry.width,entry.height].every(value=>Number.isInteger(value)&&value>0)){
+    throw Error("Origem de retrato Genshin inválida: "+identity);
+   }
+  }
+  genshin[identity]={stage,avatar};
+ }
+ return "/* Fontes de retratos dos manifestos de mídia */\nwindow.T20_PORTRAIT_SOURCES="+JSON.stringify({local,jojo,fate,genshin})+";\n";
 }
 function assemble(){
  const cssOutput=css.map(p=>"/* "+p+" */\n"+read(p)+"\n").join("");

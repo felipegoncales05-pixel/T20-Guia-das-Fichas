@@ -84,6 +84,7 @@
   };
 
   const directories = {
+    "genshin-impact": {style:"genshin-menu", label:"Personagens de Teyvat"},
     "honkai-star-rail": {
       style:"astral", label:"Compêndio astral",
       description:"Explore os dossiês de Star Rail por continuidade, classe ou raça.",

@@ -13,7 +13,7 @@ let visibleCount=PAGE_SIZE,matchingCards=[],loadObserver=null,searchTimer=null;
 const catalogModes={diego:"normal",goku:"z"};
 const e=(v)=>String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const url=(u)=>/^https:\/\//.test(String(u||""))?e(u):"#";
-const imageUrl=(u)=>String(u||"").startsWith("data:image/svg+xml;charset=utf-8,")||/^\.\/assets\/(?:portraits|art|art-optimized|card-art(?:\/fate)?|character-art|planned-art)\/[a-z0-9-]+\.(?:svg|webp|avif|png|jpg)$/.test(String(u||""))?e(u):url(u);
+const imageUrl=(u)=>String(u||"").startsWith("data:image/svg+xml;charset=utf-8,")||/^\.\/assets\/(?:portraits|art|art-optimized|card-art(?:\/(?:fate|genshin))?|character-art|planned-art)\/[a-z0-9-]+\.(?:svg|webp|avif|png|jpg)$/.test(String(u||""))?e(u):url(u);
 const icon=(v)=>e(v||"◈");
 const collator=new Intl.Collator("pt-BR",{sensitivity:"base",numeric:true});
 const universeOptions=[
@@ -110,7 +110,7 @@ function mediaNotice(src,recovered){
 }
 const mediaAlt=(notice,alt)=>notice?notice+" · "+alt:alt;
 function displayedMedia(c,src,alt){
- if(c.catalogCategory==="fate"&&src===c.portrait?.url)return portraitMedia(c,activeVariant(c.id),alt);
+ if((c.catalogCategory==="fate"||c.catalogCategory==="genshin")&&src===c.portrait?.url)return portraitMedia(c,activeVariant(c.id),alt);
  const shown=failedImageSources.has(src)?mediaBackup(c,activeVariant(c.id),src)||src:src;
  const recovered=shown!==src;
  const notice=mediaNotice(shown,recovered);
@@ -230,7 +230,7 @@ function getRoute(){
  const [id,version]=parts;
  if(id==="laboratorio")return{character:null,board:false,lab:true,seedId:version||"",tab:"overview"};
  if(id==="arquivo")return{character:null,board:true,tab:"review"};
- if(id==="atlas")return{atlas:true,atlasSlug:version||"",character:null,board:false,tab:"overview"};
+ if(id==="atlas")return{atlas:true,atlasSlug:version||"",atlasParts:parts.slice(2),character:null,board:false,tab:"overview"};
  const pending=plannedById(id);
  if(pending)return{character:null,planned:pending,board:false,tab:tabs.some(t=>t[0]===version)?version:"overview"};
  if(!data.characters.some(c=>c.id===id))return{character:null,board:false,tab:"overview"};
@@ -272,12 +272,19 @@ function fatePortraitCredit(id,key){
   (art.licenseUrl?' · <a href="'+url(art.licenseUrl)+'" target="_blank" rel="noopener noreferrer">'+e(art.license)+'</a>':"");
 }
 const canTry=(src,tried)=>src&&!failedImageSources.has(src)&&!tried?.has(src);
+const editorialPoster=c=>[c.portrait?.url,c.portrait?.fallback].find(isPoster);
 function portraitChoice(c,key,preferred,tried){
  const primary=c.portrait?.url;
  if(c.catalogCategory==="fate"){
   const art=fatePortraitArt(c.id,key);
   if(art&&canTry(art.url,tried))return {src:art.url,art};
   return {src:[primary,c.portrait?.fallback].find(src=>isPoster(src)&&canTry(src,tried))};
+ }
+ if(c.catalogCategory==="genshin"){
+  const art=window.T20_ATLAS_GENSHIN?.mediaFor(c.id,key)?.stage;
+  if(art&&canTry(art.url,tried))return {src:art.url,art};
+  const poster=editorialPoster(c);
+  return {src:canTry(poster,tried)?poster:undefined};
  }
  const service=window.T20_PORTRAIT_RECOVERY;
  const reference=service?.reference(c,key);
@@ -327,7 +334,12 @@ window.T20_CATALOG_VIEW={
  portrait:atlasPortrait,
  fatePortraitCredit,
  selectedVariant:activeVariant,
- dossierHref:(id,key)=>linkFor({id},"overview",key||"")
+ forms:variants,
+ statsAt:(c,level)=>({...statFor(c,level),
+  attributes:Object.fromEntries(c.attrs.map(a=>[a.key,a.value+attrDelta(c,level,a.key)]))}),
+ image,
+ editorialPoster,
+ dossierHref:(id,key,tab="overview")=>linkFor({id},tab,key||"")
 };
 function shell(title,number,content,comment){const c=getRoute().character,v=visualFor(c,activeVariant(c.id));return '<header class="section-head section-cover"><div><div class="kicker">O SISTEMA // DOSSIÊ ATIVO</div><h2>'+e(title)+'</h2><span class="section-context">'+e(v.series)+' / '+e(v.motif)+'</span></div><span class="number">'+e(number)+'</span></header>'+content+(comment?note(comment):"")}
 function sourceLink(entry,category){return '<a class="source-link" href="'+url(entry.url)+'" target="_blank" rel="noopener noreferrer"><span><b>'+e(entry.name)+'</b><small>'+e(category||entry.detail||"Referência externa")+'</small></span><i aria-hidden="true">↗</i></a>'}
@@ -658,13 +670,17 @@ function render(){
  const key=route.atlas?"atlas/"+route.atlasSlug:route.lab?"lab/"+route.seedId:route.board?"board":
    selected?selected.id+"/"+activeVariant(selected.id)+"/"+route.tab:"library";
  const previous=lastRoute;
+ if(route.atlasSlug==="genshin-impact"&&key===previous){
+  window.T20_ATLAS.render(root,route.atlasSlug,route.atlasParts);
+  return;
+ }
  const commit=()=>{
   if(key===lastRoute)return;
   if(!route.planned)document.body.removeAttribute("data-pending");
   if(!route.lab)document.body.removeAttribute("data-lab");
   if(!route.atlas&&previous.startsWith("atlas/"))window.T20_ATLAS.leave();
   if(route.lab){window.T20_LAB?.render(root,route.seedId);lastRoute=key}
-  else if(route.atlas){window.T20_ATLAS.render(root,route.atlasSlug);lastRoute=key}
+  else if(route.atlas){window.T20_ATLAS.render(root,route.atlasSlug,route.atlasParts);lastRoute=key}
   else if(route.board)reviewBoard();
   else if(route.planned)plannedDetail(route.planned,route.tab);
   else if(route.character)detail(route.character,route.tab);

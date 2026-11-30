@@ -56,6 +56,7 @@ jobs:
           node --check app.js
           node --check atlas.js
           node --check atlas-fate.js
+          node --check atlas-genshin.js
           node --check atlas-tracen.js
           node --check tests/atlas.cjs
           node --check tests/atlas-phase2-browser.cjs
@@ -115,6 +116,10 @@ jobs:
         run: node tests/atlas-fate-browser.cjs
         env:
           T20_FATE_SCREENSHOTS: tests/screenshots/atlas-fate
+      - name: Validar o menu de Genshin, fichas e mídias
+        run: node tests/atlas-genshin-browser.cjs
+        env:
+          T20_GENSHIN_SCREENSHOTS: tests/screenshots/atlas-genshin
       - name: Verificar onze tamanhos de tela
         run: node tests/responsive-browser.cjs
       - name: Anexar capturas para revisão
