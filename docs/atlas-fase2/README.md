@@ -2,6 +2,8 @@
 
 A branch integra os três protótipos ao roteamento e ao catálogo do Atlas. A revisão visual partiu dos HTMLs fornecidos no kit e das páginas oficiais indicadas abaixo. Os protótipos serviram de referência para composição e interação, e os dados e retratos vêm do catálogo do projeto.
 
+A unificação de mídia incluída no mesmo PR tem um [relatório com a cobertura atual de JoJo e novas capturas comparativas](retratos/README.md).
+
 | Universo | Integração | Desktop (1440 px) | Celular (390 px) |
 | --- | --- | --- | --- |
 | SIGNALIS | Terminal de arquivo em preto, ferrugem e marfim. Inventário de Elster com retrato local, moldura CRT e seleção contrastante. | [Antes, kit e depois](signalis-1440.webp) | [Antes, kit e depois](signalis-390.webp) |
@@ -36,7 +38,7 @@ A branch integra os três protótipos ao roteamento e ao catálogo do Atlas. A r
 
 - Elster e as duas formas de Diego carregaram os três WebP já locais. Para preservar a figura inteira em retratos com proporções diferentes, os novos diretórios reservam espaço antes da carga e conservam o enquadramento individual onde o catálogo fornece uma posição.
 - As 57 URLs de retratos oficiais de Uma Musume já cadastradas responderam com HTTP 200 e `image/png`. As capturas de Tracen exercitam a decodificação de imagens reais e os testes também incluem o pôster de reserva com a rede bloqueada.
-- JoJo tem 18 retratos locais e dois remotos cadastrados entre seus 65 dossiês-base, além de um segundo retrato local para Diego. As 45 fichas restantes usam pôster de reserva quando o serviço de recuperação estiver indisponível ou sem correspondência. A consulta direta de teste ao AniList retornou HTTP 403 neste ambiente. A atualização e a permanência da reserva foram verificadas com respostas controladas.
+- Na primeira revisão, JoJo tinha 18 retratos locais e dois remotos cadastrados entre seus 65 dossiês-base, além do retrato local da forma alternativa de Diego. As 45 fichas restantes dependiam do AniList ou do pôster de reserva. A atualização de mídia recuperou 32 dessas fichas com fontes oficiais. [Auditoria dos retratos](retratos/README.md)
 - A Parte 9 tem tema e navegação disponíveis. Os registros começarão a aparecer quando forem cadastrados no catálogo.
 
 ## Validação e prévia
