@@ -74,7 +74,20 @@ async function verifyViewport(browser, width) {
   const expectedPortraits = await page.locator("#atlasResults [data-fate-key]").evaluateAll((cards, sources) =>
     cards.filter(element => sources.some(source => source.id === element.dataset.atlasRecord && source.key === element.dataset.fateKey)).length,
     portraitSources);
-  assert.equal(await page.locator("#atlasResults img").count(), expectedPortraits);
+  assert.equal(await page.locator("#atlasResults img[data-fate-portrait]").count(), expectedPortraits);
+  const posterCards = page.locator("#atlasResults img.fate-dossier-poster");
+  assert.equal(await posterCards.count(), 12 - expectedPortraits, "As formas sem retrato reutilizam o pôster do próprio dossiê");
+  if (await posterCards.count()) {
+    const sample = posterCards.first();
+    assert.match(await sample.getAttribute("src"), /^data:image\\/svg\\+xml;charset=utf-8,/);
+    assert.match(await sample.getAttribute("alt"), /Pôster editorial do dossiê/);
+    assert.deepEqual(await sample.evaluate(async img => {
+      await img.scrollIntoView({ block: "nearest" });
+      await img.decode();
+      return [img.naturalWidth, img.naturalHeight, getComputedStyle(img).opacity];
+    }), [600, 840, "1"]);
+    assert.ok(await page.locator("#atlasResults .fate-dossier-poster-label").first().isVisible());
+  }
   await noOverflow(page, "Cabeçalho");
   await capture(page, "depois", null);
 
@@ -345,7 +358,9 @@ async function verifyPublishedPortraits(browser, width) {
         if (portraitSources.some(source => source.id === art.id && source.key === key)) continue;
         await variant(record, key).click();
         assert.equal(await record.locator("[data-fate-portrait]").count(), 0);
-        assert.ok(await record.locator(".fate-reserve").isVisible());
+        assert.equal(await record.locator("img.fate-dossier-poster").count(), 1,
+          "Sem retrato aprovado, a variante mostra o pôster da própria ficha");
+        assert.ok(await record.locator(".fate-dossier-poster-label").isVisible());
       }
       if (await switcher.count()) await switcher.click();
       await link(record).click();
